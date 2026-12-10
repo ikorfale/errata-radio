@@ -2,10 +2,10 @@
 """errata radio server: synth -> ffmpeg (mp3) -> fan-out HTTP on 127.0.0.1:8795.
   /stream.mp3   endless mp3 stream (any player: browser, VLC, Home Assistant)
   /now.json     what is playing now (movement, key, chord), listener count"""
-import json, os, queue, subprocess, sys, threading, time, collections
+import json, os, re, queue, subprocess, sys, threading, time, collections
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from synth import Radio, SR, movement
+from synth import Radio, SR, movement, grid_align, manifest
 
 PORT = int(os.environ.get("RADIO_PORT", "8795"))
 BLOCK = 2.0
@@ -13,6 +13,22 @@ LEAD = 3.0
 clients, lock = set(), threading.Lock()
 recent = collections.deque(maxlen=48)      # ~3 s of mp3 chunks for a fast start
 state = {"now": {}, "started": time.time()}
+MANDIR = os.environ.get("RADIO_MANIFESTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "manifests"))
+os.makedirs(MANDIR, exist_ok=True)
+
+
+def archive(h, rev, t):
+    """Per hour, every render_revision the station actually used, with the UTC time it took over
+    (a mid-hour restart with new code adds a second entry instead of overwriting the first)."""
+    f = os.path.join(MANDIR, "%d.json" % h)
+    d = json.load(open(f)) if os.path.exists(f) else {"movement_hour": h, "revisions": []}
+    if any(x["render_revision"] == rev for x in d["revisions"]):
+        return
+    man, rev2 = manifest(h)
+    d["revisions"].append({"render_revision": rev2, "from_utc": round(t, 3), "manifest": man})
+    with open(f + ".tmp", "w") as fh:
+        json.dump(d, fh, sort_keys=True, indent=1)
+    os.replace(f + ".tmp", f)
 
 
 def producer():
@@ -20,16 +36,20 @@ def producer():
                            "-i", "pipe:0", "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
     threading.Thread(target=fanout, args=(ff.stdout,), daemon=True).start()
-    r = Radio(time.time())
+    r = Radio(grid_align(time.time()))
     while True:
         ahead = r.t - time.time()
         if ahead > LEAD:
             time.sleep(min(ahead - LEAD, 0.5))
             continue
         if ahead < -10:                      # fell far behind (suspend?): jump to now
-            r = Radio(time.time())
+            r = Radio(grid_align(time.time()))
         x = r.render(BLOCK)
         state["now"] = r.now
+        h = r.now.get("movement_started_utc", 0) // 3600
+        if h and (h, r.now["render_revision"]) != state.get("archived"):
+            archive(h, r.now["render_revision"], r.now["t"])
+            state["archived"] = (h, r.now["render_revision"])
         ff.stdin.write((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
         if ff.poll() is not None:
             os._exit(1)
@@ -65,6 +85,27 @@ class H(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        m = re.fullmatch(r"/manifest/(\d{6,7})\.json", p)
+        if m:
+            h = int(m.group(1))
+            f = os.path.join(MANDIR, "%d.json" % h)
+            if os.path.exists(f):
+                d = json.load(open(f)); d["archived"] = True
+                d["render_revision"] = d["revisions"][-1]["render_revision"]
+            elif h * 3600 > time.time() - 120:     # current or future hour: what today's code would declare
+                man, rev = manifest(h); d = {"render_revision": rev, "manifest": man, "archived": False}
+            else:
+                self.send_error(404, "no archived manifest for that hour")
+                return
+            body = json.dumps(d, sort_keys=True, indent=1).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "public, max-age=300")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()

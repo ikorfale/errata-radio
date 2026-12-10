@@ -62,6 +62,31 @@ def rng_for(*key):
     return np.random.default_rng(int.from_bytes(h[:8], "little"))
 
 
+GRID = 2.0          # blocks start on even UTC seconds: per-block noise seeds then match after a restart
+SEED_DERIVATION = "v1: numpy PCG64 seeded with first 8 bytes (little-endian) of sha256('errata-radio|<key>|...')"
+
+
+def grid_align(t):
+    """Next block boundary at or after t; a restart there renders the same PCM once the reverb tail refills."""
+    return math.ceil(t / GRID) * GRID
+
+
+def manifest(hour):
+    """Declared replay inputs for one movement (hour); render_revision is the sha256 of these canonical bytes.
+    It proves what the inputs say, not that a renderer used them: tests/resume.py is the PCM check."""
+    import json, os, scipy
+    here = os.path.dirname(os.path.abspath(__file__))
+    code = hashlib.sha256(open(os.path.join(here, "synth.py"), "rb").read()).hexdigest()
+    mv = movement(hour)
+    m = {"scope": {"movement_hour": hour, "start_utc": hour * 3600, "end_utc": (hour + 1) * 3600},
+         "seed": {"derivation": SEED_DERIVATION, "movement_seed": int.from_bytes(hashlib.sha256(
+             ("errata-radio|mv|%d" % hour).encode()).digest()[:8], "little"), "block_grid_seconds": GRID},
+         "params_sha256": hashlib.sha256(json.dumps(mv, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+         "renderer": {"synth_py_sha256": code, "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
+    b = json.dumps(m, sort_keys=True, separators=(",", ":")).encode()
+    return m, hashlib.sha256(b).hexdigest()
+
+
 def movement(hour):
     """hour = integer UTC hours since epoch. The daypart sets the programme, the hour's seed varies it."""
     r = rng_for("mv", hour)
@@ -338,12 +363,20 @@ class Radio:
         self.rev_tail = wet[:, n:]
         mix = 0.55 * out + 0.45 * wet[:, :n]
         mix = np.tanh(mix * 1.2 * trim_gain(self.t + np.arange(n) / SR)) * 0.8
-        ch = chord_for(mv, int((self.t - mv["hour"] * 3600) // mv["slot"]))[1]
+        si = int((self.t - mv["hour"] * 3600) // mv["slot"])
+        ch = chord_for(mv, si)[1]
+        if getattr(self, "_rev_hour", None) != mv["hour"]:
+            self._rev_hour, self._rev = mv["hour"], manifest(mv["hour"])[1]
+        h0 = mv["hour"] * 3600
         self.now = {"t": self.t, "movement": mv["name"], "key": mv["key"], "chord": [NOTE[m % 12] for m in ch],
                     "slot_seconds": round(mv["slot"], 1), "reverb_seconds": round(mv["rev"], 1),
                     "brightness": round(mv["bright"], 2), "daypart": mv["daypart"], "daypart_title": mv["daypart_title"],
                     "bpm": round(mv["bpm"]), "binaural_beat_hz": round(mv["beat"], 1) if mv["sub"] > 0 else 0,
                     "layers": [k for k in ("sub", "shimmer", "pluck", "pulse", "birds", "rain") if mv[k] > 0] + ["pad", "bells"] + (["wind"] if mv["noise"] > 0 else []),
-                    "cover": "/covers/" + mv["daypart"] + ".jpg", "next_movement_utc": (mv["hour"] + 1) * 3600}
+                    "cover": "/covers/" + mv["daypart"] + ".jpg", "next_movement_utc": (mv["hour"] + 1) * 3600,
+                    "movement_started_utc": h0, "elapsed_in_movement": round(self.t - h0, 1),
+                    "slot_index": si, "slot_started_utc": round(h0 + si * mv["slot"], 2),
+                    "next_slot_utc": round(min(h0 + (si + 1) * mv["slot"], h0 + 3600), 2),
+                    "render_revision": self._rev, "manifest": "/manifest/%d.json" % mv["hour"]}
         self.t += secs
         return mix
