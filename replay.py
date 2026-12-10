@@ -88,7 +88,17 @@ def cold_starts(a, b, src=LOCAL, archive=load_archive):
 
 
 def check_gaps(a, b, cs):
+    prev = None
     for c in cs:
+        # a cold start with no trusted predecessor sample: what the station emitted before it, back to the
+        # previous cold start we know of (or without limit), is unknown coverage. Fail closed on any overlap.
+        if c.get("predecessor_boundary") == "unknown" or ("gap_from_sample" not in c and "predecessor_boundary" not in c):
+            lo = prev["sample"] if prev else None
+            if a < c["sample"] and (lo is None or b > lo):
+                raise WindowError(6, "UNKNOWN_COVERAGE: before the cold start at %d (%s) the previous process's last "
+                                  "sample is unknown, so [%s,%d) cannot be certified; start at or after %d"
+                                  % (c["sample"], c["why"], lo if lo is not None else "-inf", c["sample"], c["sample"]))
+        prev = c
         g = c.get("gap_from_sample")
         if g is not None and max(a, g) < min(b, c["sample"]):
             raise WindowError(5, "the station emitted nothing in [%d,%d) (%s at %d); ask for a window outside it"
@@ -154,10 +164,15 @@ def main(argv=None):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
     # a phrase the station sang whose cache file is gone (the worker keeps about an hour): the WAV lacks it
+    twice = [[max(lo, c["sample"]), min(hi, c["overlap_to_sample"])] for c in cs
+             if "overlap_to_sample" in c and max(lo, c["sample"]) < min(hi, c["overlap_to_sample"])]
     print(json.dumps({"out": out, "window": [lo, hi], "half_open": True, "segments": tagged,
                       "cold_starts_in_window": [c for c in cs if lo < c["sample"] < hi],
+                      # restart overlap: the station emitted these samples twice; the WAV is the post-restart (cold) one
+                      "emitted_twice": twice,
                       "voice_phrases_missing_from_replay": lost, "pcm_claim": "differs (voice cache gone)" if lost
-                      else "equals the station's PCM, if run with the same code and library versions"}))
+                      else ("equals the station's post-restart PCM; its pre-restart emission of emitted_twice differs"
+                            if twice else "equals the station's PCM, if run with the same code and library versions")}))
     return 0
 
 

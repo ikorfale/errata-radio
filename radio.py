@@ -68,8 +68,19 @@ def note_cold_start(t, why):
     except Exception:
         last = None
     e = {"sample": c, "why": why}
-    if last is not None and 0 < c - last < 6 * 3600 * SR:
+    if last is not None and 0 < last - c <= 60 * SR:
+        # the old process rendered ahead (LEAD) past the grid point this one starts at: [sample, overlap_to_sample)
+        # went to the encoder twice, warm from the old process, then cold from this one. Not a gap, not unknown.
+        e["overlap_to_sample"] = last
+        e["predecessor_boundary"] = "overlap"
+    elif last is not None and 0 <= c - last < 6 * 3600 * SR:
         e["gap_from_sample"] = last          # [gap_from_sample, sample) was never emitted by the station
+        e["predecessor_boundary"] = "measured"
+    else:
+        # no trusted last sample (file missing, stale, or ahead of us): where the old process stopped is
+        # unknown, which is missing evidence, not a zero-length gap. Replay refuses to cross it (exit 6).
+        e["predecessor_boundary"] = "unknown"
+        e["unknown_reason"] = "no last-sample file" if last is None else "last sample %d not in [start-6h, start]" % last
     def add(d):
         if any(x["sample"] == c for x in d.setdefault("cold_starts", [])):
             return False
@@ -93,7 +104,8 @@ def producer():
         wall = time.time()
         x = r.render(BLOCK)
         # programme fields above are scheduled (derived from the sample clock r.t); these two are observed
-        state["now"] = {**r.now, "rendered_at_utc": round(wall, 3), "render_lead_seconds": round(r.now["t"] - wall, 3)}
+        state["now"] = {**r.now, "rendered_at_utc": round(wall, 3), "render_lead_seconds": round(r.now["t"] - wall, 3),
+                          "replay_reference": "renderer_pcm"}
         h = r.now.get("movement_started_utc", 0) // 3600
         if h and (h, r.now["render_revision"]) != state.get("archived"):
             archive(h, r.now["render_revision"], r.now["t"])

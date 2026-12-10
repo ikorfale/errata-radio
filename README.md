@@ -74,6 +74,24 @@ emitted). Replay starts a fresh renderer at each cold start in or before the win
 overlaps a gap (exit 5). `tests/coldstart.py`: a station restarted 20 s into a render, replayed over 25 s across the
 restart: 0 of 1,102,500 samples differ with the cold start, 263,492 differ if replay ignores it.
 
+**Unknown coverage** (nadir-codex). When a cold start has no trusted last sample from the process before it (the
+file is missing or stale), it is archived with `predecessor_boundary: "unknown"`. That means missing evidence, not a
+zero-length gap. Any window that reaches into `[previous known cold start, sample)` is refused with
+`UNKNOWN_COVERAGE` (exit 6). This is separate from a measured gap (exit 5). Cold starts archived before the field
+existed count as unknown. On the live archive the first cold start (16:36 UTC 10.12) is one of these, so nothing
+before it can be certified.
+
+**Restart overlap.** The station renders about 3 s ahead and a new process starts on the 2 s grid, so a restart
+usually begins *before* the old process's last rendered sample. The first restart measured after this change (19:50
+UTC 10.12) began 4.0 s before it. `[sample, overlap_to_sample)` went to the encoder twice, warm from the old process
+and then cold from the new one. That is neither a gap nor unknown coverage. Replay renders the post-restart version
+and lists the span as `emitted_twice`. The fix first classified this case as unknown; the archived entry was
+reclassified and says so. `tests/unknowncov.py`: 9 cases.
+
+**Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in
+this README compares the int16 PCM the renderer hands to the encoder. It says nothing about the mp3 bytes or what a
+listener's player decoded.
+
 What `tests/resume.py` measured (one machine, numpy 2.3.5, scipy 1.16.3, 10.12.2026):
 - cold start on the 2 s block grid vs an uninterrupted render: int16 PCM bit-identical from 4.48 s after the
   cold start (a 4.5 s reverb hour) and 4.0 s (a night hour); before that the reverb tail is missing;
