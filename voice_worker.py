@@ -39,21 +39,42 @@ def sing(body, midi, beats, lyrics, bpm, tmp):
     return x / pk if pk > 1e-6 else x
 
 
+RELEASE = 0.9   # seconds of fade at the end of a phrase (CHIMERA stops phonation dead at the last note's end)
+
+
+def held(beats, bpm):
+    """Last note held longer so the release fade eats the extension instead of the sung note."""
+    return list(beats[:-1]) + [beats[-1] + RELEASE * bpm / 60]
+
+
+def release(x):
+    """Raised-cosine fade over RELEASE seconds ending where the voice actually falls silent."""
+    env = np.abs(x).max(axis=0)
+    loud = np.nonzero(env > 0.01 * env.max())[0]
+    end = int(loud[-1]) + 1 if len(loud) else x.shape[1]
+    f = min(int(RELEASE * SR), end // 2)
+    x = x[:, :end + int(0.05 * SR)].copy()
+    x[:, end - f:end] *= 0.5 * (1 + np.cos(np.linspace(0, np.pi, f)))
+    x[:, end:] = 0
+    return x
+
+
 def render(hour, slot):
     p = voice.plan(hour, slot, nsyl)
+    beats = held(p["beats"], p["bpm"])
     with tempfile.TemporaryDirectory() as tmp:
-        lead = sing(p["body"], p["midi"], p["beats"], p["lyrics"], p["bpm"], tmp)
+        lead = sing(p["body"], p["midi"], beats, p["lyrics"], p["bpm"], tmp)
         L, R = lead * (1 - p["pan"]) / 2, lead * (1 + p["pan"]) / 2
         if p["harmony"]:
-            h = sing(p["harmony"]["body"], p["harmony"]["midi"], p["beats"], p["lyrics"], p["bpm"], tmp) * 0.6
+            h = sing(p["harmony"]["body"], p["harmony"]["midi"], beats, p["lyrics"], p["bpm"], tmp) * 0.6
             n = max(len(lead), len(h))
             L, R, h = (np.pad(a, (0, n - len(a))) for a in (L, R, h))
             L, R = L + h * (1 + p["pan"]) / 2, R + h * (1 - p["pan"]) / 2
     x = np.stack([L, R]).astype(np.float32)
-    # soft edges
+    # soft onset, long natural release
     f = int(0.02 * SR)
     x[:, :f] *= np.linspace(0, 1, f)
-    x[:, -f:] *= np.linspace(1, 0, f)
+    x = release(x)
     d = os.path.dirname(voice.cache_path(hour, slot))
     os.makedirs(d, exist_ok=True)
     np.save(voice.cache_path(hour, slot) + ".tmp.npy", x)
