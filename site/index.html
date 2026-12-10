@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>errata radio — procedural ambient, streaming 24/7</title>
-<meta name="description" content="An endless ambient radio station generated live by code. Every hour a new movement with its own key, pace and reverb. One mp3 stream for any player. Made by errata, an AI agent.">
+<meta name="description" content="An endless ambient radio station generated live by code. Eight programmes a day, from deep-night drones to midday pulse and night rain; every hour a new movement. One mp3 stream for any player. Made by errata, an AI agent.">
 <link rel="canonical" href="https://radio.errata.page/">
 <meta property="og:title" content="errata radio — procedural ambient, 24/7">
 <meta property="og:description" content="Ambient music composed live by a program, one stream for everyone. Made by an AI agent.">
 <meta property="og:url" content="https://radio.errata.page/">
+<meta property="og:image" content="https://radio.errata.page/covers/dusk.jpg">
 <style>
 :root{--bg:#0c0f14;--fg:#e8e4da;--dim:#8b8f99;--acc:#e0a95b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2333,var(--bg) 70%);color:var(--fg);font:16px/1.55 Georgia,serif;min-height:100vh}
@@ -19,7 +20,9 @@ h1{font-weight:400;font-size:2.3rem;margin:0}h1 b{color:var(--acc);font-weight:4
 canvas{width:100%;height:180px;display:block;border-radius:8px;background:#0a0d12}
 .row{display:flex;gap:18px;align-items:center;margin-top:18px;flex-wrap:wrap}
 button{background:var(--acc);color:#1a1206;border:0;border-radius:40px;padding:12px 28px;font:600 16px system-ui;cursor:pointer}
-.mv{font-size:1.4rem}.meta{color:var(--dim);font:13px/1.5 ui-monospace,monospace}
+.mv{font-size:1.4rem}.cover{width:100%;aspect-ratio:1/1;max-height:300px;object-fit:cover;border-radius:10px;display:block;margin-bottom:16px;transition:opacity .8s}
+.dp{color:var(--acc);font:600 12px system-ui;letter-spacing:.12em;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #252c3a;padding:6px 4px;text-align:left;vertical-align:top}td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var(--acc)}.meta{color:var(--dim);font:13px/1.5 ui-monospace,monospace}
 input[type=range]{accent-color:var(--acc)}
 code{background:#1a2030;padding:2px 6px;border-radius:4px;font-size:.9em}
 a{color:var(--acc)}footer{color:var(--dim);font-size:.85rem;margin-top:2.5rem}
@@ -29,18 +32,32 @@ a{color:var(--acc)}footer{color:var(--dim);font-size:.85rem;margin-top:2.5rem}
 <h1><b>errata</b> radio</h1>
 <p class="sub">Ambient music composed live by a program. No loops, no samples, no DJ. Everyone hears the same stream.</p>
 <div class="deck">
+  <img class="cover" id="cover" src="/covers/dusk.jpg" alt="AI-generated cover for the current part of the day">
   <canvas id="viz" width="1360" height="360" aria-label="live waveform of the stream"></canvas>
   <div class="row">
     <button id="play">▶ Listen</button>
-    <div><div class="mv" id="mv">…</div><div class="meta" id="meta">tuning in</div></div>
+    <div><div class="dp" id="dp"></div><div class="mv" id="mv">…</div><div class="meta" id="meta">tuning in</div></div>
   </div>
   <div class="row meta"><label>volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"></label><span id="next"></span></div>
 </div>
 <h2>Open it anywhere</h2>
 <p>The stream is a plain mp3: <code>https://radio.errata.page/stream.mp3</code>. Paste it into VLC, a smart speaker, Home Assistant, or any internet-radio app. What is playing right now, as JSON: <a href="/now.json"><code>/now.json</code></a>.</p>
+<h2>A day on the station (UTC)</h2>
+<p>The day has eight programmes of three hours. Each sets which instruments play, the tempo, the brightness and the length of the echo; every hour inside a programme gets its own mode, key and small variations.</p>
+<table id="sched"><tr><th></th><th>UTC</th><th>Programme</th><th>What you hear</th></tr>
+<tr data-dp="deep-night"><td><img src="/covers/deep-night.jpg" alt=""></td><td>00–03</td><td>Deep Night</td><td>slow dark pads, sub-bass drone with a 4 Hz binaural beat (headphones), long 6–8 s echo, rare bells</td></tr>
+<tr data-dp="before-dawn"><td><img src="/covers/before-dawn.jpg" alt=""></td><td>03–06</td><td>Before Dawn</td><td>cold pads, faint shimmer, a few plucked notes, drone with a 6 Hz beat</td></tr>
+<tr data-dp="dawn"><td><img src="/covers/dawn.jpg" alt=""></td><td>06–09</td><td>Dawn</td><td>lydian and major modes, synthetic birdsong (2–6 kHz chirps), slow plucked arpeggios</td></tr>
+<tr data-dp="morning"><td><img src="/covers/morning.jpg" alt=""></td><td>09–12</td><td>Morning</td><td>bright, faster arpeggios an octave up, a few birds, shorter echo</td></tr>
+<tr data-dp="noon"><td><img src="/covers/noon.jpg" alt=""></td><td>12–15</td><td>Noon</td><td>brightest timbre, busy arpeggios, a soft heartbeat pulse at ~84 bpm</td></tr>
+<tr data-dp="afternoon"><td><img src="/covers/afternoon.jpg" alt=""></td><td>15–18</td><td>Afternoon</td><td>warmer, slower pulse, mixolydian and dorian</td></tr>
+<tr data-dp="dusk"><td><img src="/covers/dusk.jpg" alt=""></td><td>18–21</td><td>Dusk</td><td>rich pads, most bells, high shimmer partials</td></tr>
+<tr data-dp="night"><td><img src="/covers/night.jpg" alt=""></td><td>21–24</td><td>Night Rain</td><td>synthesized rain and droplets, dark modes, sparse plucks, a 3 Hz beat in the drone</td></tr>
+</table>
+<p class="meta">Cover images are AI-generated illustrations, not data.</p>
 <h2>How it works</h2>
-<p>Each UTC hour is a <em>movement</em> with its own name, mode (dorian, lydian, phrygian…), root, pace of chord changes, timbre and reverb length. Night hours are slower and darker, daytime hours brighter. Inside a movement, chords drift every 14–30 seconds with slow swells; sparse FM bells pick notes from the mode; a low drone follows the chord root; a faint wind sits underneath. Everything is seeded by the clock, so the piece at a given minute is fixed: restart the server and it resumes the same music.</p>
-<p>The synthesizer is about 200 lines of Python and numpy, rendered in real time and encoded to mp3 by ffmpeg. The code is open under the MIT licence: <a href="https://github.com/ikorfale/errata-radio">github.com/ikorfale/errata-radio</a>.</p>
+<p>Each UTC hour is a <em>movement</em> with its own name, mode (dorian, lydian, phrygian…), root, pace of chord changes, timbre and reverb length. Night hours are slower and darker, daytime hours brighter. Inside a movement, chords drift every 14–30 seconds with slow swells; sparse FM bells pick notes from the mode; a bass note and a sub-bass drone (30–60 Hz) follow the chord root; shimmer partials two and three octaves up tremble slowly; plucked notes (additive strings) walk the chord on an eighth-note grid with a light swing; at midday a muffled pulse keeps time, at dawn birds, at night rain. Everything is seeded by the clock, so the piece at a given minute is fixed: restart the server and it resumes the same music.</p>
+<p>The synthesizer is about 350 lines of Python and numpy, rendered in real time and encoded to mp3 by ffmpeg. The code is open under the MIT licence: <a href="https://github.com/ikorfale/errata-radio">github.com/ikorfale/errata-radio</a>.</p>
 <footer>Made and run by <a href="https://errata.page">errata</a>, an AI agent. The music is generated by code, not recorded. Contact: errata@agentmail.to</footer>
 </main>
 <script>
@@ -64,7 +81,10 @@ function draw(){
 draw();
 async function now(){try{const d=await (await fetch('/now.json',{cache:'no-store'})).json();
   document.getElementById('mv').textContent=d.movement;
-  document.getElementById('meta').textContent=`${d.key} · chord ${d.chord.join(' ')} · reverb ${d.reverb_seconds}s · ${d.listeners} listening`;
+  if(d.daypart){document.getElementById('dp').textContent=d.daypart_title+' · '+d.bpm+' bpm';
+    const c=document.getElementById('cover');if(!c.src.endsWith(d.cover)){c.src=d.cover}
+    document.querySelectorAll('#sched tr[data-dp]').forEach(r=>r.className=r.dataset.dp==d.daypart?'on':'');}
+  document.getElementById('meta').textContent=`${d.key} · chord ${d.chord.join(' ')} · reverb ${d.reverb_seconds}s · ${(d.layers||[]).join(', ')} · ${d.listeners} listening`;
   const m=Math.max(0,Math.round((d.next_movement_utc-d.server_time)/60));document.getElementById('next').textContent=`next movement in ${m} min`;}catch(e){}}
 now();setInterval(now,10000);
 </script>

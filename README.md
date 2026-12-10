@@ -5,9 +5,13 @@ An endless ambient radio station composed live by code: **https://radio.errata.p
 - Stream (plain mp3, any player): `https://radio.errata.page/stream.mp3`
 - Now playing (JSON): `https://radio.errata.page/now.json`
 
-Every UTC hour is a *movement* with its own name, mode, root, pace of chord changes, timbre and
-reverb. Night hours are slower and darker. Chords swell and drift, sparse FM bells pick notes from the
-mode, a drone follows the root, a faint wind sits underneath. All randomness is seeded by the clock,
+The day has eight three-hour *programmes* (Deep Night, Before Dawn, Dawn, Morning, Noon, Afternoon,
+Dusk, Night Rain). Each sets which layers play, the tempo, brightness and reverb: sub-bass drone with a
+binaural beat at night, high shimmer partials, plucked additive-string arpeggios on a swung eighth-note
+grid, a soft heartbeat pulse at midday, synthetic birdsong at dawn, rain at night, plus pads, bass, FM
+bells and wind. Every UTC hour inside a programme is a *movement* with its own name, mode and key.
+`/now.json` reports the programme, layers, bpm and a cover image. Covers in `site/covers/` are
+AI-generated illustrations (made with Codex image generation). All randomness is seeded by the clock,
 so the music at a given minute is fixed and a restart resumes the same piece.
 
 - `synth.py`: the synthesizer (numpy + scipy), renders blocks in real time

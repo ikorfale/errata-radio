@@ -11,6 +11,31 @@ NAMES = ["Low Tide", "Glass Orchard", "Night Ferry", "Salt Lamp", "Slow Comet", 
          "Silver Dust", "Long Corridor", "Warm Vacuum", "Lighthouse", "Still Water", "Errata Dawn"]
 SCALES = {"dorian": [0, 2, 3, 5, 7, 9, 10], "lydian": [0, 2, 4, 6, 7, 9, 11], "aeolian": [0, 2, 3, 5, 7, 8, 10],
           "mixolydian": [0, 2, 4, 5, 7, 9, 10], "ionian": [0, 2, 4, 5, 7, 9, 11], "phrygian": [0, 1, 3, 5, 7, 8, 10]}
+# Eight dayparts (UTC hour // 3), each a different "programme": which layers play and how.
+# sub = sub-bass drone (binaural beat Hz between ears, 0 = none), shimmer = high partials,
+# pluck = plucked arpeggio (notes per beat), pulse = soft heartbeat kick, birds, rain, wind.
+DAYPARTS = [
+    dict(id="deep-night", title="Deep Night", bpm=48, slot=1.35, bright=0.15, sub=0.16, beat=4.0, shimmer=0.0,
+         pluck=0.0, pulse=0.0, birds=0.0, rain=0.0, wind=0.05, bells=0.06, rev=(5.5, 8.0), oct=-12),
+    dict(id="before-dawn", title="Before Dawn", bpm=54, slot=1.2, bright=0.3, sub=0.12, beat=6.0, shimmer=0.02,
+         pluck=0.12, pulse=0.0, birds=0.0, rain=0.0, wind=0.035, bells=0.12, rev=(4.5, 7.0), oct=0),
+    dict(id="dawn", title="Dawn", bpm=64, slot=1.0, bright=0.55, sub=0.07, beat=0.0, shimmer=0.035,
+         pluck=0.3, pulse=0.0, birds=0.5, rain=0.0, wind=0.02, bells=0.2, rev=(3.5, 5.5), oct=0),
+    dict(id="morning", title="Morning", bpm=76, slot=0.85, bright=0.8, sub=0.05, beat=0.0, shimmer=0.03,
+         pluck=0.6, pulse=0.0, birds=0.25, rain=0.0, wind=0.0, bells=0.28, rev=(2.5, 4.0), oct=12),
+    dict(id="noon", title="Noon", bpm=84, slot=0.8, bright=0.95, sub=0.06, beat=0.0, shimmer=0.025,
+         pluck=0.75, pulse=0.55, birds=0.0, rain=0.0, wind=0.0, bells=0.22, rev=(2.5, 3.5), oct=12),
+    dict(id="afternoon", title="Afternoon", bpm=72, slot=0.9, bright=0.7, sub=0.07, beat=0.0, shimmer=0.02,
+         pluck=0.45, pulse=0.35, birds=0.0, rain=0.0, wind=0.015, bells=0.18, rev=(3.0, 4.5), oct=0),
+    dict(id="dusk", title="Dusk", bpm=60, slot=1.1, bright=0.45, sub=0.1, beat=0.0, shimmer=0.045,
+         pluck=0.2, pulse=0.0, birds=0.0, rain=0.0, wind=0.03, bells=0.35, rev=(4.0, 6.5), oct=0),
+    dict(id="night", title="Night Rain", bpm=52, slot=1.25, bright=0.25, sub=0.12, beat=3.0, shimmer=0.015,
+         pluck=0.1, pulse=0.0, birds=0.0, rain=0.05, wind=0.01, bells=0.1, rev=(5.0, 7.5), oct=0),
+]
+DP_SCALES = {"deep-night": ["aeolian", "phrygian", "dorian"], "before-dawn": ["dorian", "aeolian"],
+             "dawn": ["lydian", "ionian", "mixolydian"], "morning": ["ionian", "lydian", "mixolydian"],
+             "noon": ["ionian", "mixolydian", "lydian"], "afternoon": ["mixolydian", "dorian", "ionian"],
+             "dusk": ["dorian", "aeolian", "mixolydian"], "night": ["aeolian", "dorian", "phrygian"]}
 NOTE = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
 
 
@@ -20,18 +45,23 @@ def rng_for(*key):
 
 
 def movement(hour):
-    """hour = integer UTC hours since epoch."""
+    """hour = integer UTC hours since epoch. The daypart sets the programme, the hour's seed varies it."""
     r = rng_for("mv", hour)
-    scale = list(SCALES)[r.integers(len(SCALES))]
-    root = int(r.integers(0, 12))
     hod = hour % 24
-    # night hours: darker, slower; day: brighter
-    day = 0.5 - 0.5 * math.cos(2 * math.pi * (hod - 3) / 24)
+    dp = DAYPARTS[hod // 3]
+    scale = str(r.choice(DP_SCALES[dp["id"]]))
+    root = int(r.integers(0, 12))
+    j = lambda: float(r.uniform(0.8, 1.2))          # per-hour jitter
     return {"hour": hour, "name": NAMES[(hour * 7) % len(NAMES)], "scale": scale, "root": root,
-            "key": f"{NOTE[root]} {scale}", "slot": float(r.uniform(14, 26) * (1.25 - 0.4 * day)),
-            "bright": float(0.25 + 0.6 * day * r.uniform(0.7, 1.0)), "bell_rate": float(r.uniform(0.08, 0.35)),
-            "detune": float(r.uniform(0.002, 0.008)), "rev": float(r.uniform(2.5, 6.0)),
-            "noise": float(r.uniform(0.0, 0.05)), "wave": float(r.uniform(0, 1))}
+            "key": f"{NOTE[root]} {scale}", "daypart": dp["id"], "daypart_title": dp["title"],
+            "slot": float(r.uniform(14, 26) * dp["slot"]), "bpm": float(dp["bpm"] * r.uniform(0.92, 1.08)),
+            "bright": float(min(1.0, dp["bright"] * j())), "bell_rate": float(dp["bells"] * j()),
+            "detune": float(r.uniform(0.002, 0.008)), "rev": float(r.uniform(*dp["rev"])),
+            "noise": float(dp["wind"] * j()), "wave": float(r.uniform(0, 1) * (0.4 + 0.6 * dp["bright"])),
+            "sub": float(dp["sub"] * j()), "beat": float(dp["beat"] * j()), "shimmer": float(dp["shimmer"] * j()),
+            "pluck": float(min(1.0, dp["pluck"] * j())), "pulse": float(dp["pulse"] * j()),
+            "birds": float(dp["birds"] * j()), "rain": float(dp["rain"] * j()), "oct": dp["oct"],
+            "pluck_tone": float(r.uniform(0.6, 1.4))}
 
 
 def midi_hz(m):
@@ -76,6 +106,46 @@ def bell(hz, n, r):
     s = np.sin(2 * np.pi * hz * t + idx * np.sin(2 * np.pi * hz * ratio * t)) * np.exp(-t * r.uniform(0.8, 1.8))
     s[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
     pan = r.uniform(-0.7, 0.7)
+    return np.stack([s * (1 - pan) / 2, s * (1 + pan) / 2])
+
+
+def pluck(hz, n, r, tone=1.0):
+    """additive plucked string: exact pitch, upper harmonics die faster."""
+    t = np.arange(n) / SR
+    s = np.zeros(n)
+    base = r.uniform(1.6, 2.6)
+    for k in range(1, 9):
+        if hz * k > 9000:
+            break
+        s += (1 / k ** (1.1 + 0.5 / tone)) * np.sin(2 * np.pi * hz * k * t + r.uniform(0, 6)) * np.exp(-t * base * (1 + 0.7 * k / tone))
+    a = int(0.003 * SR)
+    s[:a] *= np.linspace(0, 1, a)
+    pan = r.uniform(-0.5, 0.5)
+    return np.stack([s * (1 - pan) / 2, s * (1 + pan) / 2])
+
+
+def kick(n, r):
+    """soft muffled heartbeat: sine with a falling pitch."""
+    t = np.arange(n) / SR
+    f = 48 + 60 * np.exp(-t * 28)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+    s[: int(0.002 * SR)] *= np.linspace(0, 1, int(0.002 * SR))
+    return np.stack([s, s])
+
+
+def bird(r):
+    """a short phrase of 2-5 chirps: fast sine sweeps in the 2-6 kHz band."""
+    out = []
+    f0 = r.uniform(2200, 4200)
+    for _ in range(int(r.integers(2, 6))):
+        d = r.uniform(0.05, 0.14)
+        n = int(d * SR)
+        t = np.arange(n) / SR
+        f = f0 * (1 + r.uniform(-0.35, 0.45) * t / d)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 2
+        out += [s, np.zeros(int(r.uniform(0.03, 0.12) * SR))]
+    s = np.concatenate(out)
+    pan = r.uniform(-0.9, 0.9)
     return np.stack([s * (1 - pan) / 2, s * (1 + pan) / 2])
 
 
@@ -164,6 +234,56 @@ class Radio:
                     d = int(r.integers(0, 10))
                     m = 72 + mv["root"] + sc[d % 7] + 12 * (d // 7)
                     self._add(bt, bell(midi_hz(m), int(4 * SR), r) * r.uniform(0.04, 0.09))
+                tt = np.arange(n) / SR
+                # sub-bass drone on the root; at night the ears get slightly different
+                # frequencies (a binaural beat of mv["beat"] Hz, felt on headphones)
+                if mv["sub"] > 0:
+                    f = midi_hz(24 + mv["root"] + SCALES[mv["scale"]][deg % 7])
+                    f = f * 2 if f < 30 else f
+                    am = 0.75 + 0.25 * np.sin(2 * np.pi * r.uniform(0.04, 0.1) * tt)
+                    sl = np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 1.5 * tt)
+                    sr_ = np.sin(2 * np.pi * (f + mv["beat"]) * tt) + 0.3 * np.sin(2 * np.pi * f * 1.5 * tt)
+                    self._add(st, np.stack([sl, sr_]) * am * e * mv["sub"])
+                # shimmer: chord tones two and three octaves up, each with its own slow tremolo
+                if mv["shimmer"] > 0:
+                    sh = np.zeros((2, n))
+                    for m in notes:
+                        for up in (24, 31, 36):
+                            f = midi_hz(m + up)
+                            if f > 7000:
+                                continue
+                            trem = 0.5 + 0.5 * np.sin(2 * np.pi * r.uniform(0.05, 0.3) * tt + r.uniform(0, 6))
+                            p = r.uniform(-0.8, 0.8)
+                            w = np.sin(2 * np.pi * f * tt + r.uniform(0, 6)) * trem
+                            sh += np.stack([w * (1 - p) / 2, w * (1 + p) / 2])
+                    self._add(st, sh * e * mv["shimmer"] / len(notes))
+                beat = 60.0 / mv["bpm"]
+                # plucked arpeggio on an eighth-note grid; a phrase rests now and then
+                if mv["pluck"] > 0:
+                    pool = sorted(set(notes + [notes[0] + 12, notes[1] + 12]))
+                    steps = int(L / (beat / 2))
+                    idx = int(r.integers(0, len(pool)))
+                    for k in range(steps):
+                        if (k // 16) % 3 == 2 and r.random() < 0.7:
+                            continue
+                        accent = 1.0 if k % 4 == 0 else 0.6
+                        if r.random() > mv["pluck"] * (1.3 if k % 2 == 0 else 0.6):
+                            continue
+                        idx = (idx + int(r.choice([-1, 1, 1, 2, -2]))) % len(pool)
+                        m = pool[idx] + 12 + mv["oct"]
+                        swing = (beat / 2) * (0.08 if k % 2 else 0.0)
+                        self._add(st + k * beat / 2 + swing, pluck(midi_hz(m), int(2.2 * SR), r, mv["pluck_tone"]) * 0.05 * accent)
+                # soft pulse: a muffled kick on every beat, quieter off the one
+                if mv["pulse"] > 0:
+                    kk = kick(int(0.6 * SR), r)
+                    for k in range(int(L / beat)):
+                        if (k // 8) % 4 == 3:
+                            continue
+                        self._add(st + k * beat, kk * mv["pulse"] * (0.11 if k % 4 == 0 else 0.07))
+                # birds at dawn
+                if mv["birds"] > 0:
+                    for _ in range(r.poisson(mv["birds"] * L / 8)):
+                        self._add(st + r.uniform(0, L), bird(r) * r.uniform(0.008, 0.02))
                 self.done_slots = {k for k in self.done_slots if k[0] >= hour - 1}
 
     def render(self, secs=2.0):
@@ -180,6 +300,15 @@ class Radio:
         nz, self.wind_state = lfilter([0.02], [1, -0.98], nz, axis=1, zi=self.wind_state[:, None])[0], \
             lfilter([0.02], [1, -0.98], nz, axis=1, zi=self.wind_state[:, None])[1][:, 0]
         out += nz
+        if mv["rain"] > 0:
+            # rain: high-passed hiss with a slow swell plus sparse droplets
+            rr = rng_for("rain", int(self.t))
+            hiss = rr.standard_normal((2, n))
+            hiss = hiss - lp1(hiss, 0.7)
+            sw = 0.7 + 0.3 * np.sin(2 * np.pi * (self.t + np.arange(n) / SR) / 23.0)
+            drops = (rr.random((2, n)) < 40 / SR) * rr.uniform(0.3, 1.0, (2, n))
+            drops = lp1(drops, 0.85) * 3
+            out += (hiss * 0.25 * sw + drops) * mv["rain"]
         # reverb (overlap-add with carried tail)
         ir = self._ir(mv["rev"])
         wet = np.stack([oaconvolve(out[c], ir[c]) for c in range(2)])
@@ -194,6 +323,9 @@ class Radio:
         ch = chord_for(mv, int((self.t - mv["hour"] * 3600) // mv["slot"]))[1]
         self.now = {"t": self.t, "movement": mv["name"], "key": mv["key"], "chord": [NOTE[m % 12] for m in ch],
                     "slot_seconds": round(mv["slot"], 1), "reverb_seconds": round(mv["rev"], 1),
-                    "brightness": round(mv["bright"], 2), "next_movement_utc": (mv["hour"] + 1) * 3600}
+                    "brightness": round(mv["bright"], 2), "daypart": mv["daypart"], "daypart_title": mv["daypart_title"],
+                    "bpm": round(mv["bpm"]), "binaural_beat_hz": round(mv["beat"], 1) if mv["sub"] > 0 else 0,
+                    "layers": [k for k in ("sub", "shimmer", "pluck", "pulse", "birds", "rain") if mv[k] > 0] + ["pad", "bells"] + (["wind"] if mv["noise"] > 0 else []),
+                    "cover": "/covers/" + mv["daypart"] + ".jpg", "next_movement_utc": (mv["hour"] + 1) * 3600}
         self.t += secs
         return mix
