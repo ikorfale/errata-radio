@@ -1,10 +1,14 @@
 """errata radio: procedural ambient synth. Deterministic in UTC time: the music at second t
 depends only on t (seeded per chord slot), so a restart resumes the same piece.
 Each UTC hour is a 'movement' with its own scale, root, tempo of change, timbre and reverb."""
-import numpy as np, hashlib, math
+import numpy as np, hashlib, math, os, json
 from scipy.signal import oaconvolve
 
 SR = 44100
+VOICE_GAIN = 1.0      # global trim on top of VOICE_DP
+# per programme: the bed is ~8 dB louder by day, so the voice gets more gain to sit ~6-8 dB under it
+VOICE_DP = {"deep-night": 0.4, "before-dawn": 0.4, "dawn": 0.8, "morning": 0.7, "noon": 1.2,
+            "afternoon": 1.0, "dusk": 0.5, "night": 0.25}
 NAMES = ["Low Tide", "Glass Orchard", "Night Ferry", "Salt Lamp", "Slow Comet", "Paper Lantern",
          "Quiet Harbour", "Moss Clock", "Far Signal", "Snow Relay", "Amber Drift", "Hollow Bell",
          "Cloud Archive", "Tin Moon", "Soft Static", "Deep Field", "Pale Engine", "Rain Ledger",
@@ -217,6 +221,7 @@ class Radio:
         self.ir_key = None
         self.now = {}
         self.wind_state = np.zeros(2)
+        self.vslots, self.voice_events, self.voice_missed = {}, [], 0
 
     def _ir(self, secs):
         key = round(secs, 1)
@@ -323,11 +328,34 @@ class Radio:
                         if (k // 8) % 4 == 3:
                             continue
                         self._add(st + k * beat, kk * mv["pulse"] * (0.11 if k % 4 == 0 else 0.07))
+                # a sung phrase (CHIMERA voice, rendered ahead by voice_worker.py); skipped if not ready
+                self._voice(hour, i, st, L)
                 # birds at dawn
                 if mv["birds"] > 0:
                     for _ in range(r.poisson(mv["birds"] * L / 8)):
                         self._add(st + r.uniform(0, L), bird(r) * r.uniform(0.008, 0.02))
                 self.done_slots = {k for k in self.done_slots if k[0] >= hour - 1}
+
+    def _voice(self, hour, slot, st, L):
+        if hour not in self.vslots:
+            self.vslots = {k: v for k, v in self.vslots.items() if k >= hour - 1}
+            self.vslots[hour] = set(voice.phrase_slots(hour))
+        if slot not in self.vslots[hour]:
+            return
+        f = voice.cache_path(hour, slot)
+        if not os.path.exists(f):
+            self.voice_missed += 1
+            return
+        try:
+            x = np.load(f).astype(np.float64)
+            meta = json.load(open(voice.meta_path(hour, slot)))
+        except Exception:
+            return
+        at = st + L * 0.12
+        self._add(at, x * VOICE_GAIN * VOICE_DP.get(meta["daypart"], 0.4) * meta.get("gain", 1.0))
+        self.voice_events = [e for e in self.voice_events if e[1] > self.t - 5] + [
+            (at, at + x.shape[1] / SR, {"lyrics": meta["lyrics"], "body": meta["body"],
+                                       "harmony": bool(meta.get("harmony")), "words": meta["words"]})]
 
     def render(self, secs=2.0):
         n = int(secs * SR)
@@ -377,6 +405,12 @@ class Radio:
                     "movement_started_utc": h0, "elapsed_in_movement": round(self.t - h0, 1),
                     "slot_index": si, "slot_started_utc": round(h0 + si * mv["slot"], 2),
                     "next_slot_utc": round(min(h0 + (si + 1) * mv["slot"], h0 + 3600), 2),
-                    "render_revision": self._rev, "manifest": "/manifest/%d.json" % mv["hour"]}
+                    "render_revision": self._rev, "manifest": "/manifest/%d.json" % mv["hour"],
+                    "voice": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
+                                   for e in self.voice_events if e[0] <= self.t < e[1]), None),
+                    "voice_engine": "CHIMERA physical-model voice (MIT)"}
         self.t += secs
         return mix
+
+
+import voice  # noqa: E402  (voice imports synth's helpers)

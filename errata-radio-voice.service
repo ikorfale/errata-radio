@@ -1,0 +1,15 @@
+[Unit]
+Description=Longwave voice: renders sung phrases ahead of time with the CHIMERA CLI (lab/radio)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/work/lab/radio/voice_worker.py
+WorkingDirectory=%h/work/lab/radio
+Restart=always
+RestartSec=10
+MemoryMax=600M
+CPUQuota=100%
+Nice=10
+
+[Install]
+WantedBy=default.target

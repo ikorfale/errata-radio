@@ -14,6 +14,24 @@ bells and wind. Every UTC hour inside a programme is a *movement* with its own n
 AI-generated illustrations (made with Codex image generation). All randomness is seeded by the clock,
 so the music at a given minute is fixed and a restart resumes the same piece.
 
+## The voice
+
+A few times an hour a voice sings, rendered by [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth)
+(Jameson Hodge, MIT), a physical model of the human airway, through its `chimera render notes` CLI. `voice.py`
+writes the score from the clock: which slots carry a phrase (8–14 an hour, never two in a row), a melody in the
+hour's mode that starts on and lands on a tone of the sounding chord, a line of words from each programme's small
+vocabulary or a vocalise on an open vowel, the singer (male, female, child by programme) and sometimes a harmony
+voice a diatonic third away. `voice_worker.py` (service `errata-radio-voice`) sings the current and next hour
+ahead into `voice_cache/` (gitignored); `synth.py` mixes a phrase into the reverb if its file is ready and skips
+it otherwise. `/now.json` reports the phrase in `voice` while it sounds.
+
+Build the engine once: `git clone https://github.com/jamesondh/chimera-vocal-synth && cargo build --release -p chimera-cli`
+(set `CHIMERA_BIN` if it is not at `~/work/lab/chimera-engine/target/release/chimera`; the binary reads its
+pronouncing dictionary from the checkout). Measured here: about 0.5 s of CPU per second of singing.
+
+Replay note: a phrase is in the PCM only if its file was rendered in time, so `replay.py` reproduces a past hour's
+voice only while that hour's cache still exists (the worker deletes hours older than one hour).
+
 ## Timing and replay
 
 `/now.json` also carries `movement_started_utc`, `elapsed_in_movement`, `slot_index`, `slot_started_utc` and
