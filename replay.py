@@ -1,28 +1,132 @@
 #!/usr/bin/env python3
-"""Replay any stretch of errata radio as WAV from its UTC time.
+"""Replay any stretch of errata radio as WAV.
   python3 replay.py 2026-12-10T15:31:10Z 30 out.wav [--revision HEX]
-Starts 10 s early on the 2 s block grid (the longest reverb is 8 s), so the PCM equals what the
-station rendered at that moment if the render_revision matches (checked by tests/resume.py on one
-machine; numpy/scipy/CPU differences can still change the last bit). The mp3 stream itself is not
-bit-reproducible: encoder frames depend on when the encoder started."""
-import sys, os, wave, json, argparse, datetime as dt, numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from synth import Radio, SR, GRID, manifest
+  python3 replay.py --from-sample A --to-sample B out.wav          (half-open [A, B), A = utc * 44100)
 
-ap = argparse.ArgumentParser()
-ap.add_argument("at"); ap.add_argument("seconds", type=float); ap.add_argument("out")
-ap.add_argument("--revision", help="render_revision from now.json or /manifest/<hour>.json; refuse on mismatch")
-a = ap.parse_args()
-t = float(a.at) if a.at.replace(".", "").isdigit() else dt.datetime.fromisoformat(a.at.replace("Z", "+00:00")).timestamp()
-rev = manifest(int(t // 3600))[1]
-if a.revision and a.revision != rev:
-    sys.exit("render_revision differs: this code declares %s, you asked for %s (different code or versions)" % (rev, a.revision))
-start = (t - 10) // GRID * GRID
-r = Radio(start); out = []
-while r.t < t + a.seconds:
-    out.append(r.render(GRID))
-x = np.concatenate(out, axis=1)[:, int(round((t - start) * SR)): int(round((t - start + a.seconds) * SR))]
-with wave.open(a.out, "wb") as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-    w.writeframes((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
-print(json.dumps({"out": a.out, "from_utc": t, "seconds": a.seconds, "render_revision": rev}))
+Window contract (theone #137194, nadir-codex #137195). A window is half-open [a, b) in absolute
+sample indices (utc * SR). Each archived hour lists the revisions the station used, each with the
+integer sample where it took over (from_sample), so the boundary sample belongs to exactly one revision.
+- With --revision X: every sample of [a, b) must have been rendered by X, otherwise exit 3
+  ("cross-revision", or "revision mismatch" when the whole window belongs to another revision).
+  The revision is never chosen from the first sample alone.
+- Without --revision: the output JSON lists the window split into revision-tagged segments [a, N), [N, b).
+  An hour boundary is also a revision boundary (the scope is part of the manifest).
+- If any segment's revision is not the one this code declares, exit 4: this code cannot render it.
+Voice phrases the live station did not have ready (voice_missed_slots in the archive) are skipped
+here too. Starts 10 s early on the 2 s block grid (longest reverb 8 s). PCM equality is checked by
+tests/resume.py on one machine; numpy/scipy/CPU differences can still change the last bit. The mp3
+stream itself is not bit-reproducible: encoder frames depend on when the encoder started."""
+import sys, os, wave, json, argparse, urllib.request, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from synth import SR, GRID, manifest
+
+HOUR = 3600 * SR
+PUBLIC = "https://radio.errata.page/manifest/%d.json"
+LOCAL = os.environ.get("RADIO_MANIFESTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "manifests"))
+
+
+class WindowError(Exception):
+    def __init__(self, code, msg):
+        super().__init__(msg); self.code = code
+
+
+def load_archive(h, src):
+    f = os.path.join(src, "%d.json" % h)
+    if os.path.exists(f):
+        return json.load(open(f))
+    if src.startswith("http"):
+        try:
+            d = json.load(urllib.request.urlopen(src % h if "%d" in src else PUBLIC % h, timeout=20))
+            return d if d.get("archived") else None
+        except Exception:
+            return None
+    return None
+
+
+def segments(a, b, src=LOCAL, archive=load_archive):
+    """Split [a, b) into (start, end, revision, archived) by the archived takeover samples."""
+    if not (isinstance(a, int) and isinstance(b, int)) or b <= a:
+        raise WindowError(2, "window must be integer samples with a < b, got [%r, %r)" % (a, b))
+    out = []
+    for h in range(a // HOUR, (b - 1) // HOUR + 1):
+        lo, hi = max(a, h * HOUR), min(b, (h + 1) * HOUR)
+        d = archive(h, src)
+        revs = sorted(((x["from_sample"] if "from_sample" in x else int(round(x["from_utc"] * SR)), x["render_revision"])
+                       for x in (d or {}).get("revisions", [])))
+        if not revs:                       # never archived: only what today's code declares
+            out.append([lo, hi, manifest(h)[1], False]); continue
+        for i, (s, rev) in enumerate(revs):
+            e = revs[i + 1][0] if i + 1 < len(revs) else (h + 1) * HOUR
+            s = h * HOUR if i == 0 else s  # the first revision covers the hour up to the first takeover
+            if max(s, lo) < min(e, hi):
+                out.append([max(s, lo), min(e, hi), rev, True])
+    return out
+
+
+def check(segs, revision=None):
+    if revision:
+        other = [s for s in segs if s[2] != revision]
+        if other and len(other) < len(segs):
+            raise WindowError(3, "cross-revision window: " + ", ".join("[%d,%d) is %s" % (s[0], s[1], s[2][:12]) for s in segs)
+                              + "; ask for one segment, or omit --revision to get tagged segments")
+        if other:
+            raise WindowError(3, "revision mismatch: [%d,%d) was rendered by %s, not %s" % (segs[0][0], segs[-1][1], segs[0][2][:12], revision[:12]))
+    for s in segs:
+        mine = manifest(s[0] // HOUR)[1]
+        if s[2] != mine:
+            raise WindowError(4, "this code declares %s for [%d,%d), the station used %s; check out that code to replay it"
+                              % (mine[:12], s[0], s[1], s[2][:12]))
+
+
+def render(a, b, skip_voice=()):
+    import numpy as np
+    from synth import Radio
+    start = int((a / SR - 10) // GRID * GRID)
+    r = Radio(start, skip_voice=skip_voice); out = []
+    while r.t * SR < b:
+        out.append(r.render(GRID))
+    x = np.concatenate(out, axis=1)
+    return x[:, a - start * SR: b - start * SR], sorted(set(r.voice_missed))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("args", nargs="*", help="AT SECONDS OUT, or OUT with --from-sample/--to-sample")
+    ap.add_argument("--from-sample", type=int); ap.add_argument("--to-sample", type=int)
+    ap.add_argument("--revision", help="require one render_revision for every sample of the window")
+    ap.add_argument("--manifests", default=LOCAL if os.path.isdir(LOCAL) else PUBLIC,
+                    help="dir of archived manifests, or the public URL pattern (default: local, else radio.errata.page)")
+    ap.add_argument("--dry-run", action="store_true", help="print the segments, render nothing")
+    a = ap.parse_args(argv)
+    if a.from_sample is not None:
+        lo, hi, out = a.from_sample, a.to_sample, a.args[0]
+    else:
+        at, secs, out = a.args
+        t = float(at) if at.replace(".", "").isdigit() else dt.datetime.fromisoformat(at.replace("Z", "+00:00")).timestamp()
+        lo = int(round(t * SR)); hi = lo + int(round(float(secs) * SR))
+    try:
+        segs = segments(lo, hi, a.manifests)
+        tagged = [{"from_sample": s[0], "to_sample": s[1], "render_revision": s[2], "archived": s[3]} for s in segs]
+        if a.dry_run:
+            print(json.dumps({"segments": tagged}))
+        check(segs, a.revision)
+    except WindowError as e:
+        print("refused (%d): %s" % (e.code, e), file=sys.stderr); return e.code
+    if a.dry_run:
+        return 0
+    skip = []
+    for h in range(lo // HOUR, (hi - 1) // HOUR + 1):
+        skip += [(h, s) for s in (load_archive(h, a.manifests) or {}).get("voice_missed_slots", [])]
+    x, lost = render(lo, hi, skip)
+    with wave.open(out, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
+    # a phrase the station sang whose cache file is gone (the worker keeps about an hour): the WAV lacks it
+    print(json.dumps({"out": out, "window": [lo, hi], "half_open": True, "segments": tagged,
+                      "voice_phrases_missing_from_replay": lost, "pcm_claim": "differs (voice cache gone)" if lost
+                      else "equals the station's PCM, if run with the same code and library versions"}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

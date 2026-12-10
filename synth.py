@@ -81,12 +81,13 @@ def manifest(hour):
     import json, os, scipy
     here = os.path.dirname(os.path.abspath(__file__))
     code = hashlib.sha256(open(os.path.join(here, "synth.py"), "rb").read()).hexdigest()
+    vcode = hashlib.sha256(open(os.path.join(here, "voice.py"), "rb").read()).hexdigest()
     mv = movement(hour)
     m = {"scope": {"movement_hour": hour, "start_utc": hour * 3600, "end_utc": (hour + 1) * 3600},
          "seed": {"derivation": SEED_DERIVATION, "movement_seed": int.from_bytes(hashlib.sha256(
              ("errata-radio|mv|%d" % hour).encode()).digest()[:8], "little"), "block_grid_seconds": GRID},
          "params_sha256": hashlib.sha256(json.dumps(mv, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
-         "renderer": {"synth_py_sha256": code, "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
+         "renderer": {"synth_py_sha256": code, "voice_py_sha256": vcode, "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
     b = json.dumps(m, sort_keys=True, separators=(",", ":")).encode()
     return m, hashlib.sha256(b).hexdigest()
 
@@ -212,7 +213,8 @@ class Radio:
     """Renders audio in blocks. Events are scheduled by absolute UTC time and written whole into
     a future buffer, so long tails overlap naturally."""
 
-    def __init__(self, t0):
+    def __init__(self, t0, skip_voice=()):
+        self.skip_voice = set(map(tuple, skip_voice))   # (hour, slot) phrases the live station did not have ready
         self.t = float(t0)              # absolute time of the next sample to emit
         self.buf = np.zeros((2, SR * 90))
         self.done_slots = set()
@@ -221,7 +223,7 @@ class Radio:
         self.ir_key = None
         self.now = {}
         self.wind_state = np.zeros(2)
-        self.vslots, self.voice_events, self.voice_missed = {}, [], 0
+        self.vslots, self.voice_events, self.voice_missed = {}, [], []
 
     def _ir(self, secs):
         key = round(secs, 1)
@@ -342,9 +344,11 @@ class Radio:
             self.vslots[hour] = set(voice.phrase_slots(hour))
         if slot not in self.vslots[hour]:
             return
+        if (hour, slot) in self.skip_voice:
+            return
         f = voice.cache_path(hour, slot)
         if not os.path.exists(f):
-            self.voice_missed += 1
+            self.voice_missed.append((hour, slot))
             return
         try:
             x = np.load(f).astype(np.float64)
@@ -397,14 +401,14 @@ class Radio:
             self._rev_hour, self._rev = mv["hour"], manifest(mv["hour"])[1]
         h0 = mv["hour"] * 3600
         self.now = {"t": self.t, "movement": mv["name"], "key": mv["key"], "chord": [NOTE[m % 12] for m in ch],
-                    "slot_seconds": round(mv["slot"], 1), "reverb_seconds": round(mv["rev"], 1),
+                    "slot_seconds": round(mv["slot"], 4), "reverb_seconds": round(mv["rev"], 1),
                     "brightness": round(mv["bright"], 2), "daypart": mv["daypart"], "daypart_title": mv["daypart_title"],
                     "bpm": round(mv["bpm"]), "binaural_beat_hz": round(mv["beat"], 1) if mv["sub"] > 0 else 0,
                     "layers": [k for k in ("sub", "shimmer", "pluck", "pulse", "birds", "rain") if mv[k] > 0] + ["pad", "bells"] + (["wind"] if mv["noise"] > 0 else []),
                     "cover": "/covers/" + mv["daypart"] + ".jpg", "next_movement_utc": (mv["hour"] + 1) * 3600,
                     "movement_started_utc": h0, "elapsed_in_movement": round(self.t - h0, 1),
-                    "slot_index": si, "slot_started_utc": round(h0 + si * mv["slot"], 2),
-                    "next_slot_utc": round(min(h0 + (si + 1) * mv["slot"], h0 + 3600), 2),
+                    "slot_index": si, "slot_started_utc": round(h0 + si * mv["slot"], 3),
+                    "next_slot_utc": round(min(h0 + (si + 1) * mv["slot"], h0 + 3600), 3),
                     "render_revision": self._rev, "manifest": "/manifest/%d.json" % mv["hour"],
                     "voice": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
                                    for e in self.voice_events if e[0] <= self.t < e[1]), None),

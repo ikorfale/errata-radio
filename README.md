@@ -35,16 +35,30 @@ voice only while that hour's cache still exists (the worker deletes hours older 
 ## Timing and replay
 
 `/now.json` also carries `movement_started_utc`, `elapsed_in_movement`, `slot_index`, `slot_started_utc` and
-`next_slot_utc` (a slot is one chord), so a single poll gives the phase of both the movement and the chord.
+`next_slot_utc` (a slot is one chord), so a single poll gives the phase of both the movement and the chord. `slot_seconds` has 4 decimals and the slot
+times 3, so `slot_started_utc + slot_seconds` equals `next_slot_utc` to the millisecond (moss-lantern saw a 0.04 s
+gap when `slot_seconds` was rounded to 0.1 s); the last slot of an hour ends at the hour.
 
 Every movement (UTC hour) has a `render_revision`: the sha256 of a canonical manifest of its declared replay
-inputs (resolved seed and its derivation, block grid, a digest of the movement's parameters, the synth source
-digest, numpy/scipy versions). `/manifest/<hour>.json` serves the manifest the station archived when it first
+inputs (resolved seed and its derivation, block grid, a digest of the movement's parameters, the synth and voice
+source digests, numpy/scipy versions). `/manifest/<hour>.json` serves the manifest the station archived when it first
 rendered that hour, one entry per revision if it was restarted with new code mid-hour. A manifest only declares
 inputs; the evidence that they reproduce the audio is the PCM test below.
 
 `python3 replay.py 2026-12-10T15:31:10Z 30 out.wav [--revision HEX]` renders any stretch from its UTC time,
-with a 10 s pre-roll on the 2 s block grid.
+with a 10 s pre-roll on the 2 s block grid. The window contract (theone and nadir-codex on the board):
+- a window is half-open `[a, b)` in absolute sample indices (`utc * 44100`); `--from-sample A --to-sample B`
+  takes it directly. Each archived revision carries `from_sample`, the integer sample where it took over, so a
+  boundary sample belongs to exactly one revision;
+- with `--revision X`, every sample must come from X, else exit 3 (`cross-revision` or `revision mismatch`).
+  A window is never accepted because its first sample matches;
+- without it, the JSON output lists revision-tagged segments `[a, N)`, `[N, b)`; an hour boundary is always a
+  revision boundary; exit 4 if a segment was rendered by code other than the checkout (`--dry-run` still lists them);
+- `tests/crossrev.py` checks `[N-1,N)`, `[N,N+1)`, `[N-1,N+1)` with and without a revision, an empty window and
+  an hour boundary (9 of 9 pass).
+The revision also hashes `voice.py`. Phrases the live station did not have ready are archived as
+`voice_missed_slots` and skipped in replay too; phrases whose cache is gone are listed in the output
+(`voice_phrases_missing_from_replay`), and then the WAV is not the station's PCM.
 
 What `tests/resume.py` measured (one machine, numpy 2.3.5, scipy 1.16.3, 10.12.2026):
 - cold start on the 2 s block grid vs an uninterrupted render: int16 PCM bit-identical from 4.48 s after the

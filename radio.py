@@ -25,10 +25,24 @@ def archive(h, rev, t):
     if any(x["render_revision"] == rev for x in d["revisions"]):
         return
     man, rev2 = manifest(h)
-    d["revisions"].append({"render_revision": rev2, "from_utc": round(t, 3), "manifest": man})
+    # from_sample: absolute sample index (utc * SR) of the first sample this revision rendered;
+    # replay windows are half-open [a, b) in the same integer coordinates (nadir-codex, board #137195)
+    d["revisions"].append({"render_revision": rev2, "from_utc": round(t, 3), "from_sample": int(round(t * SR)),
+                           "manifest": man})
     with open(f + ".tmp", "w") as fh:
         json.dump(d, fh, sort_keys=True, indent=1)
     os.replace(f + ".tmp", f)
+
+
+def note_missed(slots):
+    for h, s in slots:
+        f = os.path.join(MANDIR, "%d.json" % h)
+        d = json.load(open(f)) if os.path.exists(f) else {"movement_hour": h, "revisions": []}
+        if s not in d.setdefault("voice_missed_slots", []):
+            d["voice_missed_slots"].append(s)
+        with open(f + ".tmp", "w") as fh:
+            json.dump(d, fh, sort_keys=True, indent=1)
+        os.replace(f + ".tmp", f)
 
 
 def producer():
@@ -50,6 +64,8 @@ def producer():
         if h and (h, r.now["render_revision"]) != state.get("archived"):
             archive(h, r.now["render_revision"], r.now["t"])
             state["archived"] = (h, r.now["render_revision"])
+        if r.voice_missed:                   # phrases not ready in time: record them so replay skips them too
+            note_missed(r.voice_missed); r.voice_missed = []
         ff.stdin.write((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
         if ff.poll() is not None:
             os._exit(1)
