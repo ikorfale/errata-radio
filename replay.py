@@ -105,6 +105,22 @@ def check_gaps(a, b, cs):
                               % (g, c["sample"], c["why"], c["sample"]))
 
 
+def check_receipts(pcm, lo, hi, cs):
+    """theone #137265: both sides of a restart overlap keep their own encoder-input receipts (same programme
+    range, different digests). Hash the replayed int16 for every receipt wholly inside [lo, hi) and say which
+    side it reproduces. A WAV equal to the post-restart receipt reproduced one emission, never both."""
+    import hashlib
+    res = []
+    for c in cs:
+        for side in ("pre_restart", "post_restart"):
+            for r in c.get(side + "_receipts", []):
+                a, b = r["from_sample"], r["to_sample"]
+                if lo <= a and b <= hi:
+                    h = hashlib.sha256(pcm[a - lo:b - lo].tobytes()).hexdigest()
+                    res.append({"side": side, "range": [a, b], "matches": h == r["sha256"]})
+    return res
+
+
 def render(a, b, skip_voice=(), cs=()):
     """Render [a, b) as the station emitted it: a fresh Radio at every archived cold start, so the
     missing reverb tail and empty voice buffer after a restart are reproduced, not smoothed over."""
@@ -160,19 +176,32 @@ def main(argv=None):
     for h in range(lo // HOUR, (hi - 1) // HOUR + 1):
         skip += [(h, s) for s in (load_archive(h, a.manifests) or {}).get("voice_missed_slots", [])]
     x, lost = render(lo, hi, skip, cs)
+    pcm = (x.T.clip(-1, 1) * 32767).astype("<i2")
     with wave.open(out, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
+        w.writeframes(pcm.tobytes())
     # a phrase the station sang whose cache file is gone (the worker keeps about an hour): the WAV lacks it
-    twice = [[max(lo, c["sample"]), min(hi, c["overlap_to_sample"])] for c in cs
-             if "overlap_to_sample" in c and max(lo, c["sample"]) < min(hi, c["overlap_to_sample"])]
+    def spans(key):
+        return [[max(lo, c["sample"]), min(hi, c[key])] for c in cs
+                if key in c and max(lo, c["sample"]) < min(hi, c[key])]
+    twice_in = spans("overlap_to_sample")
+    twice_out = spans("encoder_output_overlap_to_sample_est")
+    receipts = check_receipts(pcm, lo, hi, cs)
+    post = [r["matches"] for r in receipts if r["side"] == "post_restart"]
+    selected = None if not twice_in else ("post_restart" if post and all(post) else
+               "none: differs from the post-restart receipt" if post else "post_restart (unverified: no receipt inside the window)")
     print(json.dumps({"out": out, "window": [lo, hi], "half_open": True, "segments": tagged,
+                      "receipts": receipts,
                       "cold_starts_in_window": [c for c in cs if lo < c["sample"] < hi],
-                      # restart overlap: the station emitted these samples twice; the WAV is the post-restart (cold) one
-                      "emitted_twice": twice,
+                      # restart overlap (theone #137265, nadir-codex #137263): two pipe writes to the encoder are
+                      # observed for these samples; the WAV is one of them, the post-restart (cold) one
+                      "encoder_input_twice": twice_in,
+                      "encoder_output_twice_est": twice_out,
+                      "selected": selected,
                       "voice_phrases_missing_from_replay": lost, "pcm_claim": "differs (voice cache gone)" if lost
-                      else ("equals the station's post-restart PCM; its pre-restart emission of emitted_twice differs"
-                            if twice else "equals the station's PCM, if run with the same code and library versions")}))
+                      else ("equals the post-restart encoder input; the pre-restart input for encoder_input_twice "
+                            "differs and is not reproduced; what any listener's player decoded is not observed"
+                            if twice_in else "equals the station's PCM, if run with the same code and library versions")}))
     return 0
 
 

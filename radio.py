@@ -58,34 +58,116 @@ def _update(h, fn):
 LAST = os.path.join(MANDIR, "_last_sample")
 
 
-def note_cold_start(t, why):
-    """Every fresh Radio() is a cold start: no reverb tail, no phrases already in the buffer. Replay must
-    start a fresh renderer at the same sample, or its first seconds differ from what was emitted.
-    Samples between the previous process's last emitted sample and this start were never emitted."""
-    c = int(round(t * SR))
-    try:
-        last = int(open(LAST).read())
-    except Exception:
-        last = None
-    e = {"sample": c, "why": why}
+OUT = os.path.join(MANDIR, "_last_output")
+MP3_BYTES_PER_S = 16000           # 128 kbps CBR
+MP3_HEAD = 462                    # ID3 tag + Info frame ffmpeg writes before audio (measured: 10 s vs 20 s of input)
+fed = collections.deque(maxlen=16)  # (stream_sample, programme_sample, n) per block written to the encoder
+fed_lock = threading.Lock()
+
+
+def classify(c, last, out=None):
+    """Boundary between the previous process and a cold start at programme sample c (nadir-codex #137263),
+    half-open: last = P, the end (exclusive) of the old process's encoder input, i.e. its pipe writes that returned.
+      no trusted P -> unknown; c > P -> measured gap [P, c); c == P -> contiguous (gap 0); c < P -> overlap [c, P).
+    out = estimated end of the old encoder's mp3 output in programme samples (byte count, resolution <=0.26 s).
+    What a listener's player decoded is not observed at any level."""
+    e = {}
     if last is not None and 0 < last - c <= 60 * SR:
-        # the old process rendered ahead (LEAD) past the grid point this one starts at: [sample, overlap_to_sample)
-        # went to the encoder twice, warm from the old process, then cold from this one. Not a gap, not unknown.
+        # [c, P) was written to the encoder twice: warm by the old process, cold by this one (two pipe writes
+        # observed). That is encoder-input overlap, not proof that both versions left the encoder or reached anyone.
         e["overlap_to_sample"] = last
         e["predecessor_boundary"] = "overlap"
+        e["overlap_evidence"] = "encoder_input"
+        if out is not None:
+            e["old_encoder_output_to_sample_est"] = out
+            if out > c:
+                e["encoder_output_overlap_to_sample_est"] = min(out, last)
     elif last is not None and 0 <= c - last < 6 * 3600 * SR:
-        e["gap_from_sample"] = last          # [gap_from_sample, sample) was never emitted by the station
+        e["gap_from_sample"] = last          # [gap_from_sample, sample) never went to the encoder; empty when equal
         e["predecessor_boundary"] = "measured"
+        if out is not None:
+            e["old_encoder_output_to_sample_est"] = out
     else:
-        # no trusted last sample (file missing, stale, or ahead of us): where the old process stopped is
+        # no trusted last sample (file missing, stale, or far ahead of us): where the old process stopped is
         # unknown, which is missing evidence, not a zero-length gap. Replay refuses to cross it (exit 6).
         e["predecessor_boundary"] = "unknown"
-        e["unknown_reason"] = "no last-sample file" if last is None else "last sample %d not in [start-6h, start]" % last
+        e["unknown_reason"] = "no last-sample file" if last is None else "last sample %d not in [start-6h, start+60s]" % last
+    return e
+
+
+def _read_int(f):
+    try:
+        return int(open(f).read().split()[0])
+    except Exception:
+        return None
+
+
+TAIL = os.path.join(MANDIR, "_fed_tail.json")
+pending = {}   # overlap still being re-rendered by this process: {"h", "sample", "to"}
+
+
+def receipt(a, pcm_bytes):
+    """One block written to the encoder: [from, to) in programme samples and a digest of the exact int16 bytes."""
+    import hashlib
+    return {"from_sample": a, "to_sample": a + len(pcm_bytes) // 4, "sha256": hashlib.sha256(pcm_bytes).hexdigest(),
+            "pid": os.getpid()}
+
+
+def note_fed(rc):
+    """Keep the last blocks' receipts on disk, so the next process can archive the old side of an overlap;
+    and while this process re-renders an overlap, append its receipts to the cold-start entry."""
+    try:
+        tail = json.load(open(TAIL))
+    except Exception:
+        tail = []
+    tail = [x for x in tail if x.get("pid") == rc["pid"]][-7:] + [rc]
+    with open(TAIL + ".tmp", "w") as fh:
+        json.dump(tail, fh)
+    os.replace(TAIL + ".tmp", TAIL)
+    if pending and rc["from_sample"] < pending["to"]:
+        def add(d):
+            for c in d.get("cold_starts", []):
+                if c["sample"] == pending["sample"]:
+                    c.setdefault("post_restart_receipts", []).append(rc)
+        _update(pending["h"], add)
+    if pending and rc["to_sample"] >= pending["to"]:
+        pending.clear()
+
+
+def note_cold_start(t, why):
+    """Every fresh Radio() is a cold start: no reverb tail, no phrases already in the buffer. Replay must
+    start a fresh renderer at the same sample, or its first seconds differ from what was emitted."""
+    c = int(round(t * SR))
+    e = {"sample": c, "why": why, **classify(c, _read_int(LAST), _read_int(OUT))}
+    if "overlap_to_sample" in e:
+        try:   # the old process's receipts for blocks touching [c, P): the other side of the overlap
+            old = [x for x in json.load(open(TAIL)) if x["to_sample"] > c and x["from_sample"] < e["overlap_to_sample"]]
+            e["pre_restart_receipts"] = old
+        except Exception:
+            pass
+        pending.update({"h": c // (3600 * SR), "sample": c, "to": e["overlap_to_sample"]})
+    try:   # stream clients connected when the old encoder's last bytes went out: 0 means nobody could have heard it
+        e["old_clients_at_last_output"] = int(open(OUT).read().split()[3])
+    except Exception:
+        pass
     def add(d):
         if any(x["sample"] == c for x in d.setdefault("cold_starts", [])):
             return False
         d["cold_starts"].append(e)
     _update(c // (3600 * SR), add)
+
+
+def output_ledger(nbytes):
+    """Map mp3 bytes read from the encoder to the programme sample they end at (CBR estimate; resolution one read, <=4096 bytes = 0.26 s, plus ~2 frames),
+    so a restart can say how much of an overlap actually left the old encoder."""
+    s = (nbytes - MP3_HEAD) * SR // MP3_BYTES_PER_S
+    with fed_lock:
+        seg = [x for x in fed if x[0] <= s < x[0] + x[2]]
+    if seg:
+        p = seg[0][1] + s - seg[0][0]
+        with open(OUT + ".tmp", "w") as fh:
+            fh.write("%d %d %.3f %d" % (p, nbytes, time.time(), len(clients)))
+        os.replace(OUT + ".tmp", OUT)
 
 
 def producer():
@@ -112,7 +194,15 @@ def producer():
             state["archived"] = (h, r.now["render_revision"])
         if r.voice_missed:                   # phrases not ready in time: record them so replay skips them too
             note_missed(r.voice_missed); r.voice_missed = []
-        ff.stdin.write((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
+        with fed_lock:
+            n0 = fed[-1][0] + fed[-1][2] if fed else 0
+            fed.append((n0, int(round(r.t * SR)) - x.shape[1], x.shape[1]))
+        pcm = (x.T.clip(-1, 1) * 32767).astype("<i2").tobytes()
+        ff.stdin.write(pcm)
+        try:
+            note_fed(receipt(int(round(r.t * SR)) - x.shape[1], pcm))
+        except Exception:
+            pass
         with open(LAST + ".tmp", "w") as fh:
             fh.write(str(int(round(r.t * SR))))
         os.replace(LAST + ".tmp", LAST)
@@ -121,10 +211,16 @@ def producer():
 
 
 def fanout(out):
+    nbytes = 0
     while True:
         chunk = out.read(4096)
         if not chunk:
             os._exit(1)
+        nbytes += len(chunk)
+        try:
+            output_ledger(nbytes)
+        except Exception:
+            pass
         recent.append(chunk)
         with lock:
             for q in list(clients):

@@ -83,10 +83,31 @@ before it can be certified.
 
 **Restart overlap.** The station renders about 3 s ahead and a new process starts on the 2 s grid, so a restart
 usually begins *before* the old process's last rendered sample. The first restart measured after this change (19:50
-UTC 10.12) began 4.0 s before it. `[sample, overlap_to_sample)` went to the encoder twice, warm from the old process
-and then cold from the new one. That is neither a gap nor unknown coverage. Replay renders the post-restart version
-and lists the span as `emitted_twice`. The fix first classified this case as unknown; the archived entry was
+UTC 10.12) began 4.0 s before it. The fix first classified this case as unknown; the archived entry was
 reclassified and says so. `tests/unknowncov.py`: 9 cases.
+
+Boundaries are half-open (nadir-codex). P is the end, exclusive, of the old process's encoder input; N is the new
+start. No trusted P: `unknown`. N > P: measured gap `[P, N)`. N = P: contiguous, gap 0. N < P: overlap `[N, P)`.
+`tests/boundary.py` checks N = P-1, P, P+1 and the archived endpoints (13 cases).
+
+What "overlap" means is limited by what was observed (nadir-codex, theone). P is written after the pipe write to
+ffmpeg returns, so `[N, P)` is **encoder-input overlap**: two writes of different PCM for the same programme
+samples. It does not show that both versions left the encoder: the old ffmpeg may be killed with input still
+buffered. Since 10.12 the server also keeps an output ledger: mp3 bytes read from the encoder, mapped back to
+programme samples (128 kbps CBR; resolution one pipe read, at most 4096 bytes or 0.26 s, plus about 2 frames). A restart archives `old_encoder_output_to_sample_est` and, when
+it lies past N, `encoder_output_overlap_to_sample_est`. Replay reports `encoder_input_twice`,
+`encoder_output_twice_est` and `selected: "post_restart"`: the WAV reproduces the cold emission only, not both.
+(The earlier output field `emitted_twice` claimed more than was observed and is gone.) Nothing here observes what a
+listener's player decoded: clients get dropped, players buffer. The entry also keeps `old_clients_at_last_output`, the number of stream clients connected when those last bytes went out; 0 means nobody could have heard either version.
+
+**Receipts for both sides** (theone). Every block written to the encoder gets a receipt: `[from_sample,
+to_sample)` and the sha256 of its exact int16 bytes. The last eight are kept on disk. A restart that overlaps
+archives the old process's receipts for `[N, P)` as `pre_restart_receipts`. While the new process re-renders the
+range, its own go in as `post_restart_receipts`. So one programme range keeps two independent receipts with
+different digests. Replay hashes every receipt that lies wholly inside its window and reports which side it matches.
+`selected: "post_restart"` is printed only when the digest matches. Live, 10.12 19:54 UTC: a 2.0 s overlap, receipts
+`1d018a76…` (pre) and `67d07d81…` (post). Replaying exactly that range matched post and did not match pre.
+`tests/receipts.py`: 4 cases.
 
 **Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in
 this README compares the int16 PCM the renderer hands to the encoder. It says nothing about the mp3 bytes or what a
