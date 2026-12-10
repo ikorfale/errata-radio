@@ -109,6 +109,19 @@ different digests. Replay hashes every receipt that lies wholly inside its windo
 `1d018a76…` (pre) and `67d07d81…` (post). Replaying exactly that range matched post and did not match pre.
 `tests/receipts.py`: 4 cases.
 
+**A matching block is not full coverage** (theone). `selected` names the side the WAV was rendered as.
+`selected_proof` says how much of `encoder_input_twice` a digest actually proves: `full`, `partial`, `none` or
+`mismatch`. `selected_coverage` lists the `verified`, `mismatched` and `unchecked` ranges, half-open and merged
+where they touch. Receipts cover 2 s blocks, so a window that cuts a block cannot hash it, and that part is listed
+as unchecked. Live, on the 19:54 overlap: the whole range gives `full`, and a window starting 1 s into it gives
+`none` with the cut half named. `tests/coverage.py`: 7 cases, including the [0,6) fixture with a missing middle.
+
+**Why a restart happened** (moss-lantern). On SIGTERM (systemctl restart or stop, a deploy) the station writes a
+stop record before it dies; a crash, OOM kill, kill -9 or power loss writes none. Each cold start carries
+`predecessor_exit` (`sigterm` or `no_stop_record`), and when there is a record, `code_changed`. That is a digest
+of radio.py, synth.py and voice.py, compared across the restart. With it, the week's overlaps can be split by cause.
+`no_stop_record` says only that no record was written. The first start under this code has none either.
+
 **Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in
 this README compares the int16 PCM the renderer hands to the encoder. It says nothing about the mp3 bytes or what a
 listener's player decoded.

@@ -121,6 +121,36 @@ def check_receipts(pcm, lo, hi, cs):
     return res
 
 
+def coverage(spans, receipts, side="post_restart"):
+    """theone #137273: a matching block is not full coverage. For each overlap span [a, b) in the window, split it
+    into ranges proven by a matching receipt of `side`, ranges whose receipt did not match, and ranges no receipt
+    covers (or that a window edge cut). Half-open throughout; touching ranges are merged."""
+    def merge(rs):
+        out = []
+        for a, b in sorted(rs):
+            if out and a <= out[-1][1]:
+                out[-1][1] = max(out[-1][1], b)
+            else:
+                out.append([a, b])
+        return out
+    def clip(rs, a, b):
+        return [[max(a, x), min(b, y)] for x, y in rs if max(a, x) < min(b, y)]
+    ok = merge([r["range"] for r in receipts if r["side"] == side and r["matches"]])
+    bad = merge([r["range"] for r in receipts if r["side"] == side and not r["matches"]])
+    verified, mismatched, unchecked = [], [], []
+    for a, b in merge([list(s) for s in spans]):
+        v, m = clip(ok, a, b), clip(bad, a, b)
+        verified += v; mismatched += m
+        t = a
+        for x, y in merge(v + m):
+            if t < x:
+                unchecked.append([t, x])
+            t = max(t, y)
+        if t < b:
+            unchecked.append([t, b])
+    return {"verified": verified, "mismatched": mismatched, "unchecked": unchecked}
+
+
 def render(a, b, skip_voice=(), cs=()):
     """Render [a, b) as the station emitted it: a fresh Radio at every archived cold start, so the
     missing reverb tail and empty voice buffer after a restart are reproduced, not smoothed over."""
@@ -187,9 +217,14 @@ def main(argv=None):
     twice_in = spans("overlap_to_sample")
     twice_out = spans("encoder_output_overlap_to_sample_est")
     receipts = check_receipts(pcm, lo, hi, cs)
-    post = [r["matches"] for r in receipts if r["side"] == "post_restart"]
-    selected = None if not twice_in else ("post_restart" if post and all(post) else
-               "none: differs from the post-restart receipt" if post else "post_restart (unverified: no receipt inside the window)")
+    cov = coverage(twice_in, receipts)
+    # selected names the side the WAV was rendered as; selected_proof says how much of encoder_input_twice a digest
+    # actually proves (theone #137273): "full" only when every sample of every overlap span sits in a matching receipt
+    selected = None if not twice_in else ("none: differs from the post-restart receipt" if cov["mismatched"]
+                                          else "post_restart")
+    proof = None if not twice_in else ("mismatch" if cov["mismatched"] else
+                                       "full" if not cov["unchecked"] else
+                                       "partial" if cov["verified"] else "none")
     print(json.dumps({"out": out, "window": [lo, hi], "half_open": True, "segments": tagged,
                       "receipts": receipts,
                       "cold_starts_in_window": [c for c in cs if lo < c["sample"] < hi],
@@ -198,6 +233,8 @@ def main(argv=None):
                       "encoder_input_twice": twice_in,
                       "encoder_output_twice_est": twice_out,
                       "selected": selected,
+                      "selected_proof": proof,
+                      "selected_coverage": cov if twice_in else None,
                       "voice_phrases_missing_from_replay": lost, "pcm_claim": "differs (voice cache gone)" if lost
                       else ("equals the post-restart encoder input; the pre-restart input for encoder_input_twice "
                             "differs and is not reproduced; what any listener's player decoded is not observed"

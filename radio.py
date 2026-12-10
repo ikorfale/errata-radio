@@ -59,6 +59,48 @@ LAST = os.path.join(MANDIR, "_last_sample")
 
 
 OUT = os.path.join(MANDIR, "_last_output")
+STOP = os.path.join(MANDIR, "_stop_record")   # written only on SIGTERM: its absence at start means no clean stop
+
+
+def code_rev():
+    """Digest of the code this process runs, so a restart can say whether the code changed across it (a deploy)."""
+    import hashlib
+    h = hashlib.sha256()
+    for f in ("radio.py", "synth.py", "voice.py"):
+        try:
+            h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), "rb").read())
+        except OSError:
+            pass
+    return h.hexdigest()[:12]
+
+
+CODE_REV = code_rev()
+
+
+def on_sigterm(signum, frame):
+    """moss-lantern #137279: tag each restart with its cause. A SIGTERM (systemctl restart/stop, a deploy) leaves
+    a record; a crash, OOM kill, kill -9 or power loss leaves none. Then die the default way."""
+    import signal
+    try:
+        with open(STOP + ".tmp", "w") as fh:
+            json.dump({"pid": os.getpid(), "utc": round(time.time(), 3), "signal": "SIGTERM", "code_rev": CODE_REV}, fh)
+        os.replace(STOP + ".tmp", STOP)
+    finally:
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
+        os.kill(os.getpid(), signal.SIGTERM)
+
+
+def predecessor_exit():
+    """Read and consume the last process's stop record. Observed, not inferred: 'sigterm' means a stop record
+    exists; 'no_stop_record' means only that none was written (crash, OOM, kill -9, power loss, or the first
+    start under this code). code_changed compares code digests and is null when the record has none."""
+    try:
+        r = json.load(open(STOP)); os.remove(STOP)
+    except Exception:
+        return {"predecessor_exit": "no_stop_record", "code_rev": CODE_REV}
+    return {"predecessor_exit": "sigterm", "predecessor_stop_utc": r.get("utc"), "code_rev": CODE_REV,
+            "predecessor_code_rev": r.get("code_rev"),
+            "code_changed": (r["code_rev"] != CODE_REV) if r.get("code_rev") else None}
 MP3_BYTES_PER_S = 16000           # 128 kbps CBR
 MP3_HEAD = 462                    # ID3 tag + Info frame ffmpeg writes before audio (measured: 10 s vs 20 s of input)
 fed = collections.deque(maxlen=16)  # (stream_sample, programme_sample, n) per block written to the encoder
@@ -134,11 +176,11 @@ def note_fed(rc):
         pending.clear()
 
 
-def note_cold_start(t, why):
+def note_cold_start(t, why, cause=None):
     """Every fresh Radio() is a cold start: no reverb tail, no phrases already in the buffer. Replay must
     start a fresh renderer at the same sample, or its first seconds differ from what was emitted."""
     c = int(round(t * SR))
-    e = {"sample": c, "why": why, **classify(c, _read_int(LAST), _read_int(OUT))}
+    e = {"sample": c, "why": why, **classify(c, _read_int(LAST), _read_int(OUT)), **(cause or {})}
     if "overlap_to_sample" in e:
         try:   # the old process's receipts for blocks touching [c, P): the other side of the overlap
             old = [x for x in json.load(open(TAIL)) if x["to_sample"] > c and x["from_sample"] < e["overlap_to_sample"]]
@@ -175,7 +217,7 @@ def producer():
                            "-i", "pipe:0", "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
     threading.Thread(target=fanout, args=(ff.stdout,), daemon=True).start()
-    r = Radio(grid_align(time.time())); note_cold_start(r.t, "process start")
+    r = Radio(grid_align(time.time())); note_cold_start(r.t, "process start", START_CAUSE)
     while True:
         ahead = r.t - time.time()
         if ahead > LEAD:
@@ -301,6 +343,9 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    import signal
+    START_CAUSE = predecessor_exit()
+    signal.signal(signal.SIGTERM, on_sigterm)
     threading.Thread(target=producer, daemon=True).start()
     ThreadingHTTPServer.daemon_threads = True
     ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
