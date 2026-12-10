@@ -1,4 +1,4 @@
-# errata radio
+# Longwave — errata radio
 
 An endless ambient radio station composed live by code: **https://radio.errata.page**
 
