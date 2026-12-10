@@ -36,6 +36,24 @@ DP_SCALES = {"deep-night": ["aeolian", "phrygian", "dorian"], "before-dawn": ["d
              "dawn": ["lydian", "ionian", "mixolydian"], "morning": ["ionian", "lydian", "mixolydian"],
              "noon": ["ionian", "mixolydian", "lydian"], "afternoon": ["mixolydian", "dorian", "ionian"],
              "dusk": ["dorian", "aeolian", "mixolydian"], "night": ["aeolian", "dorian", "phrygian"]}
+# Loudness trim per programme (dB, applied before the soft saturator), measured by tests/calib.py
+# toward a contour: night quieter on purpose (-20/-19 LUFS), day around -16 LUFS.
+TRIM_DB = {"deep-night": -0.7, "before-dawn": -2.6, "dawn": -4.4, "morning": -5.3, "noon": -4.4,
+           "afternoon": -5.3, "dusk": -2.8, "night": -2.5}
+
+
+def trim_gain(t):
+    """Linear gain per sample; a programme's trim fades in over the first 60 s after it starts."""
+    t = np.asarray(t, dtype=float)
+    hod = (t // 3600) % 24
+    dp = (hod // 3).astype(int)
+    cur = np.array([TRIM_DB.get(d["id"], 0.0) for d in DAYPARTS])[dp]
+    prev = np.array([TRIM_DB.get(d["id"], 0.0) for d in DAYPARTS])[(dp - 1) % 8]
+    since = t - (t // 10800) * 10800
+    w = np.clip(since / 60.0, 0, 1)
+    return 10 ** ((prev + (cur - prev) * w) / 20)
+
+
 NOTE = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
 
 
@@ -319,7 +337,7 @@ class Radio:
                 wet = np.concatenate([wet, self.rev_tail[:, k:]], axis=1)
         self.rev_tail = wet[:, n:]
         mix = 0.55 * out + 0.45 * wet[:, :n]
-        mix = np.tanh(mix * 1.2) * 0.8
+        mix = np.tanh(mix * 1.2 * trim_gain(self.t + np.arange(n) / SR)) * 0.8
         ch = chord_for(mv, int((self.t - mv["hour"] * 3600) // mv["slot"]))[1]
         self.now = {"t": self.t, "movement": mv["name"], "key": mv["key"], "chord": [NOTE[m % 12] for m in ch],
                     "slot_seconds": round(mv["slot"], 1), "reverb_seconds": round(mv["rev"], 1),

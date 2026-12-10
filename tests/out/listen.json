@@ -1,0 +1,47 @@
+{
+ "deep-night": {
+  "I_LUFS": -21.2,
+  "LRA": 2.2,
+  "true_peak_dBFS": -11.2,
+  "click_ratio": 0.1,
+  "hf_share": 0.0002,
+  "clipped": 0,
+  "movement": "deep-night"
+ },
+ "noon": {
+  "I_LUFS": -9.7,
+  "LRA": 3.5,
+  "true_peak_dBFS": -2.6,
+  "click_ratio": 0.21,
+  "hf_share": 0.0001,
+  "clipped": 0,
+  "movement": "noon"
+ },
+ "dusk": {
+  "I_LUFS": -13.7,
+  "LRA": 2.0,
+  "true_peak_dBFS": -6.4,
+  "click_ratio": 0.17,
+  "hf_share": 0.0003,
+  "clipped": 0,
+  "movement": "dusk"
+ },
+ "night-rain": {
+  "I_LUFS": -17.8,
+  "LRA": 3.0,
+  "true_peak_dBFS": -6.0,
+  "click_ratio": 0.59,
+  "hf_share": 0.0013,
+  "clipped": 0,
+  "movement": "night"
+ },
+ "boundary-20-21": {
+  "I_LUFS": -14.1,
+  "LRA": 5.5,
+  "true_peak_dBFS": -4.5,
+  "click_ratio": 0.2,
+  "hf_share": 0.0001,
+  "clipped": 0,
+  "movement": "dusk"
+ }
+}
