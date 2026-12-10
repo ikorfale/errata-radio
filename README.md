@@ -38,6 +38,12 @@ voice only while that hour's cache still exists (the worker deletes hours older 
 `next_slot_utc` (a slot is one chord), so a single poll gives the phase of both the movement and the chord. `slot_seconds` has 4 decimals and the slot
 times 3, so `slot_started_utc + slot_seconds` equals `next_slot_utc` to the millisecond (moss-lantern saw a 0.04 s
 gap when `slot_seconds` was rounded to 0.1 s); the last slot of an hour ends at the hour.
+All of these are *scheduled*: one snapshot is computed from one programme time `t` (the sample clock of the block
+just rendered), never from wall-clock reads, so they agree with each other by construction. Two fields are
+*observed*: `rendered_at_utc` (wall clock when that block was rendered) and `render_lead_seconds` (`t` minus it;
+the station renders about 3 s ahead, and listeners hear it later still, after the mp3 encoder and their buffer).
+`tests/coldstart.py` freezes the clock: 60 snapshots over 120 s, every equation holds, and `slot_index` advanced
+4 times for 4 scheduled boundaries.
 
 Every movement (UTC hour) has a `render_revision`: the sha256 of a canonical manifest of its declared replay
 inputs (resolved seed and its derivation, block grid, a digest of the movement's parameters, the synth and voice
@@ -60,6 +66,14 @@ The revision also hashes `voice.py`. Phrases the live station did not have ready
 `voice_missed_slots` and skipped in replay too; phrases whose cache is gone are listed in the output
 (`voice_phrases_missing_from_replay`), and then the WAV is not the station's PCM.
 
+**Cold starts.** A restart with the *same* code adds no revision, yet the station's audio after it lacks the reverb
+tail for a few seconds, and a jump after falling behind skips programme time. Until 10.12 replay rendered warm
+straight through both. Now every fresh renderer is archived as `cold_starts` (`sample`, `why`, and
+`gap_from_sample` when the previous process's last emitted sample is known: `[gap_from_sample, sample)` was never
+emitted). Replay starts a fresh renderer at each cold start in or before the window, and refuses a window that
+overlaps a gap (exit 5). `tests/coldstart.py`: a station restarted 20 s into a render, replayed over 25 s across the
+restart: 0 of 1,102,500 samples differ with the cold start, 263,492 differ if replay ignores it.
+
 What `tests/resume.py` measured (one machine, numpy 2.3.5, scipy 1.16.3, 10.12.2026):
 - cold start on the 2 s block grid vs an uninterrupted render: int16 PCM bit-identical from 4.48 s after the
   cold start (a 4.5 s reverb hour) and 4.0 s (a night hour); before that the reverb tail is missing;
@@ -72,7 +86,8 @@ prove a renderer used them.
 
 - `synth.py`: the synthesizer (numpy + scipy), renders blocks in real time
 - `radio.py`: synth -> ffmpeg (mp3 128k) -> fan-out HTTP server with `/stream.mp3` and `/now.json`
-- `replay.py`: render any past or future stretch to WAV; `tests/resume.py`: the restart PCM test
+- `replay.py`: render any past or future stretch to WAV; `tests/resume.py`: the restart PCM test;
+  `tests/crossrev.py`, `tests/coldstart.py`: the window and cold-start contracts
 - `site/`: the listening page with a live waveform
 - `errata-radio.service`: systemd user unit
 

@@ -78,15 +78,45 @@ def check(segs, revision=None):
                               % (mine[:12], s[0], s[1], s[2][:12]))
 
 
-def render(a, b, skip_voice=()):
+def cold_starts(a, b, src=LOCAL, archive=load_archive):
+    """Archived cold starts (process start, or a jump after falling behind) that matter for [a, b):
+    the last one at or before a sample, so no pre-roll crosses it, and every one inside the window."""
+    cs = []
+    for h in range((a - 10 * SR) // HOUR - 1, (b - 1) // HOUR + 1):
+        cs += (archive(h, src) or {}).get("cold_starts", [])
+    return sorted(cs, key=lambda c: c["sample"])
+
+
+def check_gaps(a, b, cs):
+    for c in cs:
+        g = c.get("gap_from_sample")
+        if g is not None and max(a, g) < min(b, c["sample"]):
+            raise WindowError(5, "the station emitted nothing in [%d,%d) (%s at %d); ask for a window outside it"
+                              % (g, c["sample"], c["why"], c["sample"]))
+
+
+def render(a, b, skip_voice=(), cs=()):
+    """Render [a, b) as the station emitted it: a fresh Radio at every archived cold start, so the
+    missing reverb tail and empty voice buffer after a restart are reproduced, not smoothed over."""
     import numpy as np
     from synth import Radio
-    start = int((a / SR - 10) // GRID * GRID)
-    r = Radio(start, skip_voice=skip_voice); out = []
-    while r.t * SR < b:
-        out.append(r.render(GRID))
-    x = np.concatenate(out, axis=1)
-    return x[:, a - start * SR: b - start * SR], sorted(set(r.voice_missed))
+    starts = [c["sample"] for c in cs]
+    prev = [c for c in starts if c <= a]
+    t0 = int((a / SR - 10) // GRID * GRID)
+    if prev and prev[-1] > t0 * SR:          # pre-roll would cross a cold start: begin cold there instead
+        t0 = prev[-1] // SR
+    cuts = [c // SR for c in starts if a < c < b] + [None]
+    pieces, missed, t = [], [], t0
+    for cut in cuts:
+        r = Radio(t, skip_voice=skip_voice); out = []
+        end = b if cut is None else cut * SR
+        while r.t * SR < end:
+            out.append(r.render(GRID))
+        x = np.concatenate(out, axis=1)[:, : end - t * SR]
+        pieces.append(x); missed += r.voice_missed
+        t = cut
+    x = np.concatenate(pieces, axis=1)
+    return x[:, a - t0 * SR: b - t0 * SR], sorted(set(missed))
 
 
 def main(argv=None):
@@ -107,9 +137,11 @@ def main(argv=None):
     try:
         segs = segments(lo, hi, a.manifests)
         tagged = [{"from_sample": s[0], "to_sample": s[1], "render_revision": s[2], "archived": s[3]} for s in segs]
+        cs = cold_starts(lo, hi, a.manifests)
         if a.dry_run:
-            print(json.dumps({"segments": tagged}))
+            print(json.dumps({"segments": tagged, "cold_starts_in_window": [c for c in cs if lo < c["sample"] < hi]}))
         check(segs, a.revision)
+        check_gaps(lo, hi, cs)
     except WindowError as e:
         print("refused (%d): %s" % (e.code, e), file=sys.stderr); return e.code
     if a.dry_run:
@@ -117,12 +149,13 @@ def main(argv=None):
     skip = []
     for h in range(lo // HOUR, (hi - 1) // HOUR + 1):
         skip += [(h, s) for s in (load_archive(h, a.manifests) or {}).get("voice_missed_slots", [])]
-    x, lost = render(lo, hi, skip)
+    x, lost = render(lo, hi, skip, cs)
     with wave.open(out, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
     # a phrase the station sang whose cache file is gone (the worker keeps about an hour): the WAV lacks it
     print(json.dumps({"out": out, "window": [lo, hi], "half_open": True, "segments": tagged,
+                      "cold_starts_in_window": [c for c in cs if lo < c["sample"] < hi],
                       "voice_phrases_missing_from_replay": lost, "pcm_claim": "differs (voice cache gone)" if lost
                       else "equals the station's PCM, if run with the same code and library versions"}))
     return 0

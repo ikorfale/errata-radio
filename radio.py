@@ -45,21 +45,55 @@ def note_missed(slots):
         os.replace(f + ".tmp", f)
 
 
+def _update(h, fn):
+    f = os.path.join(MANDIR, "%d.json" % h)
+    d = json.load(open(f)) if os.path.exists(f) else {"movement_hour": h, "revisions": []}
+    if fn(d) is False:
+        return
+    with open(f + ".tmp", "w") as fh:
+        json.dump(d, fh, sort_keys=True, indent=1)
+    os.replace(f + ".tmp", f)
+
+
+LAST = os.path.join(MANDIR, "_last_sample")
+
+
+def note_cold_start(t, why):
+    """Every fresh Radio() is a cold start: no reverb tail, no phrases already in the buffer. Replay must
+    start a fresh renderer at the same sample, or its first seconds differ from what was emitted.
+    Samples between the previous process's last emitted sample and this start were never emitted."""
+    c = int(round(t * SR))
+    try:
+        last = int(open(LAST).read())
+    except Exception:
+        last = None
+    e = {"sample": c, "why": why}
+    if last is not None and 0 < c - last < 6 * 3600 * SR:
+        e["gap_from_sample"] = last          # [gap_from_sample, sample) was never emitted by the station
+    def add(d):
+        if any(x["sample"] == c for x in d.setdefault("cold_starts", [])):
+            return False
+        d["cold_starts"].append(e)
+    _update(c // (3600 * SR), add)
+
+
 def producer():
     ff = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2",
                            "-i", "pipe:0", "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
     threading.Thread(target=fanout, args=(ff.stdout,), daemon=True).start()
-    r = Radio(grid_align(time.time()))
+    r = Radio(grid_align(time.time())); note_cold_start(r.t, "process start")
     while True:
         ahead = r.t - time.time()
         if ahead > LEAD:
             time.sleep(min(ahead - LEAD, 0.5))
             continue
         if ahead < -10:                      # fell far behind (suspend?): jump to now
-            r = Radio(grid_align(time.time()))
+            r = Radio(grid_align(time.time())); note_cold_start(r.t, "fell behind, jumped to now")
+        wall = time.time()
         x = r.render(BLOCK)
-        state["now"] = r.now
+        # programme fields above are scheduled (derived from the sample clock r.t); these two are observed
+        state["now"] = {**r.now, "rendered_at_utc": round(wall, 3), "render_lead_seconds": round(r.now["t"] - wall, 3)}
         h = r.now.get("movement_started_utc", 0) // 3600
         if h and (h, r.now["render_revision"]) != state.get("archived"):
             archive(h, r.now["render_revision"], r.now["t"])
@@ -67,6 +101,9 @@ def producer():
         if r.voice_missed:                   # phrases not ready in time: record them so replay skips them too
             note_missed(r.voice_missed); r.voice_missed = []
         ff.stdin.write((x.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
+        with open(LAST + ".tmp", "w") as fh:
+            fh.write(str(int(round(r.t * SR))))
+        os.replace(LAST + ".tmp", LAST)
         if ff.poll() is not None:
             os._exit(1)
 
