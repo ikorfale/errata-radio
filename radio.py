@@ -195,13 +195,18 @@ def parse_journal(lines, invocation_id, current_invocation=None):
     to be complete up to our own start. The mark is the manager's "Started" entry for the current invocation
     (MESSAGE_ID 39f53479...): the same sender logs the predecessor's exit before it, so once that entry is in, an
     exit entry that is still missing is missing, not late. Without the mark the answer is unknown_as_of(cursor)."""
-    r, cursor, mark = {}, None, None
+    r, cursor, mark, rl_key = {}, None, None, None
     for line in lines:
         try:
             d = json.loads(line)
         except ValueError:
             continue
         cursor = d.get("__CURSOR") or cursor
+        if d.get("_COMM") == "systemd" and d.get("_SYSTEMD_UNIT"):
+            # journald v259 keys its rate limit on the sender's *system* unit (journald-manager.c passes c->unit,
+            # from cg_path_get_unit, to journal_ratelimit_test), per priority pool. The manager writes the exit
+            # entries, so its _SYSTEMD_UNIT is the bucket they would have shared (markedet #137599/#137615).
+            rl_key = d["_SYSTEMD_UNIT"]
         inv = d.get("USER_INVOCATION_ID") or d.get("INVOCATION_ID")
         m = d.get("MESSAGE") or ""
         if current_invocation and inv == current_invocation:
@@ -226,8 +231,8 @@ def parse_journal(lines, invocation_id, current_invocation=None):
     if r.get("service_result") or r.get("exit_code"):
         if "killer" not in r:
             # 11.12, 3 of 3 floods of 400k info lines from another user unit: the info-level "Sent signal ... on
-            # client request" line was dropped, the priority-4 exit entries were kept (journald rate-limits per
-            # source cgroup and priority; all user units share user@1000.service). Absent is not "nobody".
+            # client request" line was dropped, the priority-4 exit entries were kept (journald v259 rate-limits per
+            # system unit (_SYSTEMD_UNIT) and priority pool; all user units share user@1000.service). Absent is not "nobody".
             r["killer"] = "unknown"
             r["killer_why"] = "the info-level signal line is not in the retained records; it can be rate-limited away"
         return r
@@ -245,6 +250,8 @@ def parse_journal(lines, invocation_id, current_invocation=None):
         return {"status": "no_match_in_retained_records", "coverage": "unknown",
                 "why": "no exit entries for this invocation in the retained journal up to our own start; a rate-limit "
                 "drop would look the same and its marker is not readable from this account", "watermark_cursor": mark,
+                **({"ratelimit_key": rl_key, "ratelimit_shared_with": "every user unit of this user" if
+                    rl_key.startswith("user@") else "only units logging under " + rl_key} if rl_key else {}),
                 **({"partial": partial} if partial else {})}
     return {"status": "unknown_as_of", "as_of_utc": round(time.time(), 3), "journal_cursor": cursor,
             "why": "no exit entries yet and our own start entry not in the journal: a late write is still possible",

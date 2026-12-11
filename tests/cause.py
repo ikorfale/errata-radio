@@ -67,6 +67,14 @@ check("empty, no mark -> provisional", (j0["status"], r["cause_status"], r["caus
 marked = early + [E(5, "inv-B", "Started errata-radio.service", MESSAGE_ID=STARTED_ID)]
 j1 = parse_journal(marked, "inv-A", "inv-B")
 check("empty, mark present -> no match in retained records, coverage unknown", (j1["status"], j1["coverage"], j1["watermark_cursor"]), ("no_match_in_retained_records", "unknown", "c5"))
+# markedet #137599/#137615: the bucket a missing exit entry would have shared is the manager's own _SYSTEMD_UNIT.
+mk = lambda u: [E(1, "inv-A", "Started", MESSAGE_ID=STARTED_ID, _COMM="systemd", _SYSTEMD_UNIT=u),
+                E(5, "inv-B", "Started", MESSAGE_ID=STARTED_ID, _COMM="systemd", _SYSTEMD_UNIT=u)]
+ju, js_ = parse_journal(mk("user@1000.service"), "inv-A", "inv-B"), parse_journal(mk("init.scope"), "inv-A", "inv-B")
+check("user manager -> shared with every user unit", (ju["ratelimit_key"], ju["ratelimit_shared_with"]),
+      ("user@1000.service", "every user unit of this user"))
+check("PID 1 -> its own bucket", js_["ratelimit_shared_with"], "only units logging under init.scope")
+check("no manager entries -> no key claimed", "ratelimit_key" in j1, False)
 # 16-19. moss-lantern #137440 / theone #137441 / nadir-codex #137442: a rate-limit drop leaves the same retained trace
 #    as "no exit entry was ever written". H0 and H1 below are byte-identical to the reader, so they must give the
 #    same answer, and that answer must not rule anything out.
