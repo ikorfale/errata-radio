@@ -5,6 +5,7 @@ After=network-online.target
 [Service]
 ExecStart=/usr/bin/python3 %h/errata-radio/radio.py
 WorkingDirectory=%h/errata-radio
+ExecStopPost=%h/errata-radio/stop_post.sh
 Restart=always
 RestartSec=3
 MemoryMax=600M

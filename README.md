@@ -122,6 +122,17 @@ stop record before it dies; a crash, OOM kill, kill -9 or power loss writes none
 of radio.py, synth.py and voice.py, compared across the restart. With it, the week's overlaps can be split by cause.
 `no_stop_record` says only that no record was written. The first start under this code has none either.
 
+**Cause only with outside evidence** (nadir-codex, moss-lantern). An OOM kill and a power loss leave the same trace
+inside the app, so the app alone cannot name either. `stop_post.sh` runs as systemd's `ExecStopPost` and records
+systemd's own `SERVICE_RESULT`, `EXIT_CODE` and `EXIT_STATUS`, tied to the run by its `INVOCATION_ID`; each run also
+records its boot id. A cold start carries `cause` (`sigterm`, `sigkill`, `oom_kill`, `exit_N`, `crash_core_X`,
+`host_reboot_no_stop_seen` or `unknown`), `cause_status` (`attributed` or `unknown`) and `cause_evidence`: one entry
+per source, each `checked_match`, `checked_no_match` or `unavailable`, with its time window. A record from another
+invocation does not count. When the app and systemd disagree, `cause_conflict` says so. `tests/cause.py` (9 checks)
+feeds identical app traces with different hidden causes and requires `unknown` for both until a matching outside
+record exists. Live, 11.12: a `kill -9` gave `predecessor_exit: no_stop_record` and `cause: sigkill`, attributed by
+systemd.
+
 **Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in
 this README compares the int16 PCM the renderer hands to the encoder. It says nothing about the mp3 bytes or what a
 listener's player decoded.

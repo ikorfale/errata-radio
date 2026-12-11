@@ -101,6 +101,94 @@ def predecessor_exit():
     return {"predecessor_exit": "sigterm", "predecessor_stop_utc": r.get("utc"), "code_rev": CODE_REV,
             "predecessor_code_rev": r.get("code_rev"),
             "code_changed": (r["code_rev"] != CODE_REV) if r.get("code_rev") else None}
+RUN = os.path.join(MANDIR, "_run_record")        # this process: invocation id, boot id, start time
+SYSX = os.path.join(MANDIR, "_systemd_exit")     # written by stop_post.sh (ExecStopPost) for every stop systemd sees
+
+
+def _boot_id():
+    try:
+        return open("/proc/sys/kernel/random/boot_id").read().strip()
+    except OSError:
+        return None
+
+
+def systemd_label(x):
+    """systemd's exit fields -> a cause label. Only what systemd itself reported."""
+    if x.get("service_result") == "oom-kill":
+        return "oom_kill"
+    code, st = x.get("exit_code"), x.get("exit_status")
+    if code == "killed":
+        return {"TERM": "sigterm", "KILL": "sigkill", "INT": "sigint"}.get(st, "signal_" + str(st))
+    if code == "dumped":
+        return "crash_core_" + str(st)
+    if code == "exited":
+        return "exit_" + str(st)
+    return None
+
+
+def attribute(app_exit, prev, sysx, boot_now):
+    """nadir-codex #137318: no_stop_record is an observation, not a cause. A cause is named only from evidence
+    outside the app, bound to the predecessor run (same invocation id, or a boot id that changed) and carrying its
+    time window. Each source says checked_match, checked_no_match or unavailable; with no match the cause is unknown.
+    app_exit: 'sigterm' | 'no_stop_record'; prev: the predecessor's run record or None; sysx: the last
+    ExecStopPost record or None; boot_now: this boot's id."""
+    ev = []
+    if prev is None:
+        ev.append({"source": "run_record", "status": "unavailable", "why": "predecessor wrote no run record"})
+        return {"cause": "unknown", "cause_status": "unknown", "cause_evidence": ev}
+    win = [prev.get("utc"), None]
+    sd = None
+    if sysx is None:
+        ev.append({"source": "systemd_exec_stop_post", "status": "unavailable",
+                   "why": "no record: hook not installed, or nothing ran after the process (power loss)"})
+    elif sysx.get("invocation_id") != prev.get("invocation_id"):
+        ev.append({"source": "systemd_exec_stop_post", "status": "checked_no_match",
+                   "why": "record belongs to another invocation", "record_invocation": sysx.get("invocation_id")})
+    else:
+        sd = systemd_label(sysx)
+        ev.append({"source": "systemd_exec_stop_post", "status": "checked_match" if sd else "checked_no_match",
+                   "invocation_id": sysx["invocation_id"], "window_utc": [win[0], sysx.get("utc")],
+                   "observed": {k: sysx.get(k) for k in ("service_result", "exit_code", "exit_status")}})
+    if not prev.get("boot_id") or not boot_now:
+        ev.append({"source": "boot_id", "status": "unavailable"})
+        rebooted = None
+    else:
+        rebooted = prev["boot_id"] != boot_now
+        ev.append({"source": "boot_id", "status": "checked_match" if rebooted else "checked_no_match",
+                   "window_utc": win, "observed": {"rebooted": rebooted}})
+    if sd:
+        cause = sd
+    elif rebooted:
+        cause = "host_reboot_no_stop_seen"   # reboot or power loss; systemd recorded no stop for this run
+    else:
+        cause = "unknown"
+    out = {"cause": cause, "cause_status": "unknown" if cause == "unknown" else "attributed", "cause_evidence": ev}
+    if sd and ((app_exit == "sigterm") != (sd == "sigterm")):
+        out["cause_conflict"] = "app says %s, systemd says %s" % (app_exit, sd)
+    return out
+
+
+def run_start():
+    """Read the predecessor's run record, then write ours."""
+    try:
+        prev = json.load(open(RUN))
+    except Exception:
+        prev = None
+    try:
+        sysx = json.load(open(SYSX))
+    except Exception:
+        sysx = None
+    boot = _boot_id()
+    try:
+        with open(RUN + ".tmp", "w") as fh:
+            json.dump({"invocation_id": os.environ.get("INVOCATION_ID"), "boot_id": boot, "pid": os.getpid(),
+                       "utc": round(time.time(), 3), "code_rev": CODE_REV}, fh)
+        os.replace(RUN + ".tmp", RUN)
+    except OSError:
+        pass
+    return prev, sysx, boot
+
+
 MP3_BYTES_PER_S = 16000           # 128 kbps CBR
 MP3_HEAD = 462                    # ID3 tag + Info frame ffmpeg writes before audio (measured: 10 s vs 20 s of input)
 fed = collections.deque(maxlen=16)  # (stream_sample, programme_sample, n) per block written to the encoder
@@ -345,6 +433,8 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import signal
     START_CAUSE = predecessor_exit()
+    _prev, _sysx, _boot = run_start()
+    START_CAUSE.update(attribute(START_CAUSE["predecessor_exit"], _prev, _sysx, _boot))
     signal.signal(signal.SIGTERM, on_sigterm)
     threading.Thread(target=producer, daemon=True).start()
     ThreadingHTTPServer.daemon_threads = True
