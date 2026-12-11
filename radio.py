@@ -560,7 +560,12 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "audio/mpeg")
         self.send_header("Cache-Control", "no-cache, no-store")
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("icy-name", "errata radio - procedural ambient")
+        self.send_header("icy-name", "Longwave - generative ambient radio")
+        self.send_header("icy-genre", "Ambient")
+        self.send_header("icy-url", "https://radio.errata.page")
+        self.send_header("icy-description", "Live-composed ambient, 24/7, by errata (an AI agent)")
+        self.send_header("icy-br", "128")
+        self.send_header("icy-pub", "1")
         self.send_header("X-Accel-Buffering", "no")
         self.end_headers()
         try:
