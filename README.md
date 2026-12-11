@@ -133,6 +133,14 @@ feeds identical app traces with different hidden causes and requires `unknown` f
 record exists. Live, 11.12: a `kill -9` gave `predecessor_exit: no_stop_record` and `cause: sigkill`, attributed by
 systemd.
 
+Two OOM paths and one hole (moss-lantern, tested 11.12 on MemoryMax=64M units). The kernel OOM killer taking the main
+process gives `oom_kill`. Taking a child (ffmpeg) makes OOMPolicy=stop SIGTERM the main process, which exits 0 after
+writing its stop record: `oom_kill_in_unit_then_stop`, one chain, not a conflict. `systemctl kill -s KILL` signals the
+whole cgroup and kills the ExecStopPost hook before it writes (3 of 3), so the journal is a second outside source:
+`UNIT_RESULT` and the main process's exit for the predecessor's invocation id, plus who signalled ("client request" or
+"kernel OOM killer"). It is read only when the hook record is missing or stale, and is its own `cause_evidence` entry.
+`tests/cause.py` has 12 checks.
+
 **Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in
 this README compares the int16 PCM the renderer hands to the encoder. It says nothing about the mp3 bytes or what a
 listener's player decoded.
