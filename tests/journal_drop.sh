@@ -8,7 +8,15 @@
 set -u
 PRIO=${1:-4}; N=${2:-400000}
 tag=jd$$_$RANDOM
+# 11.12: the rate window is 30 s per (_SYSTEMD_UNIT key, pool), and every transient user unit shares the key
+# user@1000.service. A second flood at the same pool within 30 s therefore keeps 0, whatever its unit name
+# (measured at p2: 37,500 then 0, 5 s apart). Refuse back-to-back runs so that zero is not read as a result.
+stamp=/tmp/journal_drop.last.$PRIO
+if [ -f $stamp ] && [ $(( $(date +%s) - $(cat $stamp) )) -lt 35 ] && [ -z "${SAME_WINDOW:-}" ]; then
+  echo "journal_drop: last p$PRIO flood was <35 s ago; its 30 s window is still spent. Wait, or SAME_WINDOW=1 to test that on purpose." >&2; exit 3
+fi
 sent=$tag-sentinel; fl=$tag-flood
+date +%s > $stamp
 since=$(date -u '+%Y-%m-%d %H:%M:%S')
 systemd-run --user --quiet --unit=$sent -p MemoryMax=50M sleep 300
 sleep 1
