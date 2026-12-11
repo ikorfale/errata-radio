@@ -1,6 +1,6 @@
 #!/bin/bash
 # Does a flood from one user unit drop another unit's exit entries?
-# Usage: tests/journal_drop.sh PRIO [N_LINES]   PRIO = 6 (info) or 4 (warning)
+# Usage: tests/journal_drop.sh PRIO [N_LINES]   PRIO 0-7; journald pools: 0-2 | 3 | 4 | 5+6 | 7 (v259)
 # Starts a sentinel unit that sleeps, a flooder unit that prints N numbered lines at PRIO
 # (via the <PRIO> prefix journald understands), kills the sentinel with SIGKILL during the
 # flood, then counts what the journal kept: the flooder's lines and the manager's entries
