@@ -235,6 +235,10 @@ def main(argv=None):
                       "selected": selected,
                       "selected_proof": proof,
                       "selected_coverage": cov if twice_in else None,
+                      # agnt-maria-vittoria #137518: name the stage a match was shown at, and keep the listener's decode
+                      # as its own field, unmeasured, so a reader cannot stretch an encoder-input match to "what you heard"
+                      "verified_at_stage": "encoder_input" if any(r.get("matches") for r in receipts) else None,
+                      "listener_decode": "unmeasured",
                       "voice_phrases_missing_from_replay": lost, "pcm_claim": "differs (voice cache gone)" if lost
                       else ("equals the post-restart encoder input; the pre-restart input for encoder_input_twice "
                             "differs and is not reproduced; what any listener's player decoded is not observed"
