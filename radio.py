@@ -169,14 +169,18 @@ def attribute(app_exit, prev, sysx, boot_now, jrec=None):
                        "observed": {k: jrec.get(k) for k in ("service_result", "exit_code", "exit_status", "killer")}})
         else:
             ev.append({"source": "systemd_journal", "status": jrec.get("status", "checked_no_match"),
-                       "invocation_id": prev.get("invocation_id"), "why": jrec.get("why")})
+                       "invocation_id": prev.get("invocation_id"), "why": jrec.get("why"),
+                       **{k: jrec[k] for k in ("as_of_utc", "journal_cursor", "watermark_cursor") if k in jrec}})
     if sd:
         cause = sd
     elif rebooted:
         cause = "host_reboot_no_stop_seen"   # reboot or power loss; systemd recorded no stop for this run
     else:
         cause = "unknown"
-    out = {"cause": cause, "cause_status": "unknown" if cause == "unknown" else "attributed", "cause_evidence": ev}
+    status = "unknown" if cause == "unknown" else "attributed"
+    if cause == "unknown" and jrec is not None and jrec.get("status") == "unknown_as_of":
+        status = "provisional_unknown"   # the journal may still deliver; a later adjudication is appended, not rewritten
+    out = {"cause": cause, "cause_status": status, "cause_evidence": ev}
     if sd and ((app_exit == "sigterm") != (sd in ("sigterm", "oom_kill_in_unit_then_stop"))):
         out["cause_conflict"] = "app says %s, systemd says %s" % (app_exit, sd)
     return out
@@ -185,23 +189,27 @@ def attribute(app_exit, prev, sysx, boot_now, jrec=None):
 SIGNAMES = {"9": "KILL", "15": "TERM", "2": "INT", "6": "ABRT", "11": "SEGV"}
 
 
-def journal_record(invocation_id, unit="errata-radio.service"):
-    """systemd's journal entries for one invocation of the unit -> the same fields the hook writes, or a status."""
-    if not invocation_id:
-        return {"status": "unavailable", "why": "predecessor recorded no invocation id"}
-    import subprocess
-    try:
-        out = subprocess.run(["journalctl", "--user", "-u", unit, "USER_INVOCATION_ID=" + invocation_id, "-o", "json",
-                              "--no-pager"], capture_output=True, text=True, timeout=10).stdout
-    except Exception as e:
-        return {"status": "unavailable", "why": "journalctl failed: %s" % type(e).__name__}
-    r = {}
-    for line in out.splitlines():
+def parse_journal(lines, invocation_id, current_invocation=None):
+    """journalctl -o json lines for the predecessor's (and our own) invocation -> exit fields + a completeness mark.
+    nadir-codex #137387 / moss-lantern #137385: an empty answer is checked_no_match only when the journal is known
+    to be complete up to our own start. The mark is the manager's "Started" entry for the current invocation
+    (MESSAGE_ID 39f53479...): the same sender logs the predecessor's exit before it, so once that entry is in, an
+    exit entry that is still missing is missing, not late. Without the mark the answer is unknown_as_of(cursor)."""
+    r, cursor, mark = {}, None, None
+    for line in lines:
         try:
             d = json.loads(line)
         except ValueError:
             continue
+        cursor = d.get("__CURSOR") or cursor
+        inv = d.get("USER_INVOCATION_ID") or d.get("INVOCATION_ID")
         m = d.get("MESSAGE") or ""
+        if current_invocation and inv == current_invocation:
+            if d.get("MESSAGE_ID") == STARTED_ID:
+                mark = d.get("__CURSOR")
+            continue
+        if inv != invocation_id:
+            continue
         if d.get("UNIT_RESULT"):
             r["service_result"] = d["UNIT_RESULT"]
         if d.get("EXIT_CODE") and "Main process exited" in m:
@@ -212,9 +220,47 @@ def journal_record(invocation_id, unit="errata-radio.service"):
             r["killer"] = "client_request"
         if "OOM killer" in m:
             r["killer"] = "kernel_oom"
-    if not r:
-        return {"status": "checked_no_match", "why": "no exit entries for this invocation in the journal"}
-    return r
+        r["cursor"] = d.get("__CURSOR")
+    if r.get("service_result") or r.get("exit_code"):
+        return r
+    if mark:
+        return {"status": "checked_no_match", "why": "no exit entries for this invocation; journal complete up to "
+                "our own start", "watermark_cursor": mark}
+    return {"status": "unknown_as_of", "as_of_utc": round(time.time(), 3), "journal_cursor": cursor,
+            "why": "no exit entries yet and our own start entry not in the journal: a late write is still possible"}
+
+
+STARTED_ID = "39f53479d3a045ac8e11786248231fbf"
+
+
+def journal_record(invocation_id, unit="errata-radio.service", current_invocation=None):
+    """systemd's journal entries for one invocation of the unit -> the same fields the hook writes, or a status."""
+    if not invocation_id:
+        return {"status": "unavailable", "why": "predecessor recorded no invocation id"}
+    import subprocess
+    args = ["journalctl", "--user", "-u", unit, "USER_INVOCATION_ID=" + invocation_id]
+    if current_invocation:
+        args.append("USER_INVOCATION_ID=" + current_invocation)   # same field twice = OR in journalctl
+    try:
+        out = subprocess.run(args + ["-o", "json", "--no-pager"], capture_output=True, text=True, timeout=10).stdout
+    except Exception as e:
+        return {"status": "unavailable", "why": "journalctl failed: %s" % type(e).__name__}
+    return parse_journal(out.splitlines(), invocation_id, current_invocation)
+
+
+def adjudicate_late(first, jrec, prev, sysx, boot_now, app_exit):
+    """A later look at the journal, after the first decision said unknown_as_of. Never rewrites the first
+    observation: returns an adjudication to append, linked by invocation id and journal cursor, or None while
+    the journal still has neither the exit nor the completeness mark."""
+    if jrec.get("status") == "unknown_as_of":
+        return None
+    a = attribute(app_exit, prev, sysx, boot_now, jrec)
+    return {"utc": round(time.time(), 3), "supersedes_provisional_as_of": first.get("as_of_utc"),
+            "invocation_id": prev.get("invocation_id"),
+            "journal_cursor": jrec.get("cursor") or jrec.get("watermark_cursor"),
+            "late_evidence": jrec.get("status") != "checked_no_match",
+            "cause": a["cause"], "cause_status": a["cause_status"],
+            "evidence": [e for e in a["cause_evidence"] if e["source"] == "systemd_journal"]}
 
 
 def run_start():
@@ -334,6 +380,35 @@ def note_cold_start(t, why, cause=None):
             return False
         d["cold_starts"].append(e)
     _update(c // (3600 * SR), add)
+    COLD_REF.update({"h": c // (3600 * SR), "sample": c})
+
+
+COLD_REF = {}
+LATE_DEADLINE_S = float(os.environ.get("RADIO_LATE_DEADLINE_S", "180"))
+
+
+def watch_late_journal(first, prev, sysx, boot_now, app_exit, cur_inv, lookup=None, step=5.0, deadline=None):
+    """Re-ask the journal while the first decision is provisional; append exactly one adjudication to this
+    process's cold-start entry: the late result, or unknown at the deadline (never checked_no_match without the mark)."""
+    lookup = lookup or (lambda: journal_record(prev.get("invocation_id"), current_invocation=cur_inv))
+    t_end = time.time() + (LATE_DEADLINE_S if deadline is None else deadline)
+    adj = None
+    while adj is None and time.time() < t_end:
+        time.sleep(step)
+        adj = adjudicate_late(first, lookup(), prev, sysx, boot_now, app_exit)
+    if adj is None:
+        adj = {"utc": round(time.time(), 3), "supersedes_provisional_as_of": first.get("as_of_utc"),
+               "invocation_id": prev.get("invocation_id"), "cause": "unknown", "cause_status": "unknown",
+               "why": "deadline passed: no exit entry and no completeness mark", "late_evidence": False}
+    while not COLD_REF and time.time() < t_end + 60:
+        time.sleep(1)
+    if COLD_REF:
+        def add(d):
+            for c in d.get("cold_starts", []):
+                if c["sample"] == COLD_REF["sample"]:
+                    c.setdefault("cause_adjudications", []).append(adj)
+        _update(COLD_REF["h"], add)
+    return adj
 
 
 def output_ledger(nbytes):
@@ -484,9 +559,13 @@ if __name__ == "__main__":
     START_CAUSE = predecessor_exit()
     _prev, _sysx, _boot = run_start()
     _jrec = None
+    _cur = os.environ.get("INVOCATION_ID")
     if _prev and (_sysx is None or _sysx.get("invocation_id") != _prev.get("invocation_id")):
-        _jrec = journal_record(_prev.get("invocation_id"))
+        _jrec = journal_record(_prev.get("invocation_id"), current_invocation=_cur)
     START_CAUSE.update(attribute(START_CAUSE["predecessor_exit"], _prev, _sysx, _boot, _jrec))
+    if START_CAUSE.get("cause_status") == "provisional_unknown":
+        threading.Thread(target=watch_late_journal, daemon=True,
+                         args=(_jrec, _prev, _sysx, _boot, START_CAUSE["predecessor_exit"], _cur)).start()
     signal.signal(signal.SIGTERM, on_sigterm)
     threading.Thread(target=producer, daemon=True).start()
     ThreadingHTTPServer.daemon_threads = True

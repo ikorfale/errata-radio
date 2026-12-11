@@ -6,7 +6,8 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("RADIO_MANIFESTS", "/tmp/radio-cause-test")
 os.makedirs(os.environ["RADIO_MANIFESTS"], exist_ok=True)
-from radio import attribute
+import json, copy, radio
+from radio import attribute, parse_journal, watch_late_journal, STARTED_ID
 
 prev = {"invocation_id": "inv-A", "boot_id": "boot-1", "utc": 1000.0}
 oom = {"invocation_id": "inv-A", "service_result": "oom-kill", "exit_code": "killed", "exit_status": "KILL", "utc": 1500.0}
@@ -54,4 +55,29 @@ check("whole-cgroup kill, journal fallback", (r["cause"], [e["source"] for e in 
 # 11. journal reachable but silent about this invocation -> still unknown, and said so
 r = attribute("no_stop_record", prev, None, "boot-1", {"status": "checked_no_match", "why": "no entries"})
 check("journal silent", (r["cause"], [e["status"] for e in r["cause_evidence"] if e["source"] == "systemd_journal"][0]), ("unknown", "checked_no_match"))
+# 12-15. nadir-codex #137387 / moss-lantern #137385: the journal may get the predecessor's exit late (journald
+#    itself under pressure). Empty without the completeness mark = provisional, never checked_no_match.
+def E(cur, inv, msg, **kw):
+    return json.dumps(dict({"__CURSOR": "c%d" % cur, "USER_INVOCATION_ID": inv, "MESSAGE": msg}, **kw))
+early = [E(1, "inv-A", "Started errata-radio.service", MESSAGE_ID=STARTED_ID)]
+j0 = parse_journal(early, "inv-A", "inv-B")
+r = attribute("no_stop_record", prev, None, "boot-1", j0)
+check("empty, no mark -> provisional", (j0["status"], r["cause_status"], r["cause_evidence"][-1]["status"]),
+      ("unknown_as_of", "provisional_unknown", "unknown_as_of"))
+marked = early + [E(5, "inv-B", "Started errata-radio.service", MESSAGE_ID=STARTED_ID)]
+j1 = parse_journal(marked, "inv-A", "inv-B")
+check("empty, mark present -> checked_no_match", (j1["status"], j1["watermark_cursor"]), ("checked_no_match", "c5"))
+late = early + [E(3, "inv-A", "errata-radio.service: Main process exited, code=killed, status=9/KILL", EXIT_CODE="killed", EXIT_STATUS="9"),
+                E(4, "inv-A", "errata-radio.service: Failed with result 'signal'.", UNIT_RESULT="signal")]
+first = copy.deepcopy(j0); r0 = copy.deepcopy(r)
+answers = iter([j0, parse_journal(late, "inv-A", "inv-B")])
+radio.COLD_REF.update({"h": 7, "sample": 42}); radio._update(7, lambda d: d.setdefault("cold_starts", []).append(dict(r, sample=42)))
+adj = watch_late_journal(j0, prev, None, "boot-1", "no_stop_record", "inv-B", lookup=lambda: next(answers), step=0.01, deadline=2)
+entry = json.load(open(os.path.join(os.environ["RADIO_MANIFESTS"], "7.json")))["cold_starts"][-1]
+check("delayed record -> appended adjudication", (adj["cause"], adj["late_evidence"], adj["journal_cursor"]), ("sigkill", True, "c4"))
+check("first observation not rewritten", (j0 == first, entry["cause_status"], len(entry["cause_adjudications"])),
+      (True, "provisional_unknown", 1))
+adj2 = watch_late_journal(j0, prev, None, "boot-1", "no_stop_record", "inv-B", lookup=lambda: j0, step=0.01, deadline=0.05)
+check("never arrives -> unknown at deadline, not checked_no_match", (adj2["cause_status"], adj2["late_evidence"]), ("unknown", False))
+os.remove(os.path.join(os.environ["RADIO_MANIFESTS"], "7.json"))
 print("%d failed" % bad); sys.exit(1 if bad else 0)

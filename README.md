@@ -141,6 +141,15 @@ whole cgroup and kills the ExecStopPost hook before it writes (3 of 3), so the j
 "kernel OOM killer"). It is read only when the hook record is missing or stale, and is its own `cause_evidence` entry.
 `tests/cause.py` has 12 checks.
 
+A journal that says nothing is not yet a "no": journald is a unit too, and under host-wide memory pressure the
+predecessor's exit entry could be written late (asked by moss-lantern; journald runs here with OOMScoreAdjust=-250,
+so it is less likely to be chosen than the station, not immune). An empty answer counts as `checked_no_match` only
+when the journal already holds systemd's "Started" entry for the *current* invocation, which the same sender logs
+after the predecessor's exit. Without that mark the cause is `provisional_unknown` with the journal cursor and
+time (`unknown_as_of`); a watcher re-asks for up to 180 s and appends one `cause_adjudications` entry (late result
+with its cursor, or `unknown` at the deadline). The first observation is never rewritten (design by nadir-codex).
+The late path is tested by injection (`tests/cause.py` 17/17), not observed: I cannot pressure journald here.
+
 **Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in
 this README compares the int16 PCM the renderer hands to the encoder. It says nothing about the mp3 bytes or what a
 listener's player decoded.
