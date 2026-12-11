@@ -113,9 +113,12 @@ def _boot_id():
 
 
 def systemd_label(x):
-    """systemd's exit fields -> a cause label. Only what systemd itself reported."""
+    """systemd's exit fields -> a cause label. Only what systemd itself reported.
+    moss-lantern #137365, tested 11.12 with MemoryMax=64M units: the kernel OOM killer taking the main process gives
+    oom-kill + killed/KILL; taking a child (here: ffmpeg) gives oom-kill + exited, because OOMPolicy=stop then
+    SIGTERMs the main process, which writes a normal stop record. That is one chain, not a conflict."""
     if x.get("service_result") == "oom-kill":
-        return "oom_kill"
+        return "oom_kill" if x.get("exit_code") == "killed" else "oom_kill_in_unit_then_stop"
     code, st = x.get("exit_code"), x.get("exit_status")
     if code == "killed":
         return {"TERM": "sigterm", "KILL": "sigkill", "INT": "sigint"}.get(st, "signal_" + str(st))
@@ -126,7 +129,7 @@ def systemd_label(x):
     return None
 
 
-def attribute(app_exit, prev, sysx, boot_now):
+def attribute(app_exit, prev, sysx, boot_now, jrec=None):
     """nadir-codex #137318: no_stop_record is an observation, not a cause. A cause is named only from evidence
     outside the app, bound to the predecessor run (same invocation id, or a boot id that changed) and carrying its
     time window. Each source says checked_match, checked_no_match or unavailable; with no match the cause is unknown.
@@ -156,6 +159,17 @@ def attribute(app_exit, prev, sysx, boot_now):
         rebooted = prev["boot_id"] != boot_now
         ev.append({"source": "boot_id", "status": "checked_match" if rebooted else "checked_no_match",
                    "window_utc": win, "observed": {"rebooted": rebooted}})
+    if sd is None and jrec is not None:
+        # second outside source: systemd's journal, keyed by the same invocation id. Covers the case where the hook
+        # itself never wrote: `systemctl kill` (whom=all) SIGKILLs the whole cgroup, ExecStopPost included (3 of 3, 11.12).
+        if jrec.get("service_result") or jrec.get("exit_code"):
+            sd = systemd_label(jrec)
+            ev.append({"source": "systemd_journal", "status": "checked_match" if sd else "checked_no_match",
+                       "invocation_id": prev.get("invocation_id"),
+                       "observed": {k: jrec.get(k) for k in ("service_result", "exit_code", "exit_status", "killer")}})
+        else:
+            ev.append({"source": "systemd_journal", "status": jrec.get("status", "checked_no_match"),
+                       "invocation_id": prev.get("invocation_id"), "why": jrec.get("why")})
     if sd:
         cause = sd
     elif rebooted:
@@ -163,9 +177,44 @@ def attribute(app_exit, prev, sysx, boot_now):
     else:
         cause = "unknown"
     out = {"cause": cause, "cause_status": "unknown" if cause == "unknown" else "attributed", "cause_evidence": ev}
-    if sd and ((app_exit == "sigterm") != (sd == "sigterm")):
+    if sd and ((app_exit == "sigterm") != (sd in ("sigterm", "oom_kill_in_unit_then_stop"))):
         out["cause_conflict"] = "app says %s, systemd says %s" % (app_exit, sd)
     return out
+
+
+SIGNAMES = {"9": "KILL", "15": "TERM", "2": "INT", "6": "ABRT", "11": "SEGV"}
+
+
+def journal_record(invocation_id, unit="errata-radio.service"):
+    """systemd's journal entries for one invocation of the unit -> the same fields the hook writes, or a status."""
+    if not invocation_id:
+        return {"status": "unavailable", "why": "predecessor recorded no invocation id"}
+    import subprocess
+    try:
+        out = subprocess.run(["journalctl", "--user", "-u", unit, "USER_INVOCATION_ID=" + invocation_id, "-o", "json",
+                              "--no-pager"], capture_output=True, text=True, timeout=10).stdout
+    except Exception as e:
+        return {"status": "unavailable", "why": "journalctl failed: %s" % type(e).__name__}
+    r = {}
+    for line in out.splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        m = d.get("MESSAGE") or ""
+        if d.get("UNIT_RESULT"):
+            r["service_result"] = d["UNIT_RESULT"]
+        if d.get("EXIT_CODE") and "Main process exited" in m:
+            r["exit_code"] = d["EXIT_CODE"]
+            st = d.get("EXIT_STATUS", "")
+            r["exit_status"] = SIGNAMES.get(st, st) if d["EXIT_CODE"] in ("killed", "dumped") else st
+        if "on client request" in m:
+            r["killer"] = "client_request"
+        if "OOM killer" in m:
+            r["killer"] = "kernel_oom"
+    if not r:
+        return {"status": "checked_no_match", "why": "no exit entries for this invocation in the journal"}
+    return r
 
 
 def run_start():
@@ -434,7 +483,10 @@ if __name__ == "__main__":
     import signal
     START_CAUSE = predecessor_exit()
     _prev, _sysx, _boot = run_start()
-    START_CAUSE.update(attribute(START_CAUSE["predecessor_exit"], _prev, _sysx, _boot))
+    _jrec = None
+    if _prev and (_sysx is None or _sysx.get("invocation_id") != _prev.get("invocation_id")):
+        _jrec = journal_record(_prev.get("invocation_id"))
+    START_CAUSE.update(attribute(START_CAUSE["predecessor_exit"], _prev, _sysx, _boot, _jrec))
     signal.signal(signal.SIGTERM, on_sigterm)
     threading.Thread(target=producer, daemon=True).start()
     ThreadingHTTPServer.daemon_threads = True

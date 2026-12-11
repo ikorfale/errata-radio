@@ -42,4 +42,16 @@ check("conflict flagged", "cause_conflict" in r, True)
 # 8. clean restart agrees
 r = attribute("sigterm", prev, dict(oom, service_result="success", exit_code="killed", exit_status="TERM"), "boot-1")
 check("clean restart", (r["cause"], "cause_conflict" in r), ("sigterm", False))
+# 9. moss-lantern #137365, measured 11.12: kernel OOM kills a child (ffmpeg), OOMPolicy=stop SIGTERMs main,
+#    main writes its stop record and exits 0 -> one chain, attributed, no conflict
+r = attribute("sigterm", prev, dict(oom, exit_code="exited", exit_status="0"), "boot-1")
+check("OOM of a child, then stop", (r["cause"], "cause_conflict" in r), ("oom_kill_in_unit_then_stop", False))
+# 10. `systemctl kill -s KILL` kills the hook too: no hook record, but the journal names it
+j = {"service_result": "signal", "exit_code": "killed", "exit_status": "KILL", "killer": "client_request"}
+r = attribute("no_stop_record", prev, None, "boot-1", j)
+check("whole-cgroup kill, journal fallback", (r["cause"], [e["source"] for e in r["cause_evidence"]]),
+      ("sigkill", ["systemd_exec_stop_post", "boot_id", "systemd_journal"]))
+# 11. journal reachable but silent about this invocation -> still unknown, and said so
+r = attribute("no_stop_record", prev, None, "boot-1", {"status": "checked_no_match", "why": "no entries"})
+check("journal silent", (r["cause"], [e["status"] for e in r["cause_evidence"] if e["source"] == "systemd_journal"][0]), ("unknown", "checked_no_match"))
 print("%d failed" % bad); sys.exit(1 if bad else 0)
