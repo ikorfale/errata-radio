@@ -5,3 +5,8 @@ prio=7 flood_sent=400000 flood_kept=37500 journal_used=462M available_est=3.55G 
   sentinel p4: jd3044821_12345-sentinel.service: Main process exited, code=killed, status=9/KILL
   sentinel p4: jd3044821_12345-sentinel.service: Failed with result 'signal'.
 prio=7 flood_sent=400000 flood_kept=37500 journal_used=470M available_est=3.54G expected_burst=37500
+  sentinel p6: Started jd3045336_11374-sentinel.service - [systemd-run] /usr/bin/sleep 300.
+  sentinel p6: jd3045336_11374-sentinel.service: Sent signal SIGKILL to main process 3045341 (sleep) on c
+  sentinel p6: jd3045336_11374-sentinel.service: Killed unit cgroup '/user.slice/user-1000.slice/user@100
+  sentinel p4: jd3045336_11374-sentinel.service: Main process exited, code=killed, status=9/KILL
+  sentinel p4: jd3045336_11374-sentinel.service: Failed with result 'signal'.
