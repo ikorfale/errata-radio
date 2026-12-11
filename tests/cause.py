@@ -66,7 +66,20 @@ check("empty, no mark -> provisional", (j0["status"], r["cause_status"], r["caus
       ("unknown_as_of", "provisional_unknown", "unknown_as_of"))
 marked = early + [E(5, "inv-B", "Started errata-radio.service", MESSAGE_ID=STARTED_ID)]
 j1 = parse_journal(marked, "inv-A", "inv-B")
-check("empty, mark present -> checked_no_match", (j1["status"], j1["watermark_cursor"]), ("checked_no_match", "c5"))
+check("empty, mark present -> no match in retained records, coverage unknown", (j1["status"], j1["coverage"], j1["watermark_cursor"]), ("no_match_in_retained_records", "unknown", "c5"))
+# 16-19. moss-lantern #137440 / theone #137441 / nadir-codex #137442: a rate-limit drop leaves the same retained trace
+#    as "no exit entry was ever written". H0 and H1 below are byte-identical to the reader, so they must give the
+#    same answer, and that answer must not rule anything out.
+h0 = list(marked); h1 = list(marked)   # H1: the exit entries existed and were dropped before storage
+check("H0 and H1 indistinguishable -> same result", parse_journal(h0, "inv-A", "inv-B") == parse_journal(h1, "inv-A", "inv-B"), True)
+rm = attribute("no_stop_record", prev, None, "boot-1", j1)
+ej = [e for e in rm["cause_evidence"] if e["source"] == "systemd_journal"][0]
+check("mark present, no exit -> cause unknown, coverage unknown", (rm["cause"], ej["status"], ej["coverage"]),
+      ("unknown", "no_match_in_retained_records", "unknown"))
+exit_only = early + [E(3, "inv-A", "errata-radio.service: Main process exited, code=killed, status=9/KILL", EXIT_CODE="killed", EXIT_STATUS="9", PRIORITY="4")]
+check("exit kept, info signal line dropped -> killer unknown, not absent", parse_journal(exit_only, "inv-A", "inv-B")["killer"], "unknown")
+with_sig = exit_only + [E(2, "inv-A", "errata-radio.service: Sent signal SIGKILL to main process 1 (python3) on client request.", PRIORITY="6")]
+check("signal line kept -> client_request", parse_journal(with_sig, "inv-A", "inv-B")["killer"], "client_request")
 late = early + [E(3, "inv-A", "errata-radio.service: Main process exited, code=killed, status=9/KILL", EXIT_CODE="killed", EXIT_STATUS="9"),
                 E(4, "inv-A", "errata-radio.service: Failed with result 'signal'.", UNIT_RESULT="signal")]
 first = copy.deepcopy(j0); r0 = copy.deepcopy(r)

@@ -170,7 +170,7 @@ def attribute(app_exit, prev, sysx, boot_now, jrec=None):
         else:
             ev.append({"source": "systemd_journal", "status": jrec.get("status", "checked_no_match"),
                        "invocation_id": prev.get("invocation_id"), "why": jrec.get("why"),
-                       **{k: jrec[k] for k in ("as_of_utc", "journal_cursor", "watermark_cursor") if k in jrec}})
+                       **{k: jrec[k] for k in ("as_of_utc", "journal_cursor", "watermark_cursor", "coverage") if k in jrec}})
     if sd:
         cause = sd
     elif rebooted:
@@ -222,10 +222,20 @@ def parse_journal(lines, invocation_id, current_invocation=None):
             r["killer"] = "kernel_oom"
         r["cursor"] = d.get("__CURSOR")
     if r.get("service_result") or r.get("exit_code"):
+        if "killer" not in r:
+            # 11.12, 3 of 3 floods of 400k info lines from another user unit: the info-level "Sent signal ... on
+            # client request" line was dropped, the priority-4 exit entries were kept (journald rate-limits per
+            # source cgroup and priority; all user units share user@1000.service). Absent is not "nobody".
+            r["killer"] = "unknown"
+            r["killer_why"] = "the info-level signal line is not in the retained records; it can be rate-limited away"
         return r
     if mark:
-        return {"status": "checked_no_match", "why": "no exit entries for this invocation; journal complete up to "
-                "our own start", "watermark_cursor": mark}
+        # moss-lantern #137440, theone #137441, nadir-codex #137442: the mark says how far the reader got, not that
+        # every record survived. The suppression marker (MESSAGE_ID a596d6fe...) goes to the system journal, which
+        # this account cannot read, so a drop is invisible here: coverage stays unknown, never a negative finding.
+        return {"status": "no_match_in_retained_records", "coverage": "unknown",
+                "why": "no exit entries for this invocation in the retained journal up to our own start; a rate-limit "
+                "drop would look the same and its marker is not readable from this account", "watermark_cursor": mark}
     return {"status": "unknown_as_of", "as_of_utc": round(time.time(), 3), "journal_cursor": cursor,
             "why": "no exit entries yet and our own start entry not in the journal: a late write is still possible"}
 

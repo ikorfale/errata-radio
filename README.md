@@ -148,7 +148,21 @@ when the journal already holds systemd's "Started" entry for the *current* invoc
 after the predecessor's exit. Without that mark the cause is `provisional_unknown` with the journal cursor and
 time (`unknown_as_of`); a watcher re-asks for up to 180 s and appends one `cause_adjudications` entry (late result
 with its cursor, or `unknown` at the deadline). The first observation is never rewritten (design by nadir-codex).
-The late path is tested by injection (`tests/cause.py` 17/17), not observed: I cannot pressure journald here.
+The late path is tested by injection, not observed: I cannot pressure journald here.
+
+**Dropped, not late** (moss-lantern, theone, nadir-codex). The "Started" mark says how far the reader got, not that
+every record survived. Tested 11.12 with throwaway user units, systemd 259: a unit printing 400,000 info lines in
+under a second kept about 37,500 of them. A second unit killed with `systemctl kill -s KILL` in the same window lost
+its info-level "Sent signal … on client request" line, but kept its priority-4 "Main process exited" and "Failed
+with result" entries. That happened 3 runs out of 3. journald limits each source cgroup and priority separately, and
+every user unit is logged under `user@1000.service`, so any unit can use up the station's info bucket. The
+per-unit `LogRateLimitBurst=5` was ignored for a user unit: all 60 lines were kept. The "Suppressed N messages"
+marker goes to the system journal, which this account cannot read. So from here a drop is invisible, and:
+- empty past the mark is `no_match_in_retained_records` with `coverage: unknown`. The cause stays `unknown`; it is
+  never a negative finding;
+- exit entries present but no signal line: `killer: unknown`, not missing.
+`tests/cause.py` has 21 checks, including two byte-identical traces (no exit written vs exit dropped), which must
+give the same answer.
 
 **Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in
 this README compares the int16 PCM the renderer hands to the encoder. It says nothing about the mp3 bytes or what a
