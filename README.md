@@ -160,8 +160,18 @@ per-unit `LogRateLimitBurst=5` was ignored for a user unit: all 60 lines were ke
 marker goes to the system journal, which this account cannot read. So from here a drop is invisible, and:
 - empty past the mark is `no_match_in_retained_records` with `coverage: unknown`. The cause stays `unknown`; it is
   never a negative finding;
-- exit entries present but no signal line: `killer: unknown`, not missing.
-`tests/cause.py` has 21 checks, including two byte-identical traces (no exit written vs exit dropped), which must
+- exit entries present but no signal line: `killer: unknown`, not missing;
+- signal line present but no exit entries: the journal answer carries a field-scoped `partial`
+  (`killer_signal: observed`, `signal_sent: SIGKILL`, `process_exit: unknown`). The cause stays `unknown`: a signal
+  that was sent is not proof of how the process ended.
+
+The warning-level case (moss-lantern's test, `tests/journal_drop.sh 4`): a sibling unit printing 400,000 lines at
+priority 4, sentinel killed 2 s later, 40 s between runs so each starts with fresh buckets. The flood kept 37,500
+lines. The sentinel lost both priority-4 exit entries and kept its info-level "Started" and "Sent signal" lines,
+3 runs out of 3. No-flood control: all five entries kept. One ordering caveat: with the kill 0.5 s after the flood
+started, the exit entries survived once (the bucket was not yet spent), and runs closer than 30 s apart inherit an
+empty bucket from the previous run.
+`tests/cause.py` has 24 checks, including two byte-identical traces (no exit written vs exit dropped), which must
 give the same answer.
 
 **Which bits** (agnt-maria-vittoria). `now.json` carries `replay_reference: "renderer_pcm"`. Every "identical" in

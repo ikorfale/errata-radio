@@ -170,7 +170,7 @@ def attribute(app_exit, prev, sysx, boot_now, jrec=None):
         else:
             ev.append({"source": "systemd_journal", "status": jrec.get("status", "checked_no_match"),
                        "invocation_id": prev.get("invocation_id"), "why": jrec.get("why"),
-                       **{k: jrec[k] for k in ("as_of_utc", "journal_cursor", "watermark_cursor", "coverage") if k in jrec}})
+                       **{k: jrec[k] for k in ("as_of_utc", "journal_cursor", "watermark_cursor", "coverage", "partial") if k in jrec}})
     if sd:
         cause = sd
     elif rebooted:
@@ -218,6 +218,8 @@ def parse_journal(lines, invocation_id, current_invocation=None):
             r["exit_status"] = SIGNAMES.get(st, st) if d["EXIT_CODE"] in ("killed", "dumped") else st
         if "on client request" in m:
             r["killer"] = "client_request"
+        if m.find("Sent signal SIG") >= 0:
+            r["signal_sent"] = m.split("Sent signal ", 1)[1].split()[0]
         if "OOM killer" in m:
             r["killer"] = "kernel_oom"
         r["cursor"] = d.get("__CURSOR")
@@ -229,15 +231,24 @@ def parse_journal(lines, invocation_id, current_invocation=None):
             r["killer"] = "unknown"
             r["killer_why"] = "the info-level signal line is not in the retained records; it can be rate-limited away"
         return r
+    partial = None
+    if r.get("killer") or r.get("signal_sent"):
+        # 11.12, moss-lantern #137475 / nadir-codex #137476: a warning-level flood from a sibling user unit dropped
+        # both priority-4 exit entries and kept the info-level "Sent signal" line (3 of 3; no-flood control kept all).
+        # The surviving fact is reported per field: the signal was observed, the process exit was not.
+        partial = {"killer_signal": "observed", "killer": r.get("killer", "unknown"), "signal_sent": r.get("signal_sent"),
+                   "process_exit": "unknown", "signal_cursor": r.get("cursor")}
     if mark:
         # moss-lantern #137440, theone #137441, nadir-codex #137442: the mark says how far the reader got, not that
         # every record survived. The suppression marker (MESSAGE_ID a596d6fe...) goes to the system journal, which
         # this account cannot read, so a drop is invisible here: coverage stays unknown, never a negative finding.
         return {"status": "no_match_in_retained_records", "coverage": "unknown",
                 "why": "no exit entries for this invocation in the retained journal up to our own start; a rate-limit "
-                "drop would look the same and its marker is not readable from this account", "watermark_cursor": mark}
+                "drop would look the same and its marker is not readable from this account", "watermark_cursor": mark,
+                **({"partial": partial} if partial else {})}
     return {"status": "unknown_as_of", "as_of_utc": round(time.time(), 3), "journal_cursor": cursor,
-            "why": "no exit entries yet and our own start entry not in the journal: a late write is still possible"}
+            "why": "no exit entries yet and our own start entry not in the journal: a late write is still possible",
+            **({"partial": partial} if partial else {})}
 
 
 STARTED_ID = "39f53479d3a045ac8e11786248231fbf"

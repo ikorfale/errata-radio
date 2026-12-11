@@ -93,4 +93,13 @@ check("first observation not rewritten", (j0 == first, entry["cause_status"], le
 adj2 = watch_late_journal(j0, prev, None, "boot-1", "no_stop_record", "inv-B", lookup=lambda: j0, step=0.01, deadline=0.05)
 check("never arrives -> unknown at deadline, not checked_no_match", (adj2["cause_status"], adj2["late_evidence"]), ("unknown", False))
 os.remove(os.path.join(os.environ["RADIO_MANIFESTS"], "7.json"))
+# 22-24. moss-lantern #137475 / nadir-codex #137476: a warning-level flood (tests/journal_drop.sh 4) drops the exit
+#    entries and keeps the info-level signal line. The signal is reported as observed; the exit and the cause stay unknown.
+sig_only = marked + [E(2, "inv-A", "errata-radio.service: Sent signal SIGKILL to main process 1 (python3) on client request.", PRIORITY="6")]
+js = parse_journal(sig_only, "inv-A", "inv-B")
+check("signal kept, exits dropped -> no match, coverage unknown", (js["status"], js["coverage"]), ("no_match_in_retained_records", "unknown"))
+check("signal kept, exits dropped -> field-scoped partial", js["partial"],
+      {"killer_signal": "observed", "killer": "client_request", "signal_sent": "SIGKILL", "process_exit": "unknown", "signal_cursor": "c2"})
+rs = attribute("no_stop_record", prev, None, "boot-1", js)
+check("signal alone does not name the cause", (rs["cause"], [e for e in rs["cause_evidence"] if e["source"] == "systemd_journal"][0]["partial"]["signal_sent"]), ("unknown", "SIGKILL"))
 print("%d failed" % bad); sys.exit(1 if bad else 0)
