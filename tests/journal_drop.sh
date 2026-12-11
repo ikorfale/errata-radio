@@ -22,7 +22,21 @@ systemctl --user kill -s KILL $sent.service
 sleep 4
 systemctl --user reset-failed $sent.service 2>/dev/null
 kept=$(journalctl --user -u $fl.service --since "$since" -o cat -p $PRIO..$PRIO 2>/dev/null | grep -c '^flood ')
-echo "prio=$PRIO flood_sent=$N flood_kept=$kept"
+# journald scales the burst by free journal space (burst_modulate, v259):
+# burst = 10000 * (floor(log2(available)) - 16) / 4, available = min(MaxUse - used, fs_free - KeepFree),
+# defaults MaxUse = min(10% of fs, 4 GiB), KeepFree = min(15% of fs, 4 GiB). Log the estimate with each run
+# so a later "kept" that differs because the disk filled is not mistaken for a change in the pools.
+exp=$(python3 - <<'PY'
+import os,subprocess,re,math
+st=os.statvfs('/var/log/journal'); size=st.f_blocks*st.f_frsize; free=st.f_bavail*st.f_frsize
+out=subprocess.run(['journalctl','--disk-usage'],capture_output=True,text=True).stdout
+m=re.search(r'([\d.]+)([KMGT])',out); used=float(m.group(1))*1024**'KMGT'.index(m.group(2)) *1024 if m else 0
+G=1024**3; avail=min(min(size//10,4*G)-used, free-min(size*15//100,4*G))
+b=10000*(int(math.log2(avail))-16)//4 if avail>2**16 else 0
+print('journal_used=%.0fM available_est=%.2fG expected_burst=%d' % (used/2**20, avail/G, b))
+PY
+)
+echo "prio=$PRIO flood_sent=$N flood_kept=$kept $exp"
 journalctl --user -u $sent.service --since "$since" -o json 2>/dev/null | python3 -c "
 import sys,json
 for l in sys.stdin:

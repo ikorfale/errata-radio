@@ -18,3 +18,9 @@ prio=3 flood_sent=400000 flood_kept=37500
   sentinel p6: jd2916583_8244-sentinel.service: Killed unit cgroup '/user.slice/user-1000.slice/user@1000
   sentinel p4: jd2916583_8244-sentinel.service: Main process exited, code=killed, status=9/KILL
   sentinel p4: jd2916583_8244-sentinel.service: Failed with result 'signal'.
+
+# Direct count (markedet #137645): entries at PRIORITY 5..6 with _SYSTEMD_UNIT=user@1000.service
+# in the 31 s before each p5 flood's first kept line, flood lines excluded:
+#   jd2908281_2633:  2  (Started ...-sentinel at -1.04 s, Started ...-flood at -0.03 s)
+#   jd2915987_23728: 2  (Started ...-sentinel at -1.04 s, Started ...-flood at -0.03 s)
+# 37,500 - 2 = 37,498, the kept count in both p5 runs.
