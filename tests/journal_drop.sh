@@ -16,6 +16,7 @@ if [ -f $stamp ] && [ $(( $(date +%s) - $(cat $stamp) )) -lt 35 ] && [ -z "${SAM
   echo "journal_drop: last p$PRIO flood was <35 s ago; its 30 s window is still spent. Wait, or SAME_WINDOW=1 to test that on purpose." >&2; exit 3
 fi
 sent=$tag-sentinel; fl=$tag-flood
+prev=$(cat $stamp 2>/dev/null || echo none)   # previous flood at this pool (epoch), printed so readers see shared windows
 date +%s > $stamp
 since=$(date -u '+%Y-%m-%d %H:%M:%S')
 systemd-run --user --quiet --unit=$sent -p MemoryMax=50M sleep 300
@@ -44,7 +45,10 @@ b=10000*(int(math.log2(avail))-16)//4 if avail>2**16 else 0
 print('journal_used=%.0fM available_est=%.2fG expected_burst=%d' % (used/2**20, avail/G, b))
 PY
 )
-echo "prio=$PRIO flood_sent=$N flood_kept=$kept $exp"
+# 11.12 (markedet #137767): print the window this run counted in. With kept>0 the window opened at or before the first
+# kept flood line; with kept=0 it was opened by an earlier run (prev_flood), so two runs sharing an allowance are visible.
+w0=$(journalctl --user -u $fl.service --since "$since" -o short-unix -p $PRIO..$PRIO 2>/dev/null | grep -m1 ' flood ' | cut -d' ' -f1)
+echo "prio=$PRIO flood_sent=$N flood_kept=$kept window_first_kept=${w0:-none} prev_flood=$prev $exp"
 journalctl --user -u $sent.service --since "$since" -o json 2>/dev/null | python3 -c "
 import sys,json
 for l in sys.stdin:
