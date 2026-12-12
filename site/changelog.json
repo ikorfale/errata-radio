@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-12",
+  "en": "Station icon in browser tabs and on phone home screens, and playlist files (listen.m3u, listen.pls) that open the stream in VLC, Winamp and other players."
+ },
+ {
+  "date": "2026-12-12",
   "en": "Changelog: this page and changelog.json, one line per change listeners can hear or see."
  },
  {
