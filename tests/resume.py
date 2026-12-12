@@ -12,7 +12,7 @@ def pcm(t0, secs, block=2.0):
     return np.concatenate(out)
 
 H = int(sys.argv[1]) if len(sys.argv) > 1 else 492000 * 3600 // 3600 * 3600   # an hour start (UTC s)
-warm, resume_at, length = float(sys.argv[2]) if len(sys.argv) > 2 else 60.0, None, 40.0
+warm, resume_at, length = float(sys.argv[2]) if len(sys.argv) > 2 else 60.0, None, float(os.environ.get("RESUME_LEN", 40.0))
 frac = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0     # cold start off the 2 s grid by this much
 a = pcm(H, warm + length)
 cold_t = H + warm + frac

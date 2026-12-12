@@ -180,13 +180,22 @@ listener's player decoded.
 
 What `tests/resume.py` measured (one machine, numpy 2.3.5, scipy 1.16.3, 10.12.2026):
 - cold start on the 2 s block grid vs an uninterrupted render: int16 PCM bit-identical from 4.48 s after the
-  cold start (a 4.5 s reverb hour) and 4.0 s (a night hour); before that the reverb tail is missing;
+  cold start (a 4.5 s reverb hour) and 4.0 s (a night hour); before that the reverb tail is missing. Since the
+  loudness follower (12.12) it is 35.86 s (deep-night hour, `RESUME_LEN=70 tests/resume.py 1765591200 60 0`):
+  the follower needs its 30 s history; `replay.py` pre-roll is 50 s (6 s replayed vs a render begun 120 s
+  earlier: 0 of 264,600 samples differ);
 - cold start 0.7 s off the grid: never identical in 38 s (per-block noise seeds shift). Before 10.12 the live
   station started off-grid, so restarts gave the same composition, not the same audio; it now starts on the grid;
 - `replay.py` 6 s from a 10 s pre-roll vs a render begun 80 s earlier: 0 of 264,600 samples differ.
 The mp3 stream is not bit-reproducible (encoder framing depends on when ffmpeg started); the claim is about PCM.
 Different CPUs or library versions may change the last bit; the revision hash names the versions, it cannot
 prove a renderer used them.
+
+**Loudness** (#1027). A fixed trim per programme (`TRIM_DB`) sets the contour; on top, a slow follower: every 2 s
+block gets clip(0.8 × (target − L), ±3 dB), L = K-weighted level of the last 30 s before the saturator, ramped
+across the block. Targets were frozen from one day (`tests/follower_sim.py`, in-sample 8/8 programmes with hour
+means within 1.5 LU) and tested on another before touching the station: 7/8, max range 3.03 → 1.80 LU (bar set in
+advance: ≥6/8, ≤2.0). `tests/follower_live.py` renders the built version and reproduces those numbers.
 
 - `synth.py`: the synthesizer (numpy + scipy), renders blocks in real time
 - `radio.py`: synth -> ffmpeg (mp3 128k) -> fan-out HTTP server with `/stream.mp3` and `/now.json`

@@ -58,6 +58,37 @@ def trim_gain(t):
     return 10 ** ((prev + (cur - prev) * w) / 20)
 
 
+# Slow loudness follower (#1027, simulated in tests/follower_sim.py before this edit): gain for each 2 s block (dB) =
+# clip(S * (T_daypart - L), -3, +3), L = level of the mean K-weighted energy of the pre-saturator signal over the
+# last 15 blocks (30 s, this one included; each block filtered from zero state, so a cold start reproduces it
+# exactly once its history is full), ramped linearly across the block from the previous block's gain.
+# Targets frozen from the in-sample day 1765324800; out of sample (day 1765584000) S=0.8 kept 7 of 8 programmes'
+# hour means within 1.5 LU (max range 3.03 -> 1.80).
+FOLLOW_S, FOLLOW_WIN, FOLLOW_CLAMP = 0.8, 15, 3.0
+FOLLOW_TARGET_DB = {"deep-night": -19.01, "before-dawn": -17.34, "dawn": -15.46, "morning": -14.33, "noon": -14.09,
+                    "afternoon": -15.93, "dusk": -16.5, "night": -18.09}
+
+
+def _kfilter_ba(sr):
+    """BS.1770 K-weighting (shelf + high-pass) as two biquads (pyloudnorm's formulas)."""
+    G, Q, fc = 3.999843853973347, 0.7071752369554196, 1681.974450955533
+    K = math.tan(math.pi * fc / sr); Vh = 10 ** (G / 20); Vb = Vh ** 0.4996667741545416
+    a0 = 1 + K / Q + K * K
+    b1 = [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0]
+    a1 = [1, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0]
+    Q2, fc2 = 0.5003270373238773, 38.13547087602444
+    K = math.tan(math.pi * fc2 / sr); a0 = 1 + K / Q2 + K * K
+    return (b1, a1), ([1, -2, 1], [1, 2 * (K * K - 1) / a0, (1 - K / Q2 + K * K) / a0])
+
+
+def block_energy(x):
+    """Mean K-weighted energy of a stereo block (summed channels), filters from zero state."""
+    from scipy.signal import lfilter
+    (b1, a1), (b2, a2) = _kfilter_ba(SR)
+    y = lfilter(b2, a2, lfilter(b1, a1, x, axis=1), axis=1)
+    return float((y ** 2).mean(axis=1).sum())
+
+
 NOTE = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
 
 
@@ -223,6 +254,7 @@ class Radio:
         self.ir_key = None
         self.now = {}
         self.wind_state = np.zeros(2)
+        self.fol_e, self.fol_g = [], None      # follower: last block energies, previous block gain (dB)
         self.vslots, self.voice_events, self.voice_missed = {}, [], []
 
     def _ir(self, secs):
@@ -394,7 +426,14 @@ class Radio:
                 wet = np.concatenate([wet, self.rev_tail[:, k:]], axis=1)
         self.rev_tail = wet[:, n:]
         mix = 0.55 * out + 0.45 * wet[:, :n]
-        mix = np.tanh(mix * 1.2 * trim_gain(self.t + np.arange(n) / SR)) * 0.8
+        mix = mix * trim_gain(self.t + np.arange(n) / SR)
+        self.fol_e = (self.fol_e + [block_energy(mix)])[-FOLLOW_WIN:]
+        lvl = -0.691 + 10 * math.log10(sum(self.fol_e) / len(self.fol_e) + 1e-12)
+        g = float(np.clip(FOLLOW_S * (FOLLOW_TARGET_DB[mv["daypart"]] - lvl), -FOLLOW_CLAMP, FOLLOW_CLAMP))
+        g0 = g if self.fol_g is None else self.fol_g
+        self.fol_g = g
+        env = 10 ** (np.linspace(g0, g, n, endpoint=False) / 20)
+        mix = np.tanh(mix * 1.2 * env) * 0.8
         si = int((self.t - mv["hour"] * 3600) // mv["slot"])
         ch = chord_for(mv, si)[1]
         if getattr(self, "_rev_hour", None) != mv["hour"]:
@@ -409,7 +448,7 @@ class Radio:
                     "movement_started_utc": h0, "elapsed_in_movement": round(self.t - h0, 1),
                     "slot_index": si, "slot_started_utc": round(h0 + si * mv["slot"], 3),
                     "next_slot_utc": round(min(h0 + (si + 1) * mv["slot"], h0 + 3600), 3),
-                    "render_revision": self._rev, "manifest": "/manifest/%d.json" % mv["hour"],
+                    "loudness_follower_db": round(self.fol_g, 2), "render_revision": self._rev, "manifest": "/manifest/%d.json" % mv["hour"],
                     "voice": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
                                    for e in self.voice_events if e[0] <= self.t < e[1]), None),
                     "voice_engine": "CHIMERA physical-model voice (MIT)"}

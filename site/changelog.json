@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-12",
+  "en": "Slow loudness follower: every 2 s the level of the last 30 s is nudged toward the programme's target (at most ±3 dB, ramped, no pumping). Hours inside one programme now sit within 1.5 LU of each other in 7 of 8 programmes, up from 2 of 8 (tested on a day the targets were not fitted on). now.json shows the current gain as loudness_follower_db."
+ },
+ {
+  "date": "2026-12-12",
   "en": "Station icon in browser tabs and on phone home screens, and playlist files (listen.m3u, listen.pls) that open the stream in VLC, Winamp and other players."
  },
  {

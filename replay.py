@@ -151,6 +151,10 @@ def coverage(spans, receipts, side="post_restart"):
     return {"verified": verified, "mismatched": mismatched, "unchecked": unchecked}
 
 
+# warm-up before the window: reverb/voice converge in ~5 s, the loudness follower needs its 30 s history on top
+PREROLL = 50
+
+
 def render(a, b, skip_voice=(), cs=()):
     """Render [a, b) as the station emitted it: a fresh Radio at every archived cold start, so the
     missing reverb tail and empty voice buffer after a restart are reproduced, not smoothed over."""
@@ -158,7 +162,7 @@ def render(a, b, skip_voice=(), cs=()):
     from synth import Radio
     starts = [c["sample"] for c in cs]
     prev = [c for c in starts if c <= a]
-    t0 = int((a / SR - 10) // GRID * GRID)
+    t0 = int((a / SR - PREROLL) // GRID * GRID)
     if prev and prev[-1] > t0 * SR:          # pre-roll would cross a cold start: begin cold there instead
         t0 = prev[-1] // SR
     cuts = [c // SR for c in starts if a < c < b] + [None]
