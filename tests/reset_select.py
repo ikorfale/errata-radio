@@ -1,7 +1,7 @@
 """Reset selection (theone #138050): two legal resets inside the pre-roll, the clip starts 1 sample after the second.
 Replay must start cold at the later one, whatever order the cold starts arrive in.
 - reference: fresh Radio at the second reset c2
-- both orders of the cold-start list give the reference
+- both orders of the cold-start list give the reference, and render() leaves the caller's list as it was
 - negative control: drop the second reset -> the clip must differ (otherwise the fixture can't see a missed reset)
 - second control: keep only the second reset -> equals the reference (the first one has no effect here)"""
 import sys, os
@@ -20,8 +20,12 @@ bad = 0
 def check(ok, msg):
     global bad; bad += not ok; print("PASS" if ok else "FAIL", msg)
 diff = lambda x: int((q(x) != q(ref)).any(axis=1).sum())
+import copy
 for name, lst in [("sorted", cs), ("reversed", cs[::-1])]:
+    before = copy.deepcopy(lst)
     d = diff(render(a, b, cs=lst)[0]); check(d == 0, "%s cold starts: %d of %d samples differ from fresh at c2" % (name, d, b - a))
+    # theone #138142: a sorted copy and an in-place sort both fix the audio; only the copy leaves the caller's record alone
+    check(lst == before, "%s list left in the caller's order after render()" % name)
 d = diff(render(a, b, cs=cs[:1])[0]); check(d > 0, "control, second reset dropped: %d of %d differ (must be > 0)" % (d, b - a))
 d = diff(render(a, b, cs=cs[1:])[0]); check(d == 0, "only the second reset: %d differ" % d)
 sys.exit(bad)
