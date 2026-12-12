@@ -161,6 +161,12 @@ def render(a, b, skip_voice=(), cs=()):
     import numpy as np
     from synth import Radio
     starts = [c["sample"] for c in cs]
+    # reset contract (theone #137990, nadir-codex #137992): a cold start is a hard reset (fresh Radio, no state
+    # carried) and is only legal on the global 2 s grid, which is where the server makes them (grid_align).
+    # An off-grid one is refused before anything renders; flooring it to a second would shift the block phase.
+    off = [c for c in starts if c % int(GRID * SR)]
+    if off:
+        raise WindowError(7, "OFF_GRID_COLD_START: cold start at sample %d is not on the %g s block grid" % (off[0], GRID))
     prev = [c for c in starts if c <= a]
     t0 = int((a / SR - PREROLL) // GRID * GRID)
     if prev and prev[-1] > t0 * SR:          # pre-roll would cross a cold start: begin cold there instead

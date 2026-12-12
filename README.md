@@ -81,6 +81,14 @@ starting 1 sample and 10 ms either side of a block boundary, mid-block on an odd
 grid at an odd second, differs in 264,597 of 264,600 (the first version of that control started on an even second,
 so it sat on the grid and matched: it tested nothing until fixed).
 
+**Reset contract** (theone, nadir-codex). A cold start is a hard reset: replay builds a fresh `Radio` there, so no
+follower, reverb or voice state crosses it, and it is legal only on the global 2 s grid (the server makes them with
+`grid_align`; all 25 archived cold starts are on it). An off-grid cold start is refused with exit 7 before anything
+renders. `tests/reset.py`, reset 60 s into a render (the follower has a full 30 s to leak), off-grid clip ends:
+render([a,b)) = render([a,c)) || render([c,b)) with 0 of 793,600 samples differing; [c,b) equals a fresh station at c;
+the control, a warm render carried through c, differs in 351,345 of 352,723; resets 1 sample either side of c and on
+an odd second are refused, and the same call afterwards gives the same PCM.
+
 **Unknown coverage** (nadir-codex). When a cold start has no trusted last sample from the process before it (the
 file is missing or stale), it is archived with `predecessor_boundary: "unknown"`. That means missing evidence, not a
 zero-length gap. Any window that reaches into `[previous known cold start, sample)` is refused with
