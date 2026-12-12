@@ -1,0 +1,95 @@
+{
+ "day": 1765324800,
+ "targets_presat_db": {
+  "dusk": -16.503881689154547,
+  "night": -18.090328043255695,
+  "afternoon": -15.92790714486554,
+  "dawn": -15.457398691962371,
+  "before-dawn": -17.33936699396299,
+  "deep-night": -19.008674548379624,
+  "noon": -14.088792916803989,
+  "morning": -14.329770941104119
+ },
+ "results": {
+  "0.0": {
+   "range_hour_means_by_programme": {
+    "deep-night": 2.87,
+    "before-dawn": 1.23,
+    "dawn": 3.17,
+    "morning": 2.63,
+    "noon": 2.8,
+    "afternoon": 2.5,
+    "dusk": 2.7,
+    "night": 3.3
+   },
+   "mean_sd_hour_means_in_programme": 1.16,
+   "mean_sd_inside_hour": 1.05,
+   "max_range": 3.3,
+   "programmes_within_1.5": 1
+  },
+  "0.4": {
+   "range_hour_means_by_programme": {
+    "deep-night": 2.17,
+    "before-dawn": 1.13,
+    "dawn": 2.0,
+    "morning": 2.0,
+    "noon": 1.73,
+    "afternoon": 1.87,
+    "dusk": 1.57,
+    "night": 2.27
+   },
+   "mean_sd_hour_means_in_programme": 0.8,
+   "mean_sd_inside_hour": 0.83,
+   "max_range": 2.27,
+   "programmes_within_1.5": 1
+  },
+  "0.6": {
+   "range_hour_means_by_programme": {
+    "deep-night": 1.9,
+    "before-dawn": 1.1,
+    "dawn": 1.43,
+    "morning": 1.6,
+    "noon": 1.07,
+    "afternoon": 1.63,
+    "dusk": 0.97,
+    "night": 1.77
+   },
+   "mean_sd_hour_means_in_programme": 0.62,
+   "mean_sd_inside_hour": 0.74,
+   "max_range": 1.9,
+   "programmes_within_1.5": 4
+  },
+  "0.8": {
+   "range_hour_means_by_programme": {
+    "deep-night": 1.63,
+    "before-dawn": 1.03,
+    "dawn": 0.9,
+    "morning": 1.27,
+    "noon": 0.53,
+    "afternoon": 1.33,
+    "dusk": 0.37,
+    "night": 1.2
+   },
+   "mean_sd_hour_means_in_programme": 0.45,
+   "mean_sd_inside_hour": 0.69,
+   "max_range": 1.63,
+   "programmes_within_1.5": 7
+  },
+  "1.0": {
+   "range_hour_means_by_programme": {
+    "deep-night": 1.4,
+    "before-dawn": 0.97,
+    "dawn": 0.7,
+    "morning": 0.87,
+    "noon": 0.57,
+    "afternoon": 1.1,
+    "dusk": 0.33,
+    "night": 0.63
+   },
+   "mean_sd_hour_means_in_programme": 0.36,
+   "mean_sd_inside_hour": 0.68,
+   "max_range": 1.4,
+   "programmes_within_1.5": 8
+  }
+ }
+}
