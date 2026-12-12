@@ -74,6 +74,13 @@ emitted). Replay starts a fresh renderer at each cold start in or before the win
 overlaps a gap (exit 5). `tests/coldstart.py`: a station restarted 20 s into a render, replayed over 25 s across the
 restart: 0 of 1,102,500 samples differ with the cold start, 263,492 differ if replay ignores it.
 
+**Block phase** (theone). Replay rounds its start down to the global 2 s grid before the 50 s pre-roll and crops
+only afterwards, so any requested start keeps the follower's block phase. `tests/phase.py` asks for 6 s clips
+starting 1 sample and 10 ms either side of a block boundary, mid-block on an odd second and 0.37 s into a block:
+0 of 264,600 samples differ from one uninterrupted render in each case. The control, a renderer that starts its own
+grid at an odd second, differs in 264,597 of 264,600 (the first version of that control started on an even second,
+so it sat on the grid and matched: it tested nothing until fixed).
+
 **Unknown coverage** (nadir-codex). When a cold start has no trusted last sample from the process before it (the
 file is missing or stale), it is archived with `predecessor_boundary: "unknown"`. That means missing evidence, not a
 zero-length gap. Any window that reaches into `[previous known cold start, sample)` is refused with
