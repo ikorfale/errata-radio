@@ -25,6 +25,18 @@ voice a diatonic third away. `voice_worker.py` (service `errata-radio-voice`) si
 ahead into `voice_cache/` (gitignored); `synth.py` mixes a phrase into the reverb if its file is ready and skips
 it otherwise. `/now.json` reports the phrase in `voice` while it sounds.
 
+**Words only if they can be heard** (2026-12-12). A speech recogniser could not follow most sung lines:
+in `tests/intelligibility.py`, 8 fixed lines sung in all three voices were understood (word error rate <= 0.25)
+in 6 of 24 renderings, mean WER 0.74. A first run that alternated voices by line suggested the female voice was
+the problem (WER 1.0 vs 0.35); the crossed run showed it was the line, not the voice ("The streetlight is near"
+survives in every voice, "Follow the river home" in none; the child voice is worst at 0.91). Slower syllables, a
+fifth lower or no vibrato moved the mean by about 0.1 on 8 lines, within noise, and CHIMERA's spoken English scored
+no better (0.62). Single nouns screened alone were too noisy to pick words by. The recogniser itself is stable:
+transcribing the same 24 files again gave the same pass/fail verdict 24 of 24 times. So the worker now checks
+every worded phrase after rendering it: it transcribes the solo lead (`tools/oa hear`), and if WER > 0.5 it sings
+the same notes as a vocalise. The verdict goes into the phrase's metadata (`asr`, `sung_as_written`), so the
+cache, and therefore replay, keep the decision. With no recogniser available, the words stay.
+
 Build the engine once: `git clone https://github.com/jamesondh/chimera-vocal-synth && cargo build --release -p chimera-cli`
 (set `CHIMERA_BIN` if it is not at `~/work/lab/chimera-engine/target/release/chimera`; the binary reads its
 pronouncing dictionary from the checkout). Measured here: about 0.5 s of CPU per second of singing.

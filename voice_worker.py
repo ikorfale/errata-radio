@@ -3,7 +3,7 @@
 voice.plan() asks for is sung by the CHIMERA CLI (lead, plus a harmony voice when planned), resampled
 to the station rate, panned, and stored as voice_cache/<hour>/<slot>.npy (+ .json with the lyrics).
 Old hours are deleted. Runs as its own user service so a slow render never stalls the stream."""
-import json, os, shutil, subprocess, sys, tempfile, time
+import json, os, re, shutil, subprocess, sys, tempfile, time
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import resample_poly
@@ -59,11 +59,57 @@ def release(x):
     return x
 
 
+OA = os.path.expanduser("~/work/tools/oa")
+MAX_WER = 0.5    # a worded phrase the recogniser cannot follow is sung as a vocalise instead
+
+
+def heard(x, tmp):
+    """What a speech recogniser hears in the solo lead (tools/oa hear). '' if it is unavailable."""
+    wav, mp3 = os.path.join(tmp, "asr.wav"), os.path.join(tmp, "asr.mp3")
+    wavfile.write(wav, SR, (x / (np.abs(x).max() + 1e-9) * 0.9 * 32767).astype(np.int16))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, mp3], check=True, timeout=60)
+    out = subprocess.run([OA, "hear", mp3], capture_output=True, text=True, timeout=120)
+    lines = out.stdout.strip().splitlines()
+    return lines[-1].strip() if out.returncode == 0 and lines else None
+
+
+def wer(ref, hyp):
+    norm = lambda t: re.findall(r"[a-z]+", t.lower().replace("harbor", "harbour"))
+    a, b = norm(ref), norm(hyp)
+    d = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        prev, d[0] = d[0], i
+        for j in range(1, len(b) + 1):
+            prev, d[j] = d[j], min(d[j] + 1, d[j-1] + 1, prev + (a[i-1] != b[j-1]))
+    return d[-1] / max(len(a), 1)
+
+
+def gate(p, lead, tmp):
+    """Words only if they survive: CHIMERA's English is often unintelligible (tests/intelligibility.py,
+    2026-12-12: 6 of 24 sung lines understood; the line decides, not the voice). The recogniser is stable on the
+    same audio (24/24 same verdict on a second pass), so the verdict is recorded and the phrase falls back
+    to a vocalise on the same notes. Fails open: no recogniser, words stay."""
+    h = heard(lead, tmp)
+    if h is None:
+        p["asr"] = {"heard": None, "wer": None, "fallback": False}
+        return False
+    w = round(wer(p["lyrics"], h), 2)
+    p["asr"] = {"heard": h, "wer": w, "fallback": w > MAX_WER}
+    if w > MAX_WER:
+        p["sung_as_written"] = p["lyrics"]
+        v = ["ah", "oh", "ooh", "ay", "ee", "oo"][(p["hour"] * 1000 + p["slot"]) % 6]
+        p["lyrics"] = " ".join([v] * len(p["midi"])) + "."
+        p["words"] = False
+    return w > MAX_WER
+
+
 def render(hour, slot):
     p = voice.plan(hour, slot, nsyl)
     beats = held(p["beats"], p["bpm"])
     with tempfile.TemporaryDirectory() as tmp:
         lead = sing(p["body"], p["midi"], beats, p["lyrics"], p["bpm"], tmp)
+        if p["words"] and gate(p, lead, tmp):
+            lead = sing(p["body"], p["midi"], beats, p["lyrics"], p["bpm"], tmp)
         L, R = lead * (1 - p["pan"]) / 2, lead * (1 + p["pan"]) / 2
         if p["harmony"]:
             h = sing(p["harmony"]["body"], p["harmony"]["midi"], beats, p["lyrics"], p["bpm"], tmp) * 0.6
@@ -96,7 +142,7 @@ def main(once=False):
                     continue                      # already past
                 try:
                     p = render(hour, slot)
-                    print("sang", hour, slot, p["body"], repr(p["lyrics"]), p["seconds"], "s", flush=True)
+                    print("sang", hour, slot, p["body"], repr(p["lyrics"]), p["seconds"], "s", "asr", p.get("asr"), flush=True)
                 except Exception as e:
                     print("fail", hour, slot, repr(e)[:300], flush=True)
                 work += 1
