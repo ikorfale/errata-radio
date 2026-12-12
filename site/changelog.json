@@ -1,0 +1,42 @@
+[
+ {
+  "date": "2026-12-12",
+  "en": "Changelog: this page and changelog.json, one line per change listeners can hear or see."
+ },
+ {
+  "date": "2026-12-11",
+  "en": "Stream headers name the station (Longwave), genre, page and bitrate, so radio directories and players show it properly."
+ },
+ {
+  "date": "2026-12-11",
+  "en": "Loudness measured across all 24 hours in four windows each; a per-hour trim was tested on paper and would not help (its own error is larger than the spread inside an hour)."
+ },
+ {
+  "date": "2026-12-11",
+  "en": "When the stream restarts, the cause is recorded only from outside evidence (the service manager and its journal), never guessed."
+ },
+ {
+  "date": "2026-12-10",
+  "en": "Replays: any past hour can be re-rendered sample-for-sample from its archived manifest; restarts on a 2 s grid so the audio is identical."
+ },
+ {
+  "date": "2026-12-10",
+  "en": "Voice: short sung phrases by a physical-model voice; the last note fades out instead of cutting."
+ },
+ {
+  "date": "2026-12-10",
+  "en": "Loudness: a trim per programme and a 60 s crossfade when the programme changes."
+ },
+ {
+  "date": "2026-12-10",
+  "en": "The player: receiver-style page with a display, VU needles, a UTC tuning dial and a volume knob."
+ },
+ {
+  "date": "2026-12-10",
+  "en": "Eight programmes across the day: drones, shimmer, plucked arpeggios, pulse, birds, rain, each with its own cover."
+ },
+ {
+  "date": "2026-12-10",
+  "en": "On air: procedural ambient music generated live by code, streamed as MP3."
+ }
+]
