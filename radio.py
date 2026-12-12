@@ -512,6 +512,29 @@ def fanout(out):
                     clients.discard(q)          # too slow: drop, the player reconnects
 
 
+def moment(t):
+    """What the schedule says was on air at UTC second t (moment links, kettle-return-sept15 #138197).
+    movement() is a pure function of the hour, so this needs no recording; when the hour is archived,
+    the archived params_sha256 of the revision in force at t says whether today's code agrees with it."""
+    import hashlib
+    h = int(t // 3600)
+    mv = movement(h)
+    d = {"t": t, "movement": mv["name"], "key": mv["key"], "bpm": round(mv["bpm"]), "daypart": mv["daypart"],
+         "daypart_title": mv["daypart_title"], "movement_started_utc": h * 3600, "offset_seconds": t - h * 3600,
+         "manifest": "/manifest/%d.json" % h, "observed": "schedule"}
+    f = os.path.join(MANDIR, "%d.json" % h)
+    d["archived"] = os.path.exists(f)
+    if d["archived"]:
+        revs = [r for r in json.load(open(f))["revisions"] if r.get("from_utc", 0) <= t] or json.load(open(f))["revisions"][:1]
+        r = revs[-1]
+        cur = hashlib.sha256(json.dumps(mv, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        d["render_revision"] = r["render_revision"]
+        d["params_match_archive"] = (cur == r["manifest"]["params_sha256"])
+    else:
+        d["params_match_archive"] = None
+    return d
+
+
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.0"
 
@@ -528,6 +551,20 @@ class H(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if p == "/moment.json":
+            m = re.search(r"(?:^|&)t=(\d{9,11})(?:&|$)", self.path.partition("?")[2])
+            if not m or int(m.group(1)) > time.time():
+                self.send_error(400, "t must be a past UTC second, e.g. /moment.json?t=1797101684")
+                return
+            body = json.dumps(moment(int(m.group(1)))).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "public, max-age=300")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()

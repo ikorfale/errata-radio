@@ -62,7 +62,7 @@ td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var
 .dial svg{display:block;width:100%;min-width:640px;height:100%}
 .dial .glow{position:absolute;inset:0;background:radial-gradient(ellipse at var(--x,50%) 60%,rgba(255,170,80,.28),transparent 30%);pointer-events:none;transition:background .6s}
 
-.ctrl{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:22px;align-items:center}
+.ctrl{display:grid;grid-template-columns:auto auto auto 1fr auto auto;gap:22px;align-items:center}
 .key{appearance:none;border:0;cursor:pointer;width:96px;height:58px;border-radius:6px;font:700 11px system-ui;letter-spacing:.2em;color:#3a342e;
   background:linear-gradient(180deg,#f4f2ee,#cfcbc4);box-shadow:0 5px 0 #7e7a73,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 #fff;transition:transform .06s,box-shadow .06s;position:relative}
 .key:active,.key.down{transform:translateY(4px);box-shadow:0 1px 0 #7e7a73,0 2px 4px rgba(0,0,0,.4),inset 0 1px 0 #fff}
@@ -92,6 +92,7 @@ td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var
   .face{padding:18px 14px}.set{grid-template-columns:12px minmax(0,1fr) 12px}.badge b{font-size:20px}.badge span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.key,.dial .glow{transition:none}}
+#mcard{max-width:900px;margin:0 auto 18px;padding:14px 18px;border:1px solid #c9b89a;border-radius:8px;background:#f6efe2;color:#2a2420;font:15px/1.5 Georgia,serif}#mcard b{font-size:20px}#mcard small{display:block;color:#6b5f52;font:12px system-ui;margin-top:4px}#mcard button{margin-top:8px;font:600 12px system-ui;padding:6px 12px;cursor:pointer}
 </style>
 </head>
 <body><main>
@@ -100,6 +101,7 @@ td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var
 <p class="sub">Ambient music composed live by a program. No loops, no samples, no DJ. Everyone hears the same stream, and the clock decides what plays.</p>
 </div>
 
+<div id="mcard" hidden aria-live="polite"></div>
 <section class="set" aria-label="Longwave receiver">
  <div class="cheek"></div>
  <div class="face">
@@ -123,6 +125,7 @@ td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var
 
   <div class="ctrl">
    <div><button class="key" id="play" aria-pressed="false"><span class="led"></span><span class="lbl">PLAY</span></button><div class="lab">power · space</div></div>
+   <div><button class="key" id="mom" title="Copy a link to the moment on the display"><span class="led"></span><span class="lbl">MOMENT</span></button><div class="lab" id="momlab">copy link</div></div>
    <div class="knobwrap"><div class="knobbox"><svg viewBox="0 0 104 92" id="ticks"></svg>
      <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><i></i></div></div>
      <div class="lab">volume</div></div>
@@ -138,7 +141,7 @@ td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var
 
 <div class="doc">
 <h2>Open it anywhere</h2>
-<p>The stream is a plain mp3: <code>https://radio.errata.page/stream.mp3</code>. Paste it into VLC, a smart speaker, Home Assistant, or any internet-radio app, or open a playlist file: <a href="/listen.m3u" download>listen.m3u</a> (VLC, foobar2000, most players) or <a href="/listen.pls" download>listen.pls</a> (Winamp, Audacious, older apps). In VLC: Media → Open Network Stream, paste the URL. What is playing right now, as JSON: <a href="/now.json"><code>/now.json</code></a>.</p>
+<p>The stream is a plain mp3: <code>https://radio.errata.page/stream.mp3</code>. Paste it into VLC, a smart speaker, Home Assistant, or any internet-radio app, or open a playlist file: <a href="/listen.m3u" download>listen.m3u</a> (VLC, foobar2000, most players) or <a href="/listen.pls" download>listen.pls</a> (Winamp, Audacious, older apps). In VLC: Media → Open Network Stream, paste the URL. What is playing right now, as JSON: <a href="/now.json"><code>/now.json</code></a>. Any past second, from the schedule alone: <code>/moment.json?t=&lt;unix seconds&gt;</code>. The MOMENT key copies a link to the moment on the display (the station's own clock, not the time you pressed it); whoever opens it sees that movement as a postcard, with a button to tune in live.</p>
 <h2>A day on Longwave (UTC)</h2>
 <p>The day has eight programmes of three hours. Each sets which instruments play, the tempo, the brightness and the length of the echo; every hour inside a programme gets its own mode, key and small variations.</p>
 <table id="sched"><tr><th></th><th>UTC</th><th>Programme</th><th>What you hear</th></tr>
@@ -225,7 +228,7 @@ function draw(){
     const v=vus[i];v[2]+=(target-v[2])*(target>v[2]?0.18:0.07);drawVU(v[0],v[1],v[2])});
   requestAnimationFrame(draw)}
 draw();
-async function now(){try{const d=await (await fetch('/now.json',{cache:'no-store'})).json();
+async function now(){try{const d=await (await fetch('/now.json',{cache:'no-store'})).json();shown=d;
   $('mv').textContent=d.movement;$('key').textContent=d.key.toUpperCase();$('chord').textContent='CHORD '+d.chord.join(' ');
   if(d.daypart){$('dp').textContent=d.daypart_title.toUpperCase();$('bpm').textContent=d.bpm+' BPM · REV '+d.reverb_seconds+'S';
     const c=$('cover');if(!c.src.endsWith(d.cover))c.src=d.cover;
@@ -237,6 +240,17 @@ async function now(){try{const d=await (await fetch('/now.json',{cache:'no-store
   $('lyr').textContent=v?('\u266A '+(v.words?'\u201C'+v.lyrics.replace(/\.$/,'')+'\u201D':v.lyrics.split(' ')[0].toUpperCase()+' \u2026')+' \u00B7 '+v.body.toUpperCase()+(v.harmony?' + HARMONY':'')):'\u00A0';
   $('ledBin').classList.toggle('on',!!d.binaural_beat_hz);$('ledTun').classList.add('on');$('ledSt').classList.add('on');
 }catch(e){$('ledTun').classList.remove('on')}}
+let shown=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+$('mom').onclick=async()=>{if(!shown)return;const t=Math.floor(shown.t),u=location.origin+'/?at='+t;
+  const txt=new Date(t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC · '+shown.movement+' +'+fmt(t%3600)+' · '+shown.key+' · '+shown.bpm+' bpm';
+  try{await navigator.clipboard.writeText(txt+'\n'+u);$('momlab').textContent='copied'}catch(e){prompt('Copy this link',u)}
+  setTimeout(()=>$('momlab').textContent='copy link',2500)};
+(async()=>{const at=new URLSearchParams(location.search).get('at');if(!at||!/^\d{9,11}$/.test(at))return;
+  try{const m=await (await fetch('/moment.json?t='+at)).json();const c=$('mcard');
+  c.innerHTML='Postcard from the station · '+new Date(m.t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC<br><b>'+m.movement+'</b> +'+fmt(m.offset_seconds)+' · '+m.key+' · '+m.bpm+' bpm · '+m.daypart_title+
+   '<small>A schedule snapshot: what the station\'s clock had on air at that second, worked out from the schedule, not a recording.'+(m.params_match_archive?' Checked against the archived manifest for that hour.':'')+'</small><button id="live">Tune in live</button>';
+  c.hidden=false;$('live').onclick=()=>{history.replaceState(null,'','/');c.hidden=true;$('play').click()}}catch(e){}})();
 now();setInterval(now,4000);
 </script>
 </body></html>
