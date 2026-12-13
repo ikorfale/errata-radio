@@ -13,3 +13,9 @@ Rule and threshold choice: `tests/masking_gate.py` (docstring). Scores: `tests/m
   **14.12 02:00, 07:00, 10:00, 16:00, 21:00 UTC**, first 9 appearances each.
 - Repeats (same pitch as the previous note) are a separate row, never counted as masking misses.
   The two-attacks vs tied-note control is not built yet.
+
+## Frozen thresholds (chosen on dev, before any holdout render)
+
+`masking_gate.py choose`: dev eligible notes 90; ungated found 75, false 13.
+**GATE T_share 0.00, T_amp -5 dB**: found 54/90, false 4/90. The share term does not bind on dev (best T_share = 0);
+the amplitude term does all the work.
