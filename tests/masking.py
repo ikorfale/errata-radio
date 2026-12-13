@@ -147,10 +147,27 @@ def one(args):
         solo_rise = None
         if Pd is not None:
             solo_rise = round(10 * math.log10((np.clip(Sd[reg] - Pd[reg], 0, None).sum() + 1e-20) / (Pd[reg].sum() + 1e-20)), 1)
+        # gate scores (nadir-codex #138572/#138580, theone #138571/#138577), defined the same way on broadcast and muted:
+        # R = positive rise at the onset (after - before, equal 0.15 s windows); share = R inside the note's pitch-class
+        # band (all octaves in the register, +-50 cents) / R over the whole register; amp_db = R inside that band relative
+        # to the register's level just before the onset. A gate needs both: share alone is 1 for a near-zero residue.
+        def gate(S, P):
+            if P is None:
+                return None, None
+            Rr = np.clip(S - P, 0, None)
+            fr = f[reg]
+            c = np.array([cents(x, hz) % 1200 if x > 0 else 600 for x in fr])
+            band = np.minimum(c, 1200 - c) <= 50
+            tot, tb = Rr[reg].sum(), Rr[reg][band].sum()
+            share = float(tb / tot) if tot > 0 else 0.0
+            amp = 10 * math.log10((tb + 1e-20) / (P[reg].sum() + 1e-20))
+            return round(share, 4), round(amp, 2)
+        g_w, g_m = gate(Sw, Pw), gate(Sm, Pm)
         rep = bool(rows_hz and abs(cents(hz, rows_hz[-1])) < 50)
         rows_hz.append(hz)
         rows.append({"hz": round(hz, 1), "mbr_db": round(best, 1), "found": hit(Sw, Pw), "false": hit(Sm, Pm),
-                     "bed_flux_db": flux, "solo_found": hit(Sd, Pd), "solo_rise_db": solo_rise, "repeat": rep})
+                     "bed_flux_db": flux, "solo_found": hit(Sd, Pd), "solo_rise_db": solo_rise, "repeat": rep,
+                     "share_w": g_w[0], "amp_w": g_w[1], "share_m": g_m[0], "amp_m": g_m[1]})
     mv = movement(hour)
     return {"hour": hour, "k": k, "at0": round(at0, 2), "daypart": mv["daypart"], "movement": mv["name"],
             "variation": meta["variation"], "bed_diff_before": bed_diff, "notes": rows}
