@@ -1,0 +1,10 @@
+02:00 eligible 44: broadcast found 34 (FN 10), muted false 0 (TN 44); solo ceiling 35; repeats 0, found 0
+07:00 eligible 44: broadcast found 11 (FN 33), muted false 2 (TN 42); solo ceiling 42; repeats 0, found 0
+10:00 eligible 62: broadcast found 48 (FN 14), muted false 2 (TN 60); solo ceiling 62; repeats 0, found 0
+16:00 eligible 46: broadcast found 36 (FN 10), muted false 2 (TN 44); solo ceiling 44; repeats 8, found 8
+21:00 eligible 36: broadcast found 12 (FN 24), muted false 3 (TN 33); solo ceiling 29; repeats 0, found 0
+02:00 ungated found 34 false 0 of 44; gate turned 0 finds and 0 false finds into misses
+07:00 ungated found 25 false 8 of 44; gate turned 14 finds and 6 false finds into misses
+10:00 ungated found 61 false 2 of 62; gate turned 13 finds and 0 false finds into misses
+16:00 ungated found 40 false 5 of 46; gate turned 4 finds and 3 false finds into misses
+21:00 ungated found 21 false 6 of 36; gate turned 9 finds and 3 false finds into misses
