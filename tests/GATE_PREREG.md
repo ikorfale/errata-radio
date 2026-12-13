@@ -19,3 +19,12 @@ Rule and threshold choice: `tests/masking_gate.py` (docstring). Scores: `tests/m
 `masking_gate.py choose`: dev eligible notes 90; ungated found 75, false 13.
 **GATE T_share 0.00, T_amp -5 dB**: found 54/90, false 4/90. The share term does not bind on dev (best T_share = 0);
 the amplitude term does all the work.
+
+## Change 1 (13.12 ~14:40 UTC) and holdout day 2
+
+Holdout 14.12 showed dawn 11/44 (solo 42) and 21:00 12/36. Missed notes had the same long-window ratio as found ones
+(~24 dB) but a weak onset rise (amp_db ~ -8 vs -2.5), and MOTIF_GAIN was lowest there. Candidate dawn 0.21, night 0.18
+(+~3 dB), checked offline on dev hours 13.12 07 and 21 (not the 14.12 holdout): 07:00 24 -> 32 of 54, 21:00 39 -> 42 of 54;
+paired 11 missed->found, 0 found->missed; false finds 2 and 3, unchanged. Gate unchanged (T_amp -5 dB).
+14.12 hours are no longer untouched for this change. **Holdout day 2: 15.12 02:00, 06:00, 07:00, 21:00, 22:00 UTC**, first
+9 appearances each, rendered once after 15.12 00:00 with the code at that time, per hour, same gate.

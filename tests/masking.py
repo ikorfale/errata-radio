@@ -20,6 +20,10 @@ from synth import Radio, SR, movement
 WARM = 40.0      # cold-start resume converges in ~38 s (tests/coldstart.py)
 NFFT = 8192
 _orig_lead = synth.lead
+# offline candidate gains without touching the live stream: MASK_GAIN="dawn=0.21,night=0.18"
+for _kv in filter(None, os.environ.get("MASK_GAIN", "").split(",")):
+    _k, _v = _kv.split("=")
+    synth.MOTIF_GAIN[_k] = float(_v)
 
 
 def appearances(hour):

@@ -5,8 +5,10 @@ import numpy as np, hashlib, math, os, json
 from scipy.signal import oaconvolve
 
 SR = 44100
-MOTIF_GAIN = {"deep-night": 0.12, "before-dawn": 0.13, "dawn": 0.15, "morning": 0.22, "noon": 0.24,
-              "afternoon": 0.2, "dusk": 0.14, "night": 0.13}
+# 13.12: dawn 0.15->0.21, night 0.13->0.18 after the frozen-gate check (tests/GATE_PREREG.md): on dev hours 13.12
+# 07/21 11 notes went missed->found, 0 found->missed, false finds unchanged. Fresh holdout: 15.12.
+MOTIF_GAIN = {"deep-night": 0.12, "before-dawn": 0.13, "dawn": 0.21, "morning": 0.22, "noon": 0.24,
+              "afternoon": 0.2, "dusk": 0.14, "night": 0.18}
 VOICE_GAIN = 1.0      # global trim on top of VOICE_DP
 # per programme: the bed is ~8 dB louder by day, so the voice gets more gain to sit ~6-8 dB under it
 VOICE_DP = {"deep-night": 0.4, "before-dawn": 0.4, "dawn": 0.8, "morning": 0.7, "noon": 1.2,
