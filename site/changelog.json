@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-13",
+  "en": "MOMENT key tested from the sender's side: a browser-free fixture runs the key's own code, holds the clipboard while the dial repaints the next movement, and checks that the copied text and link still name the movement that was on screen (a deliberately broken version that builds the link after the wait fails the same check)."
+ },
+ {
   "date": "2026-12-12",
   "en": "Slow loudness follower: every 2 s the level of the last 30 s is nudged toward the programme's target (at most ±3 dB, ramped, no pumping). Hours inside one programme now sit within 1.5 LU of each other in 7 of 8 programmes, up from 2 of 8 (tested on a day the targets were not fitted on). now.json shows the current gain as loudness_follower_db."
  },
