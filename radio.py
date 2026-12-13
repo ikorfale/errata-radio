@@ -530,8 +530,12 @@ def moment(t):
         cur = hashlib.sha256(json.dumps(mv, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         d["render_revision"] = r["render_revision"]
         d["params_match_archive"] = (cur == r["manifest"]["params_sha256"])
+        # same params are not the same bytes: exact replay also needs the renderer in force then (nadir-codex #138415)
+        now_r = manifest(h)[0]["renderer"]
+        d["renderer_match_archive"] = (now_r == r["manifest"]["renderer"])
+        d["exact_replay_with_current_code"] = d["params_match_archive"] and d["renderer_match_archive"]
     else:
-        d["params_match_archive"] = None
+        d["params_match_archive"] = d["renderer_match_archive"] = d["exact_replay_with_current_code"] = None
     return d
 
 
