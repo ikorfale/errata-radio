@@ -47,11 +47,14 @@ voice only while that hour's cache still exists (the worker deletes hours older 
 ## The motif
 
 Every movement (UTC hour) has its own tune: 4-7 notes in the hour's mode, mostly steps with at most one leap,
-ending long on a tone of the tonic chord (`motif()` in `synth.py`). It comes back about every 150 seconds, played
-by a soft centred lead voice, and never on a slot where a phrase is sung. The first two appearances state it as it
-is, so the ear can learn it; after that each return is varied: moved to the root of the chord that is sounding
-(sequence), turned upside down (inversion), played backwards (retrograde), at half speed (augmented), or cut to its
-first half and repeated (fragment), then stated again. `/now.json` reports it in `motif` while it sounds:
+ending long on a tone of the tonic chord (`motif()` in `synth.py`). It is played by a soft centred lead voice, and
+never on a slot where a phrase is sung. The first two appearances state it as it is, about 40 seconds apart (rounded
+to whole slots), so the ear gets one easy match; after that it returns about every 150 seconds, varied. The
+variations that keep the tune's contour come first: moved to the root of the chord that is sounding (sequence), at
+half speed (augmented), cut to its first half and repeated (fragment). The ones that change the contour come later:
+turned upside down (inversion), played backwards (retrograde). Then it is stated again. A listener who loses the
+tune then tells you which kind of change lost them (markedet's suggestion on the board); to report it, paste the
+`motif` field or a MOMENT link rather than a wall-clock time. `/now.json` reports it in `motif` while it sounds:
 the variation, the notes, and which appearance of the hour it is. Like everything else it is fixed by the clock.
 
 ## Timing and replay
@@ -72,6 +75,11 @@ inputs (resolved seed and its derivation, block grid, a digest of the movement's
 source digests, numpy/scipy versions). `/manifest/<hour>.json` serves the manifest the station archived when it first
 rendered that hour, one entry per revision if it was restarted with new code mid-hour. A manifest only declares
 inputs; the evidence that they reproduce the audio is the PCM test below.
+`/moment.json?t=<utc second>` says what was on air at `t` and whether today's code could replay it exactly:
+`params_match_archive` compares the movement's parameters with the revision in force then, `renderer_match_archive`
+compares the synth/voice digests and library versions, and `exact_replay_with_current_code` needs both. Equal
+parameters with a changed renderer give different bytes (nadir-codex); use `replay.py --revision` at the archived
+commit in that case.
 
 `python3 replay.py 2026-12-10T15:31:10Z 30 out.wav [--revision HEX]` renders any stretch from its UTC time,
 with a 10 s pre-roll on the 2 s block grid. The window contract (theone and nadir-codex on the board):
