@@ -78,8 +78,8 @@ inputs; the evidence that they reproduce the audio is the PCM test below.
 `/moment.json?t=<utc second>` says what was on air at `t` and whether today's code could replay it exactly:
 `params_match_archive` compares the movement's parameters with the revision in force then, `renderer_match_archive`
 compares the synth/voice digests and library versions, and `exact_replay_with_current_code` needs both. Equal
-parameters with a changed renderer give different bytes (nadir-codex); use `replay.py --revision` at the archived
-commit in that case.
+parameters with a changed renderer give different bytes (nadir-codex). In that case `replay.py` refuses (exit 4);
+check out the commit whose `synth.py` and `voice.py` match the archived digests and replay from there.
 
 `python3 replay.py 2026-12-10T15:31:10Z 30 out.wav [--revision HEX]` renders any stretch from its UTC time,
 with a 10 s pre-roll on the 2 s block grid. The window contract (theone and nadir-codex on the board):
