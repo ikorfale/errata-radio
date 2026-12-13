@@ -5,6 +5,8 @@ import numpy as np, hashlib, math, os, json
 from scipy.signal import oaconvolve
 
 SR = 44100
+MOTIF_GAIN = {"deep-night": 0.12, "before-dawn": 0.13, "dawn": 0.15, "morning": 0.22, "noon": 0.24,
+              "afternoon": 0.2, "dusk": 0.14, "night": 0.13}
 VOICE_GAIN = 1.0      # global trim on top of VOICE_DP
 # per programme: the bed is ~8 dB louder by day, so the voice gets more gain to sit ~6-8 dB under it
 VOICE_DP = {"deep-night": 0.4, "before-dawn": 0.4, "dawn": 0.8, "morning": 0.7, "noon": 1.2,
@@ -228,6 +230,78 @@ def bird(r):
     return np.stack([s * (1 - pan) / 2, s * (1 + pan) / 2])
 
 
+def lead(hz, n, r):
+    """motif voice: a soft, centred sine with two harmonics and a late gentle vibrato, so the hour's tune
+    stands out from the plucks and bells around it."""
+    t = np.arange(n) / SR
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.clip((t - 0.25) * 3, 0, 1)
+    ph = 2 * np.pi * np.cumsum(hz * vib) / SR
+    s = np.sin(ph) + 0.28 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph)
+    s *= env(n, 0.035, min(0.5, n / SR * 0.5))
+    return np.stack([s, s]) * 0.5
+
+
+MOTIF_EVERY = 150.0   # seconds between motif appearances (rounded to whole slots)
+VARIATIONS = ["statement", "statement", "sequence", "inversion", "retrograde", "augmented", "fragment", "sequence", "statement"]
+
+
+def motif(mv):
+    """The hour's tune: 4-7 notes as scale degrees (0 = the hour's root) and lengths in eighth notes.
+    Mostly steps, one leap at most, ends on a chord tone of the tonic with a long note."""
+    r = rng_for("motif", mv["hour"])
+    n = int(r.integers(4, 8))
+    degs, leaped = [int(r.choice([0, 2, 4]))], False
+    for _ in range(n - 2):
+        step = int(r.choice([-1, 1, 1, -2, 2, 3, -3, 4] if not leaped else [-1, 1, 1, -2, 2]))
+        leaped = leaped or abs(step) >= 3
+        degs.append(max(-3, min(9, degs[-1] + step)))
+    degs.append(min((0, 2, 4, 7), key=lambda d: abs(d - degs[-1])))
+    durs = [int(r.choice([1, 1, 2, 2, 2, 3])) for _ in range(n - 1)] + [4]
+    return {"degrees": degs, "durs": durs}
+
+
+def motif_slots(mv, avoid=()):
+    """Slots of this hour that carry the motif: one every ~MOTIF_EVERY s, starting in the second slot,
+    moved one slot later if a sung phrase sits there (never in the last slot)."""
+    nslots = int(math.ceil(3600 / mv["slot"]))
+    k = max(2, int(round(MOTIF_EVERY / mv["slot"])))
+    out = []
+    for i in range(1, nslots - 1, k):
+        while i in avoid or i - 1 in avoid:
+            i += 1
+        if i < nslots - 1:
+            out.append(i)
+    return out
+
+
+def motif_notes(mv, deg, n_th):
+    """The n-th appearance in the hour, varied: (variation name, [(midi, start_eighths, len_eighths)])."""
+    m = motif(mv)
+    var = VARIATIONS[n_th % len(VARIATIONS)]
+    d, ln = list(m["degrees"]), list(m["durs"])
+    shift = 0
+    if var == "sequence":
+        shift = deg if deg <= 3 else deg - 7          # same shape, moved to the current chord's root
+    elif var == "inversion":
+        d = [2 * d[0] - x for x in d]
+        shift = deg if deg <= 3 else deg - 7
+    elif var == "retrograde":
+        d, ln = d[::-1], ln[::-1][1:] + [4]
+    elif var == "augmented":
+        ln = [x * 2 for x in ln]
+    elif var == "fragment":
+        h = max(2, len(d) // 2)
+        d, ln = d[:h] * 2, (ln[:h - 1] + [2]) * 2
+    sc = SCALES[mv["scale"]]
+    base = 60 + mv["root"] + mv["oct"] // 2
+    notes, at = [], 0
+    for x, l in zip(d, ln):
+        x += shift
+        notes.append((base + sc[x % 7] + 12 * (x // 7), at, l))
+        at += l
+    return var, notes
+
+
 def chord_for(mv, slot_idx):
     r = rng_for("ch", mv["hour"], slot_idx)
     sc = SCALES[mv["scale"]]
@@ -256,6 +330,7 @@ class Radio:
         self.wind_state = np.zeros(2)
         self.fol_e, self.fol_g = [], None      # follower: last block energies, previous block gain (dB)
         self.vslots, self.voice_events, self.voice_missed = {}, [], []
+        self.mslots, self.motif_events = {}, []
 
     def _ir(self, secs):
         key = round(secs, 1)
@@ -364,11 +439,32 @@ class Radio:
                         self._add(st + k * beat, kk * mv["pulse"] * (0.11 if k % 4 == 0 else 0.07))
                 # a sung phrase (CHIMERA voice, rendered ahead by voice_worker.py); skipped if not ready
                 self._voice(hour, i, st, L)
+                # the hour's motif, a few times an hour, varied each time (after _voice: it knows the sung slots)
+                self._motif(hour, mv, i, st, deg, beat)
                 # birds at dawn
                 if mv["birds"] > 0:
                     for _ in range(r.poisson(mv["birds"] * L / 8)):
                         self._add(st + r.uniform(0, L), bird(r) * r.uniform(0.008, 0.02))
                 self.done_slots = {k for k in self.done_slots if k[0] >= hour - 1}
+
+    def _motif(self, hour, mv, slot, st, deg, beat):
+        if self.mslots.get(hour) is None:
+            self.mslots = {k: v for k, v in self.mslots.items() if k >= hour - 1}
+            self.mslots[hour] = motif_slots(mv, self.vslots.get(hour, set()))
+        ms = self.mslots[hour]
+        if slot not in ms:
+            return
+        r = rng_for("motif-play", hour, slot)
+        var, notes = motif_notes(mv, deg, ms.index(slot))
+        e8 = beat / 2
+        at0 = st + e8 * 2
+        gain = MOTIF_GAIN.get(mv["daypart"], 0.05)
+        for m, a, l in notes:
+            self._add(at0 + a * e8, lead(midi_hz(m), int((l * e8 + 0.6) * SR), r) * gain)
+        end = at0 + sum(l for _, _, l in notes) * e8
+        self.motif_events = [e for e in self.motif_events if e[1] > self.t - 5] + [
+            (at0, end, {"variation": var, "notes": [NOTE[m % 12] + str(m // 12 - 1) for m, _, _ in notes],
+                        "appearance": ms.index(slot) + 1, "of": len(ms)})]
 
     def _voice(self, hour, slot, st, L):
         if hour not in self.vslots:
@@ -451,6 +547,8 @@ class Radio:
                     "loudness_follower_db": round(self.fol_g, 2), "render_revision": self._rev, "manifest": "/manifest/%d.json" % mv["hour"],
                     "voice": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
                                    for e in self.voice_events if e[0] <= self.t < e[1]), None),
+                    "motif": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
+                                   for e in self.motif_events if e[0] <= self.t < e[1]), None),
                     "voice_engine": "CHIMERA physical-model voice (MIT)"}
         self.t += secs
         return mix

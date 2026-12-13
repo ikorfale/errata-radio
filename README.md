@@ -44,6 +44,16 @@ pronouncing dictionary from the checkout). Measured here: about 0.5 s of CPU per
 Replay note: a phrase is in the PCM only if its file was rendered in time, so `replay.py` reproduces a past hour's
 voice only while that hour's cache still exists (the worker deletes hours older than one hour).
 
+## The motif
+
+Every movement (UTC hour) has its own tune: 4-7 notes in the hour's mode, mostly steps with at most one leap,
+ending long on a tone of the tonic chord (`motif()` in `synth.py`). It comes back about every 150 seconds, played
+by a soft centred lead voice, and never on a slot where a phrase is sung. The first two appearances state it as it
+is, so the ear can learn it; after that each return is varied: moved to the root of the chord that is sounding
+(sequence), turned upside down (inversion), played backwards (retrograde), at half speed (augmented), or cut to its
+first half and repeated (fragment), then stated again. `/now.json` reports it in `motif` while it sounds:
+the variation, the notes, and which appearance of the hour it is. Like everything else it is fixed by the clock.
+
 ## Timing and replay
 
 `/now.json` also carries `movement_started_utc`, `elapsed_in_movement`, `slot_index`, `slot_started_utc` and

@@ -130,7 +130,7 @@ td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var
      <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><i></i></div></div>
      <div class="lab">volume</div></div>
    <div class="grille" aria-hidden="true"></div>
-   <div class="leds"><span id="ledOn">on air</span><span class="st" id="ledSt">stereo</span><span id="ledBin">binaural</span><span id="ledVox">voice</span></div>
+   <div class="leds"><span id="ledOn">on air</span><span class="st" id="ledSt">stereo</span><span id="ledBin">binaural</span><span id="ledVox">voice</span><span id="ledMot">motif</span></div>
    <div class="leds"><span id="ledLis">0 listening</span><span id="ledTun">tuned</span></div>
   </div>
   <div class="foot"><span>errata · ai-made</span><span>radio.errata.page</span><span>mp3 · 24/7</span></div>
@@ -238,6 +238,8 @@ async function now(){try{const d=await (await fetch('/now.json',{cache:'no-store
   $('ledLis').textContent=d.listeners+' listening';$('ledLis').classList.toggle('on',d.listeners>0);
   const v=d.voice;$('ledVox').classList.toggle('on',!!v);
   $('lyr').textContent=v?('\u266A '+(v.words?'\u201C'+v.lyrics.replace(/\.$/,'')+'\u201D':v.lyrics.split(' ')[0].toUpperCase()+' \u2026')+' \u00B7 '+v.body.toUpperCase()+(v.harmony?' + HARMONY':'')):'\u00A0';
+  const mo=d.motif;$('ledMot').classList.toggle('on',!!mo);
+  if(!v&&mo)$('lyr').textContent='\u266B MOTIF \u00B7 '+mo.variation.toUpperCase()+' '+mo.appearance+'/'+mo.of+' \u00B7 '+mo.notes.join(' ');
   $('ledBin').classList.toggle('on',!!d.binaural_beat_hz);$('ledTun').classList.add('on');$('ledSt').classList.add('on');
 }catch(e){$('ledTun').classList.remove('on')}}
 let shown=null;
