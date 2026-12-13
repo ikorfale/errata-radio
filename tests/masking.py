@@ -97,9 +97,16 @@ def one(args):
     bed_diff = float(np.abs(d[:pre]).max())
     his = [hz for _, hz, _ in notes]
     lo, hi = min(his) / 2 ** (3 / 12), max(his) * 2 ** (3 / 12)
-    rows = []
+    rows = []; rows_hz = []
+    onsets = sorted(x[0] for x in notes)
     for at, hz, n in notes:
         a, b = at + 0.04, at + min(n / SR, 1.2) * 0.8
+        # 13.12: the lead rings 0.6 s past its slot, so at 80 bpm a 0.74 s window spans the next one or two onsets and the
+        # 'strongest rise' was often the neighbour (solo check, hour 10). MASK_IOI=1 ends the window at the next onset.
+        if os.environ.get("MASK_IOI") == "1":
+            nxt = [o for o in onsets if o > at + 0.01]
+            if nxt:
+                b = min(b, nxt[0] - 0.005)
         f, Sw = spec(xw, t0, a, b)
         if f is None:
             continue
@@ -114,6 +121,11 @@ def one(args):
         reg = (f >= lo) & (f <= hi)
 
         _, Pw = spec(xw, t0, at - 0.16, at - 0.01)
+        if os.environ.get("MASK_EQ") == "1":
+            # 13.12: the onset window (up to 0.9 s) was longer than the 0.15 s 'before' window, and a steady tone's peak
+            # power density grows with window length, so a note still ringing from before 'rose' by ~3 dB on length alone
+            # and won the argmax (hour 10: the peak rise was always the previous pitch). Equal 0.15 s windows on both sides.
+            _, Sw = spec(xw, t0, at + 0.01, at + 0.16); _, Sm = spec(xm, t0, at + 0.01, at + 0.16); _, Sd = spec(d, t0, at + 0.01, at + 0.16)
         _, Pm = spec(xm, t0, at - 0.16, at - 0.01)
 
         def hit(S, P):
@@ -128,8 +140,17 @@ def one(args):
         if Pm is not None:
             rise = np.clip(Sm[reg] - Pm[reg], 0, None).sum()
             flux = round(10 * math.log10((rise + 1e-20) / (Pm[reg].sum() + 1e-20)), 1)
+        # solo ceiling (markedet #138496): the same picker on the motif alone (broadcast - muted). A note missed here too
+        # is missed for a reason inside the note (repeat, legato, soft attack), not the mix. solo_rise_db: the motif's own
+        # onset rise in its register; repeat: same pitch as the previous note (theone #138501: must still show an attack)
+        _, Pd = spec(d, t0, at - 0.16, at - 0.01)
+        solo_rise = None
+        if Pd is not None:
+            solo_rise = round(10 * math.log10((np.clip(Sd[reg] - Pd[reg], 0, None).sum() + 1e-20) / (Pd[reg].sum() + 1e-20)), 1)
+        rep = bool(rows_hz and abs(cents(hz, rows_hz[-1])) < 50)
+        rows_hz.append(hz)
         rows.append({"hz": round(hz, 1), "mbr_db": round(best, 1), "found": hit(Sw, Pw), "false": hit(Sm, Pm),
-                     "bed_flux_db": flux})
+                     "bed_flux_db": flux, "solo_found": hit(Sd, Pd), "solo_rise_db": solo_rise, "repeat": rep})
     mv = movement(hour)
     return {"hour": hour, "k": k, "at0": round(at0, 2), "daypart": mv["daypart"], "movement": mv["name"],
             "variation": meta["variation"], "bed_diff_before": bed_diff, "notes": rows}
