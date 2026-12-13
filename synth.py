@@ -242,7 +242,10 @@ def lead(hz, n, r):
 
 
 MOTIF_EVERY = 150.0   # seconds between motif appearances (rounded to whole slots)
-VARIATIONS = ["statement", "statement", "sequence", "inversion", "retrograde", "augmented", "fragment", "sequence", "statement"]
+MOTIF_ECHO = 40.0     # the second, unchanged statement follows the first this soon, so the ear gets one easy match
+# contour-keeping variations first, contour-changing ones (inversion, retrograde) last: a listener who loses the
+# tune then tells us which transform lost them (markedet, board 13.12)
+VARIATIONS = ["statement", "statement", "sequence", "augmented", "fragment", "inversion", "retrograde", "sequence", "statement"]
 
 
 def motif(mv):
@@ -261,16 +264,20 @@ def motif(mv):
 
 
 def motif_slots(mv, avoid=()):
-    """Slots of this hour that carry the motif: one every ~MOTIF_EVERY s, starting in the second slot,
-    moved one slot later if a sung phrase sits there (never in the last slot)."""
+    """Slots of this hour that carry the motif: the first in the second slot, the unchanged repeat ~MOTIF_ECHO s
+    later, then one every ~MOTIF_EVERY s; each moved later past a sung phrase (never in the last slot)."""
     nslots = int(math.ceil(3600 / mv["slot"]))
     k = max(2, int(round(MOTIF_EVERY / mv["slot"])))
-    out = []
-    for i in range(1, nslots - 1, k):
+    e = max(1, int(round(MOTIF_ECHO / mv["slot"])))
+    out, want = [], 1
+    while want < nslots - 1:
+        i = max(want, out[-1] + 1 if out else 0)
         while i in avoid or i - 1 in avoid:
             i += 1
-        if i < nslots - 1:
-            out.append(i)
+        if i >= nslots - 1:
+            break
+        out.append(i)
+        want = i + (e if len(out) == 1 else k)
     return out
 
 
