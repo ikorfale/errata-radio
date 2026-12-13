@@ -122,7 +122,14 @@ def one(args):
             pk = f[reg][np.argmax(S[reg])]
             c = cents(pk, hz) % 1200
             return min(c, 1200 - c) <= 50     # pitch class, any octave inside the register
-        rows.append({"hz": round(hz, 1), "mbr_db": round(best, 1), "found": hit(Sw, Pw), "false": hit(Sm, Pm)})
+        # bed onset activity at this note (markedet, #138471): positive spectral flux of the muted render inside the
+        # register, relative to the bed's level there just before; high = the bed itself starts notes here
+        flux = None
+        if Pm is not None:
+            rise = np.clip(Sm[reg] - Pm[reg], 0, None).sum()
+            flux = round(10 * math.log10((rise + 1e-20) / (Pm[reg].sum() + 1e-20)), 1)
+        rows.append({"hz": round(hz, 1), "mbr_db": round(best, 1), "found": hit(Sw, Pw), "false": hit(Sm, Pm),
+                     "bed_flux_db": flux})
     mv = movement(hour)
     return {"hour": hour, "k": k, "at0": round(at0, 2), "daypart": mv["daypart"], "movement": mv["name"],
             "variation": meta["variation"], "bed_diff_before": bed_diff, "notes": rows}
@@ -140,7 +147,7 @@ def main():
         hour = day // 3600 + h
         for k, (at0, end, meta) in enumerate(appearances(hour)[:per]):
             jobs.append((hour, k, at0, end, meta))
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "masking-%d.jsonl" % day)
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "masking-%d%s.jsonl" % (day, os.environ.get("MASK_TAG", "")))
     with Pool(procs) as p, open(out, "a") as fo:
         for res in p.imap_unordered(one, jobs):
             fo.write(json.dumps(res) + "\n"); fo.flush()
