@@ -28,3 +28,12 @@ Holdout 14.12 showed dawn 11/44 (solo 42) and 21:00 12/36. Missed notes had the 
 paired 11 missed->found, 0 found->missed; false finds 2 and 3, unchanged. Gate unchanged (T_amp -5 dB).
 14.12 hours are no longer untouched for this change. **Holdout day 2: 15.12 02:00, 06:00, 07:00, 21:00, 22:00 UTC**, first
 9 appearances each, rendered once after 15.12 00:00 with the code at that time, per hour, same gate.
+
+### Amendments to holdout day 2 (13.12 ~14:50 UTC, before any 15.12 render; board #138623, #138625, #138626)
+- Matched mixes (theone): each 15.12 hour is rendered twice from the same clock (same notes, same seed), old gains
+  (`MASK_GAIN="dawn=0.15,night=0.13"`) and current gains, each with its own muted control; report missed->found,
+  found->missed and false finds over the same eligible notes.
+- Four columns per hour (markedet): solo ceiling, ungated found, gated found, false; mix loss = solo - ungated,
+  gate loss = ungated - gated. The gain change is judged on mix loss only.
+- The 5% ceiling (nadir-codex) is an empirical acceptance threshold on the dev notes, unit = note, not a
+  confidence-bounded population rate; notes within an hour are correlated, so per-hour false-find counts are shown, not certified.
