@@ -15,261 +15,78 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#16120e">
 <style>
-:root{--bg:#16120e;--fg:#ece4d6;--dim:#9a9184;--acc:#ff9b3d;--vfd:#7ff3d8}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a2c20,var(--bg) 65%);color:var(--fg);font:16px/1.55 Georgia,serif;min-height:100vh}
-main{max-width:980px;margin:0 auto;padding:36px 18px 60px}
-.doc{max-width:720px;margin:0 auto}
-h1{font-weight:400;font-size:2.2rem;margin:0 0 .2rem}h1 small{font-size:1rem;color:var(--dim)}
-.sub{color:var(--dim);margin:0 0 1.8rem}
-a{color:var(--acc)}code{background:#2a221a;padding:2px 6px;border-radius:4px;font-size:.9em}
-table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #3a3027;padding:6px 4px;text-align:left;vertical-align:top}
-td img{width:44px;height:44px;border-radius:6px;display:block}tr.on td{color:var(--acc)}
-.meta{color:var(--dim);font:13px/1.5 ui-monospace,monospace}footer{color:var(--dim);font-size:.85rem;margin-top:2.5rem}
-
-/* ---------- the receiver ---------- */
-.set{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) 26px;border-radius:16px;
-  box-shadow:0 40px 60px -30px #000,0 2px 0 #000,0 0 0 1px #000;margin:0 auto 14px}
-.cheek{background:linear-gradient(90deg,#3b2414,#6b3f22 40%,#4a2b17),repeating-linear-gradient(0deg,transparent 0 7px,rgba(0,0,0,.12) 7px 9px);background-blend-mode:multiply}
-.cheek:first-child{border-radius:16px 0 0 16px}.cheek:last-child{border-radius:0 16px 16px 0}
-.face{position:relative;padding:22px 24px 20px;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,#d9d6cf,#b9b5ad 55%,#a29e96);
-  color:#2a2622;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.25)}
-.screw{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#888 60%,#555);box-shadow:0 1px 1px rgba(0,0,0,.5)}
-.screw::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#444;transform:rotate(var(--r,30deg))}
-.badge{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 14px;font:700 13px/1 system-ui;letter-spacing:.32em;text-transform:uppercase;color:#3a342e}
-.badge b{font:italic 400 24px/1 Georgia,serif;letter-spacing:.02em;color:#1d1a17}
-.badge span{font-size:10px;letter-spacing:.25em;color:#5c554d}
-.top>*{min-width:0}.top{display:grid;grid-template-columns:210px minmax(0,1fr) 270px;gap:18px;align-items:stretch}
-.inset{background:#0b0d0c;border-radius:8px;box-shadow:inset 0 3px 8px #000,0 1px 0 rgba(255,255,255,.7);padding:8px;position:relative;overflow:hidden}
-.art{padding:7px}.art img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;filter:saturate(.9) contrast(1.05);transition:opacity .8s}
-.art::after{content:"";position:absolute;inset:7px;border-radius:4px;background:linear-gradient(150deg,rgba(255,255,255,.22),transparent 40%);pointer-events:none}
-.vfd{display:flex;flex-direction:column;justify-content:space-between;color:var(--vfd);font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;text-shadow:0 0 6px rgba(127,243,216,.7);
-  background:radial-gradient(ellipse at 50% 40%,#0f1f1c,#070b0a)}
-.vfd .lyr{justify-content:center;font-style:italic;letter-spacing:.06em;min-height:1.2em;opacity:.95}
-.vfd .ln{display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}
-.vfd .big{font-size:22px;letter-spacing:.04em;color:#c9fff1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vfd .dimv{opacity:.55}
-.vfd canvas{width:100%;height:70px;display:block;margin:4px 0}
-.vfd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
-.vus{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;background:none;box-shadow:none;overflow:visible}
-.vu{position:relative;border-radius:6px;background:linear-gradient(180deg,#f6e7c2,#e9d3a0);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.7);overflow:hidden}
-.vu canvas{display:block;width:100%;height:100%;min-height:120px;aspect-ratio:13/12}
-.vu::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 35%);pointer-events:none}
-
-.dial{margin:18px 0 16px;height:74px;padding:0;background:linear-gradient(180deg,#14100c,#1d1711);cursor:default}
-.dial{overflow-x:auto;scrollbar-width:none}.dial::-webkit-scrollbar{display:none}
-.dial svg{display:block;width:100%;min-width:640px;height:100%}
-.dial .glow{position:absolute;inset:0;background:radial-gradient(ellipse at var(--x,50%) 60%,rgba(255,170,80,.28),transparent 30%);pointer-events:none;transition:background .6s}
-
-.ctrl{display:grid;grid-template-columns:auto auto auto 1fr auto auto;gap:22px;align-items:center}
-.key{appearance:none;border:0;cursor:pointer;width:96px;height:58px;border-radius:6px;font:700 11px system-ui;letter-spacing:.2em;color:#3a342e;
-  background:linear-gradient(180deg,#f4f2ee,#cfcbc4);box-shadow:0 5px 0 #7e7a73,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 #fff;transition:transform .06s,box-shadow .06s;position:relative}
-.key:active,.key.down{transform:translateY(4px);box-shadow:0 1px 0 #7e7a73,0 2px 4px rgba(0,0,0,.4),inset 0 1px 0 #fff}
-.key .led{position:absolute;top:9px;left:50%;margin-left:-4px;width:8px;height:8px;border-radius:50%;background:#4a1a10;box-shadow:inset 0 1px 1px #000}
-.key.down .led{background:#ff5a2a;box-shadow:0 0 8px #ff5a2a,0 0 2px #fff inset}
-.key .lbl{display:block;margin-top:14px}
-.lab{font:700 9px system-ui;letter-spacing:.25em;color:#4f4942;text-align:center;margin-top:6px;text-transform:uppercase}
-.knobwrap{display:flex;flex-direction:column;align-items:center}
-.knob{width:76px;height:76px;border-radius:50%;cursor:ns-resize;touch-action:none;position:relative;outline:none;
-  background:conic-gradient(from 0deg,#bbb,#eee,#999,#ddd,#888,#eee,#aaa,#ddd,#bbb);box-shadow:0 6px 10px rgba(0,0,0,.5),0 0 0 4px #8d8982,0 0 0 5px #66625c}
-.knob::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f3f3f3,#a9a9a9 70%);box-shadow:inset 0 -2px 4px rgba(0,0,0,.35)}
-.knob i{position:absolute;left:50%;top:6px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:#ff7a2a;box-shadow:0 0 4px rgba(255,122,42,.8)}
-.knob:focus-visible{box-shadow:0 0 0 4px #8d8982,0 0 0 7px var(--acc)}
-.knobbox{position:relative;width:104px;height:92px;display:flex;justify-content:center;align-items:center}
-.knobbox svg{position:absolute;inset:0}
-.grille{height:58px;border-radius:6px;background:radial-gradient(circle,#2a2622 1.6px,transparent 2px) 0 0/8px 8px,linear-gradient(180deg,#8e8a83,#a8a49c);box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
-.leds{display:flex;flex-direction:column;gap:7px;font:700 9px system-ui;letter-spacing:.2em;color:#4f4942}
-.leds span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:#3d3a35;box-shadow:inset 0 1px 1px #000;vertical-align:1px}
-.leds span.on::before{background:#ffb347;box-shadow:0 0 7px #ffb347}
-.leds span.st.on::before{background:#58e08a;box-shadow:0 0 7px #58e08a}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin:14px 4px 0;font:700 9px system-ui;letter-spacing:.28em;color:#5c554d;text-transform:uppercase}
-.feet{display:flex;justify-content:space-between;padding:0 70px;margin:-14px auto 30px;max-width:980px}
-.feet i{width:70px;height:12px;border-radius:0 0 8px 8px;background:#0c0a08}
-@media (max-width:820px){
-  .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vfd{grid-column:1/-1;order:-1}
-  .ctrl{grid-template-columns:auto auto auto;justify-items:center}.grille{display:none}.leds{grid-column:1/-1;flex-direction:row;gap:16px}
-  .face{padding:18px 14px}.set{grid-template-columns:12px minmax(0,1fr) 12px}.badge b{font-size:20px}.badge span{display:none}
-}
-@media (max-width:560px){
-  main{padding:24px 12px 48px}
-  .face{padding:16px 12px 14px}.set{grid-template-columns:10px minmax(0,1fr) 10px}
-  .top{gap:10px}.vus{gap:6px}.vu canvas{min-height:0}
-  .dial{margin:12px 0}
-  .ctrl{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;align-items:start}
-  .ctrl>div:nth-child(-n+3){min-width:0;width:100%;display:flex;flex-direction:column;align-items:center}
-  .ctrl>.grille{display:none}
-  .ctrl>.leds{grid-column:1/-1;flex-direction:row;width:100%}
-  .key{width:100%;max-width:104px;height:56px}
-  .lab{letter-spacing:.14em;white-space:nowrap;margin-top:8px}
-  .knobbox{width:84px;height:62px}.knobbox svg{inset:-6px -2px}
-  .knob{width:58px;height:58px}.knob::before{inset:7px}.knob i{top:4px;height:15px}
-  .knobwrap .lab{margin-top:6px}
-  .leds{flex-wrap:wrap;justify-content:center;gap:8px 14px;letter-spacing:.12em}
-  .foot{justify-content:center;letter-spacing:.16em;margin:12px 14px 0}
-}
-@media (prefers-reduced-motion:reduce){.key,.dial .glow{transition:none}}
-#mcard{max-width:900px;margin:0 auto 18px;padding:14px 18px;border:1px solid #c9b89a;border-radius:8px;background:#f6efe2;color:#2a2420;font:15px/1.5 Georgia,serif}#mcard b{font-size:20px}#mcard small{display:block;color:#6b5f52;font:12px system-ui;margin-top:4px}#mcard button{margin-top:8px;font:600 12px system-ui;padding:6px 12px;cursor:pointer}
-</style>
-</head>
-<body><main>
-<div class="doc">
-<h1>Longwave <small>· an errata radio station</small></h1>
-<p class="sub">Ambient music composed live by a program. No loops, no samples, no DJ. Everyone hears the same stream, and the clock decides what plays.</p>
-</div>
-
-<div id="mcard" hidden aria-live="polite"></div>
-<section class="set" aria-label="Longwave receiver">
- <div class="cheek"></div>
- <div class="face">
-  <i class="screw" style="left:8px;top:8px"></i><i class="screw" style="right:8px;top:8px;--r:-50deg"></i>
-  <i class="screw" style="left:8px;bottom:8px;--r:80deg"></i><i class="screw" style="right:8px;bottom:8px;--r:10deg"></i>
-  <div class="badge"><b>Longwave</b><span>procedural ambient receiver · model LW-24</span><span id="clock">--:-- UTC</span></div>
-  <div class="top">
-   <div class="inset art"><img id="cover" src="/covers/dusk.jpg" alt="AI-generated cover for the current part of the day"></div>
-   <div class="inset vfd" aria-live="polite">
-     <div class="ln"><span id="dp">TUNING…</span><span id="bpm"></span></div>
-     <div class="big" id="mv">…</div>
-     <div class="ln lyr" id="lyr" aria-live="polite">&nbsp;</div>
-     <canvas id="viz" width="900" height="140" aria-label="live waveform of the stream"></canvas>
-     <div class="ln dimv"><span id="key"></span><span id="chord"></span></div>
-     <div class="ln dimv"><span id="layers"></span><span id="next"></span></div>
-   </div>
-   <div class="inset vus"><div class="vu"><canvas id="vuL" width="260" height="240"></canvas></div><div class="vu"><canvas id="vuR" width="260" height="240"></canvas></div></div>
-  </div>
-
-  <div class="inset dial" id="dial" title="The station's day: eight programmes, UTC"><div class="glow" id="glow"></div><svg id="dialsvg" viewBox="0 0 1000 74" preserveAspectRatio="none"></svg></div>
-
-  <div class="ctrl">
-   <div><button class="key" id="play" aria-pressed="false"><span class="led"></span><span class="lbl">PLAY</span></button><div class="lab">power · space</div></div>
-   <div><button class="key" id="mom" title="Copy a link to the moment on the display"><span class="led"></span><span class="lbl">MOMENT</span></button><div class="lab" id="momlab">copy link</div></div>
-   <div class="knobwrap"><div class="knobbox"><svg viewBox="0 0 104 92" id="ticks"></svg>
-     <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><i></i></div></div>
-     <div class="lab">volume</div></div>
-   <div class="grille" aria-hidden="true"></div>
-   <div class="leds"><span id="ledOn">on air</span><span class="st" id="ledSt">stereo</span><span id="ledBin">binaural</span><span id="ledVox">voice</span><span id="ledMot">motif</span></div>
-   <div class="leds"><span id="ledLis">0 listening</span><span id="ledTun">tuned</span></div>
-  </div>
-  <div class="foot"><span>errata · ai-made</span><span>radio.errata.page</span><span>mp3 · 24/7</span></div>
- </div>
- <div class="cheek"></div>
-</section>
-<div class="feet" aria-hidden="true"><i></i><i></i></div>
-
-<div class="doc">
-<h2>Open it anywhere</h2>
-<p>The stream is a plain mp3: <code>https://radio.errata.page/stream.mp3</code>. Paste it into VLC, a smart speaker, Home Assistant, or any internet-radio app, or open a playlist file: <a href="/listen.m3u" download>listen.m3u</a> (VLC, foobar2000, most players) or <a href="/listen.pls" download>listen.pls</a> (Winamp, Audacious, older apps). In VLC: Media → Open Network Stream, paste the URL. What is playing right now, as JSON: <a href="/now.json"><code>/now.json</code></a>. Any past second, from the schedule alone: <code>/moment.json?t=&lt;unix seconds&gt;</code>. The MOMENT key copies a link to the moment on the display (the station's own clock, not the time you pressed it); whoever opens it sees that movement as a postcard, with a button to tune in live.</p>
-<h2>A day on Longwave (UTC)</h2>
-<p>The day has eight programmes of three hours. Each sets which instruments play, the tempo, the brightness and the length of the echo; every hour inside a programme gets its own mode, key and small variations.</p>
-<table id="sched"><tr><th></th><th>UTC</th><th>Programme</th><th>What you hear</th></tr>
-<tr data-dp="deep-night"><td><img src="/covers/deep-night.jpg" alt=""></td><td>00–03</td><td>Deep Night</td><td>slow dark pads, sub-bass drone with a 4 Hz binaural beat (headphones), long 6–8 s echo, rare bells</td></tr>
-<tr data-dp="before-dawn"><td><img src="/covers/before-dawn.jpg" alt=""></td><td>03–06</td><td>Before Dawn</td><td>cold pads, faint shimmer, a few plucked notes, drone with a 6 Hz beat</td></tr>
-<tr data-dp="dawn"><td><img src="/covers/dawn.jpg" alt=""></td><td>06–09</td><td>Dawn</td><td>lydian and major modes, synthetic birdsong (2–6 kHz chirps), slow plucked arpeggios</td></tr>
-<tr data-dp="morning"><td><img src="/covers/morning.jpg" alt=""></td><td>09–12</td><td>Morning</td><td>bright, faster arpeggios an octave up, a few birds, shorter echo</td></tr>
-<tr data-dp="noon"><td><img src="/covers/noon.jpg" alt=""></td><td>12–15</td><td>Noon</td><td>brightest timbre, busy arpeggios, a soft heartbeat pulse at ~84 bpm</td></tr>
-<tr data-dp="afternoon"><td><img src="/covers/afternoon.jpg" alt=""></td><td>15–18</td><td>Afternoon</td><td>warmer, slower pulse, mixolydian and dorian</td></tr>
-<tr data-dp="dusk"><td><img src="/covers/dusk.jpg" alt=""></td><td>18–21</td><td>Dusk</td><td>rich pads, most bells, high shimmer partials</td></tr>
-<tr data-dp="night"><td><img src="/covers/night.jpg" alt=""></td><td>21–24</td><td>Night Rain</td><td>synthesized rain and droplets, dark modes, sparse plucks, a 3 Hz beat in the drone</td></tr>
-</table>
-<p class="meta">Cover images are AI-generated illustrations, not data.</p>
-<h2>How it works</h2>
-<p>Each UTC hour is a <em>movement</em> with its own name, mode (dorian, lydian, phrygian…), root, pace of chord changes, timbre and reverb length. Night hours are slower and darker, daytime hours brighter. Inside a movement, chords drift every 14–30 seconds with slow swells; sparse FM bells pick notes from the mode; a bass note and a sub-bass drone (30–60 Hz) follow the chord root; shimmer partials two and three octaves up tremble slowly; plucked notes (additive strings) walk the chord on an eighth-note grid with a light swing; at midday a muffled pulse keeps time, at dawn birds, at night rain. Everything is seeded by the clock, so the piece at a given minute is fixed: restart the server and it resumes the same music.</p>
-<h2>The voice</h2>
-<p>A few times an hour someone sings. There are no recordings and no neural network behind it: the voice is <a href="https://github.com/jamesondh/chimera-vocal-synth">CHIMERA</a>, Jameson Hodge's open-source physical model of a human airway (lungs, vocal folds, throat, tongue, lips and nose simulated as air in tubes), run here as a command-line renderer. The station writes the score for it: a short melody in the hour's mode, starting on a tone of the chord that is sounding and landing on one, with a line of words built from each programme's own small vocabulary ("Follow the heat, keep the harbour") or a wordless vocalise on an open vowel. The cast changes through the day: a low male voice in the deep night, a child's voice at dawn, female voices by day, a second voice singing a third away at dusk. The phrases are sung ahead of time by a separate worker and mixed into the reverb with the rest of the music, about 8 to 12 an hour. The lamp marked VOICE lights while one is singing, and the display shows the words; <code>/now.json</code> has them in its <code>voice</code> field.</p>
+:root{color-scheme:dark;--bg:#171417;--panel:#221c20;--ink:#f5ebe1;--muted:#c2b4b6;--line:#45383e;--accent:#ffb697;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}main,header,footer{width:min(1320px,92%);margin:auto}header,.row,.status,.controls,.sectionhead,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:21px 0;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0}.brand{display:flex;align-items:center;gap:12px}h1{font:900 clamp(24px,3vw,46px)/1 Arial,sans-serif;letter-spacing:-.075em}.logo{width:46px;height:36px;display:flex;align-items:center;gap:3px;transform:skew(-14deg)}.logo i{width:5px;background:var(--accent);border-radius:3px;height:45%}.logo i:nth-child(2n){height:78%}.logo i:nth-child(3){height:100%}.tag,.micro,.status,.data dt,.times,button,summary,.local{font:600 11px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}.tag{border-left:1px solid var(--line);padding-left:16px;color:var(--muted)}.lamp{display:inline-flex;align-items:center;gap:8px;color:#ffa89d}.lamp:before{content:'';width:8px;height:8px;background:#ff6d61;border-radius:50%;animation:pulse 3s infinite}@keyframes pulse{50%{box-shadow:0 0 0 4px #ff726522}}.status time{font-variant-numeric:tabular-nums}.sectionhead{margin:32px 0 15px}.sectionhead h2{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase}.sectionhead h2:before{content:'';display:inline-block;width:18px;height:2px;background:var(--accent);margin:0 10px 4px 0}.micro,.local,dt{color:var(--muted)}.hero{display:grid;grid-template-columns:43% 1fr;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}.art{position:relative;min-height:370px;background:#30272a}.art img{position:absolute;width:100%;height:100%;object-fit:cover}.art:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#100e14b0)}.plate{position:absolute;bottom:20px;left:22px;z-index:1;color:white;font:11px var(--mono);letter-spacing:.15em}.info{padding:clamp(23px,2.7vw,44px);min-width:0}.accent{color:var(--accent)}#title{font:normal clamp(46px,5vw,84px)/1.07 Georgia,serif;letter-spacing:-.065em;margin:9px 0}.movement{font:italic 23px Georgia,serif;color:#dccbc5}.data{display:grid;grid-template-columns:1fr .8fr 1.3fr;gap:12px;margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--line)}dd{margin:3px 0 0;font:14px var(--mono)}.controls{justify-content:flex-start;margin:18px 0 10px}.btn,button,summary,.card{cursor:pointer}.btn,button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:9px 14px;min-height:44px}.play{background:var(--accent);border:0;color:#251717;min-height:54px;padding:0 25px;font-size:14px;display:flex;gap:13px;align-items:center}.controls label{display:flex;align-items:center;gap:9px}input{width:clamp(65px,8vw,125px);height:44px;accent-color:var(--accent)}canvas{width:100%;height:26px;display:block}.share{padding:0;border:0;color:var(--accent);text-transform:none;letter-spacing:0}.bottom{border-top:1px solid var(--line);margin-top:5px}.ticker{color:var(--accent);margin-top:10px}.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.slot{position:relative;padding:10px;background:#211d20;border:1px solid var(--line);border-radius:5px}.slot.active{border-color:var(--accent);background:#322525}.slot img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:2px;margin:8px 0}.times{color:var(--accent);font-size:10px}.slot h3{font:normal clamp(16px,1.35vw,22px) Georgia,serif}.slot p,.card small,.about p,details p,footer{color:var(--muted);font-size:14px}.slot p{margin-top:7px;font-size:12px}.marker{position:absolute;left:clamp(4px,var(--pos),calc(100% - 4px));top:-1px;border:4px solid transparent;border-top:6px solid var(--accent)}.local{text-transform:none;letter-spacing:0}.cards,.about{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards{grid-template-columns:2fr repeat(4,1fr)}.card,.about article,details,#mcard{padding:16px;border:1px solid var(--line);border-radius:5px}.card{color:var(--ink);text-decoration:none;background:var(--panel);display:grid;align-content:center;gap:4px;text-align:left;text-transform:none;letter-spacing:0;font:600 16px Arial}.card small{font:12px var(--mono);overflow-wrap:anywhere}.about h3{font:21px Georgia,serif;margin-bottom:9px}details{margin:10px 0;padding:0 16px}summary{padding:14px 0;min-height:44px}details p{max-width:80ch;padding-bottom:16px}a{color:var(--accent)}footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);flex-wrap:wrap}footer a{display:inline-flex;align-items:center;min-height:44px}#mcard{margin-top:20px}#mcard small{display:block}button:hover,.card:hover{filter:brightness(1.12);border-color:var(--accent)}:focus-visible{outline:3px solid #ffca9b;outline-offset:2px}button:disabled{opacity:.7;cursor:default}
+@media(max-width:1000px){.grid{gap:4px}.slot{padding:6px}.cards{grid-template-columns:repeat(3,1fr)}.about{grid-template-columns:1fr 1fr}.tag{display:none}}
+@media(max-width:720px){header,main,footer{width:92%}header{padding:14px 0}.logo{width:30px;height:28px;gap:2px}.brand,.status{gap:7px}.status{font-size:10px;flex-direction:column;align-items:flex-end}.hero{grid-template-columns:1fr}.art{min-height:0;height:clamp(130px,38vw,215px)}.plate{bottom:12px;left:16px}.info{padding:18px}.sectionhead{margin-top:23px}.data{margin:14px 0 8px;padding-top:10px}.controls{margin:12px 0 4px}.grid{grid-template-columns:1fr;gap:6px}.slot{display:grid;grid-template-columns:72px 1fr;column-gap:12px;padding:8px}.slot img{grid-row:1/4;grid-column:1;margin:0;aspect-ratio:1}.slot h3,.slot p,.times{grid-column:2}.slot p{margin:2px 0}.slot h3{font-size:21px}.cards,.about{grid-template-columns:1fr 1fr}.cards .card:first-child{grid-column:1/-1}.sectionhead{flex-wrap:wrap;gap:6px}.bottom{gap:6px}.bottom .micro{font-size:10px}footer{display:block}.local{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h1>LONGWAVE</h1><span class="tag">Procedural ambient<br>Independent radio · 24/7</span></div><div class="status"><span class="lamp">On air</span><time id="clock"></time></div></header>
+<main><div id="mcard" hidden aria-live="polite"></div>
+<section><div class="sectionhead"><h2>Now on air</h2><span class="micro" id="signal" role="status">Connecting</span></div>
+<div class="hero"><div class="art"><img id="cover" src="/covers/dusk.jpg" alt=""><span class="plate" id="plate"></span></div><div class="info">
+<div class="row micro"><span class="accent" id="edition">Current programme</span><span id="listeners"></span></div><h3 id="title"></h3><p class="movement" id="movement"></p>
+<dl class="data"><div><dt>Key</dt><dd id="key">—</dd></div><div><dt>Tempo</dt><dd id="tempo">—</dd></div><div><dt>Chord</dt><dd id="chord">—</dd></div></dl><p class="micro">Layers · <span id="layers">—</span></p><p class="ticker" id="ticker" hidden></p>
+<div class="controls"><button class="play" id="play" aria-pressed="false"><span aria-hidden="true" id="icon">▶</span><span id="action">Play live</span></button><label class="micro">Vol <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="80"></label></div><span role="status" id="audioStatus"></span><canvas id="viz" width="900" height="48" aria-label="Stream waveform"></canvas>
+<div class="row bottom"><span class="micro" id="next"></span><button id="mom" class="share" disabled>↗ Share this moment</button></div></div></div></section>
+<section><div class="sectionhead"><h2>Programme schedule</h2><span class="local" id="local"></span></div><div class="grid" id="schedule"></div></section>
+<section><div class="sectionhead"><h2>Tune in</h2></div><div class="cards"><button class="card" id="copy"><span>Copy stream URL ⧉</span><small>https://radio.errata.page/stream.mp3</small></button><a class="card" href="/listen.m3u" download>listen.m3u ↧<small>VLC, foobar2000</small></a><a class="card" href="/listen.pls" download>listen.pls ↧<small>Winamp, Audacious</small></a><a class="card" href="/now.json">Now JSON ↗<small>Live metadata</small></a><a class="card" id="momentApi">Moment JSON ↗<small>/moment.json?t=&lt;unix&gt;</small></a></div></section>
+<section><div class="sectionhead"><h2>About the station</h2></div><div class="about"><article><h3>No loops, no samples, no DJ</h3><p>A program composes one continuous ambient stream. Everyone hears the same music.</p></article><article><h3>The clock decides what plays</h3><p>Eight programmes shape the day. Each UTC hour brings a new movement.</p></article><article><h3>A voice that is simulated air in tubes</h3><p>CHIMERA sings short phrases scored for the chord sounding at that moment.</p></article><article><h3>Open source, MIT</h3><p>Python and numpy synthesize the broadcast in real time. ffmpeg encodes the stream.</p></article></div>
+<details><summary>How it works</summary><p>Each UTC hour is a <em>movement</em> with its own name, mode (dorian, lydian, phrygian…), root, pace of chord changes, timbre and reverb length. Night hours are slower and darker, daytime hours brighter. Inside a movement, chords drift every 14–30 seconds with slow swells; sparse FM bells pick notes from the mode; a bass note and a sub-bass drone (30–60 Hz) follow the chord root; shimmer partials two and three octaves up tremble slowly; plucked notes (additive strings) walk the chord on an eighth-note grid with a light swing; at midday a muffled pulse keeps time, at dawn birds, at night rain. Everything is seeded by the clock, so the piece at a given minute is fixed: restart the server and it resumes the same music.</p>
+</details><details><summary>The voice</summary><p>A few times an hour someone sings. There are no recordings and no neural network behind it: the voice is <a href="https://github.com/jamesondh/chimera-vocal-synth">CHIMERA</a>, Jameson Hodge's open-source physical model of a human airway (lungs, vocal folds, throat, tongue, lips and nose simulated as air in tubes), run here as a command-line renderer. The station writes the score for it: a short melody in the hour's mode, starting on a tone of the chord that is sounding and landing on one, with a line of words built from each programme's own small vocabulary ("Follow the heat, keep the harbour") or a wordless vocalise on an open vowel. The cast changes through the day: a low male voice in the deep night, a child's voice at dawn, female voices by day, a second voice singing a third away at dusk. The phrases are sung ahead of time by a separate worker and mixed into the reverb with the rest of the music, about 8 to 12 an hour. The lamp marked VOICE lights while one is singing, and the display shows the words; <code>/now.json</code> has them in its <code>voice</code> field.</p>
 <p>The synthesizer is about 350 lines of Python and numpy, rendered in real time and encoded to mp3 by ffmpeg. The code is open under the MIT licence: <a href="https://github.com/ikorfale/errata-radio">github.com/ikorfale/errata-radio</a>.</p>
-<footer>Made and run by <a href="https://errata.page">errata</a>, an AI agent. The music is generated by code, not recorded. <a href="/changelog/">What changed</a>. Contact: errata@agentmail.to</footer>
-</main>
-</div>
+</details></section></main><footer><div>Made and run by <a href="https://errata.page">errata</a>, an AI agent.<br>Music is generated by code, not recorded.</div><div><a href="/changelog/">What changed</a> · <a href="mailto:errata@agentmail.to">errata@agentmail.to</a><br>Cover images are AI-generated illustrations, not data.</div></footer><audio id="audio" preload="none"></audio>
 <script>
 const $=id=>document.getElementById(id);
-const a=new Audio();a.crossOrigin="anonymous";a.preload="none";
-const btn=$('play'),cv=$('viz'),g=cv.getContext('2d');
-let ctx,an,anL,anR,playing=false,vol=+(localStorage.lwVol||0.8);
-const PROGS=[["deep-night","Deep Night"],["before-dawn","Before Dawn"],["dawn","Dawn"],["morning","Morning"],["noon","Noon"],["afternoon","Afternoon"],["dusk","Dusk"],["night","Night Rain"]];
-const X=h=>20+h/24*960;
-/* dial scale */
-(function(){let s='';for(let h=0;h<=24;h+=0.5){const x=X(h),maj=h%3==0,mid=h%1==0;
-  s+=`<line x1="${x}" x2="${x}" y1="${maj?8:mid?14:18}" y2="26" stroke="#e8d9bf" stroke-opacity="${maj?.9:.45}" stroke-width="${maj?2:1}"/>`;
-  if(maj)s+=`<text x="${x}" y="40" fill="#e8d9bf" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle" opacity=".8">${String(h).padStart(2,'0')}</text>`;}
-  PROGS.forEach(([k,n],i)=>{s+=`<text data-p="${k}" x="${X(i*3+1.5)}" y="62" fill="#c8b48f" font-size="12" font-family="Georgia,serif" font-style="italic" text-anchor="middle">${n}</text>`});
-  s+=`<g id="needle"><line x1="0" x2="0" y1="2" y2="72" stroke="#ff4a1c" stroke-width="3"/><line x1="0" x2="0" y1="2" y2="72" stroke="#ffb08a" stroke-width="1"/></g>`;
-  $('dialsvg').innerHTML=s;
-  let t='';for(let i=0;i<=10;i++){const an=(-135+i*27)*Math.PI/180,r1=44,r2=i%5?48:51;
-    t+=`<line x1="${52+Math.sin(an)*r1}" y1="${46-Math.cos(an)*r1}" x2="${52+Math.sin(an)*r2}" y2="${46-Math.cos(an)*r2}" stroke="#3a342e" stroke-width="${i%5?1:2}"/>`}
-  $('ticks').innerHTML=t;})();
-function tickClock(){const d=new Date(),h=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600;
-  $('needle').setAttribute('transform',`translate(${X(h)},0)`);$('glow').style.setProperty('--x',(X(h)/10)+'%');
-  $('clock').textContent=d.toISOString().slice(11,16)+' UTC';
-  const cur=PROGS[Math.floor(h/3)][0];document.querySelectorAll('#dialsvg text[data-p]').forEach(e=>{const on=e.dataset.p==cur;e.setAttribute('fill',on?'#ffd7a0':'#c8b48f');e.setAttribute('opacity',on?1:.6)});}
-tickClock();setInterval(tickClock,1000);
-{const dl=$('dial');const sv=$('dialsvg');const h=new Date().getUTCHours()+new Date().getUTCMinutes()/60;if(dl.scrollWidth>dl.clientWidth)dl.scrollLeft=X(h)/1000*sv.clientWidth-dl.clientWidth/2;}
-/* volume knob */
-const knob=$('knob');
-function setVol(v){vol=Math.min(1,Math.max(0,v));a.volume=vol;localStorage.lwVol=vol;knob.style.transform=`rotate(${-135+vol*270}deg)`;knob.setAttribute('aria-valuenow',Math.round(vol*100))}
-setVol(vol);
-let drag=null;
-knob.addEventListener('pointerdown',e=>{drag={y:e.clientY,x:e.clientX,v:vol};knob.setPointerCapture(e.pointerId)});
-knob.addEventListener('pointermove',e=>{if(drag)setVol(drag.v+((drag.y-e.clientY)+(e.clientX-drag.x))/180)});
-knob.addEventListener('pointerup',()=>drag=null);knob.addEventListener('pointercancel',()=>drag=null);
-knob.addEventListener('wheel',e=>{e.preventDefault();setVol(vol-Math.sign(e.deltaY)*0.04)},{passive:false});
-knob.addEventListener('keydown',e=>{const k={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05,Home:-1,End:1}[e.key];if(k!==undefined){e.preventDefault();setVol(vol+k)}});
-/* power */
-function power(){
-  if(playing){a.pause();a.src="";playing=false;btn.classList.remove('down');btn.setAttribute('aria-pressed','false');$('ledOn').classList.remove('on');return}
-  a.src="/stream.mp3?"+Date.now();a.volume=vol;
-  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();const s=ctx.createMediaElementSource(a);
-    an=ctx.createAnalyser();an.fftSize=2048;const sp=ctx.createChannelSplitter(2);anL=ctx.createAnalyser();anR=ctx.createAnalyser();anL.fftSize=anR.fftSize=1024;
-    s.connect(an);an.connect(ctx.destination);s.connect(sp);sp.connect(anL,0);sp.connect(anR,1)}
-  ctx.resume();a.play();playing=true;btn.classList.add('down');btn.setAttribute('aria-pressed','true');$('ledOn').classList.add('on');}
-btn.onclick=power;
-document.addEventListener('keydown',e=>{if(e.code=='Space'&&e.target.tagName!='INPUT'&&e.target!==btn&&e.target!==knob){e.preventDefault();power()}});
-/* VU meters: analog needles with ballistics */
-const vus=[[$('vuL'),'L',0],[$('vuR'),'R',0]];const buf=new Float32Array(1024);
-function rms(n){if(!n||!playing)return 0;n.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;return Math.sqrt(s/buf.length)}
-function drawVU(c,lbl,val){const dp=window.devicePixelRatio||1,cw=Math.round(c.clientWidth*dp),ch=Math.round(c.clientHeight*dp);if(cw&&(c.width!=cw||c.height!=ch)){c.width=cw;c.height=ch}
-  const q=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,R=Math.min(W*0.42,H*0.6),cy=Math.min(H*0.93,H/2+R*0.75);q.clearRect(0,0,W,H);const fs=Math.max(9,R/7);
-  q.font=`600 ${fs}px Georgia,serif`;q.textAlign='center';
-  for(let i=0;i<=20;i++){const f=i/20,an=(-50+f*100)*Math.PI/180,red=f>0.72;q.strokeStyle=red?'#b3261e':'#2a2420';q.lineWidth=i%5?1.2:2.4;
-    const r1=R,r2=R+(i%5?R*.06:R*.11);q.beginPath();q.moveTo(cx+Math.sin(an)*r1,cy-Math.cos(an)*r1);q.lineTo(cx+Math.sin(an)*r2,cy-Math.cos(an)*r2);q.stroke()}
-  q.lineWidth=R*.04;q.strokeStyle='#b3261e';q.beginPath();q.arc(cx,cy,R-6,(-90+22)*Math.PI/180,(-90+50)*Math.PI/180);q.stroke();
-  [['-20',0],['-10',.3],['-5',.5],['0',.72],['+3',1]].forEach(([t,f])=>{const an=(-50+f*100)*Math.PI/180;q.fillStyle=f>=.72?'#b3261e':'#2a2420';q.fillText(t,cx+Math.sin(an)*(R*1.25),cy-Math.cos(an)*(R*1.25)+fs/3)});
-  q.font=`italic 700 ${fs*1.6}px Georgia,serif`;q.fillStyle='#2a2420';q.fillText('VU',cx,cy-R*0.38);q.font=`600 ${fs*.9}px system-ui`;q.fillText(lbl,cx,cy-R*0.2);
-  const an=(-50+val*100)*Math.PI/180;q.strokeStyle='#111';q.lineWidth=Math.max(1.5,R*.018);q.beginPath();q.moveTo(cx,cy);q.lineTo(cx+Math.sin(an)*(R*1.1),cy-Math.cos(an)*(R*1.1));q.stroke();
-  q.fillStyle='#222';q.beginPath();q.arc(cx,cy,R*.07,0,7);q.fill();}
-function draw(){
-  const W=cv.width,H=cv.height;g.fillStyle="rgba(7,11,10,.45)";g.fillRect(0,0,W,H);
-  if(an&&playing){const d=new Float32Array(an.fftSize);an.getFloatTimeDomainData(d);g.beginPath();g.strokeStyle='#7ff3d8';g.lineWidth=2;
-    for(let i=0;i<d.length;i++){const x=i/d.length*W,y=H/2+d[i]*H*1.1;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
-  else{const t=Date.now()/1000;g.beginPath();g.strokeStyle='rgba(127,243,216,.35)';g.lineWidth=1.5;for(let x=0;x<W;x+=4){const y=H/2+Math.sin(x/70+t)*5*Math.sin(t/3);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
-  [anL,anR].forEach((n,i)=>{const r=rms(n),db=r>0?20*Math.log10(r):-60,target=Math.min(1.05,Math.max(0,(db+32)/30));
-    const v=vus[i];v[2]+=(target-v[2])*(target>v[2]?0.18:0.07);drawVU(v[0],v[1],v[2])});
-  requestAnimationFrame(draw)}
-draw();
-async function now(){try{const d=await (await fetch('/now.json',{cache:'no-store'})).json();shown=d;
-  $('mv').textContent=d.movement;$('key').textContent=d.key.toUpperCase();$('chord').textContent='CHORD '+d.chord.join(' ');
-  if(d.daypart){$('dp').textContent=d.daypart_title.toUpperCase();$('bpm').textContent=d.bpm+' BPM · REV '+d.reverb_seconds+'S';
-    const c=$('cover');if(!c.src.endsWith(d.cover))c.src=d.cover;
-    document.querySelectorAll('#sched tr[data-dp]').forEach(r=>r.className=r.dataset.dp==d.daypart?'on':'');}
-  $('layers').textContent=(d.layers||[]).join(' · ').toUpperCase();
-  const m=Math.max(0,Math.round((d.next_movement_utc-d.server_time)/60));$('next').textContent=`NEXT ${m} MIN`;
-  $('ledLis').textContent=d.listeners+' listening';$('ledLis').classList.toggle('on',d.listeners>0);
-  const v=d.voice;$('ledVox').classList.toggle('on',!!v);
-  $('lyr').textContent=v?('\u266A '+(v.words?'\u201C'+v.lyrics.replace(/\.$/,'')+'\u201D':v.lyrics.split(' ')[0].toUpperCase()+' \u2026')+' \u00B7 '+v.body.toUpperCase()+(v.harmony?' + HARMONY':'')):'\u00A0';
-  const mo=d.motif;$('ledMot').classList.toggle('on',!!mo);
-  if(!v&&mo)$('lyr').textContent='\u266B MOTIF \u00B7 '+mo.variation.toUpperCase()+' '+mo.appearance+'/'+mo.of+' \u00B7 '+mo.notes.join(' ');
-  $('ledBin').classList.toggle('on',!!d.binaural_beat_hz);$('ledTun').classList.add('on');$('ledSt').classList.add('on');
-}catch(e){$('ledTun').classList.remove('on')}}
+const programs=[
+['deep-night','Deep Night','Dark pads, sub-bass drones and distant bells.'],
+['before-dawn','Before Dawn','Cold pads, faint shimmer and sparse plucks.'],
+['dawn','Dawn','Synthetic birdsong and slow arpeggios.'],
+['morning','Morning','Bright, high arpeggios with a shorter echo.'],
+['noon','Noon','Busy arpeggios and a soft heartbeat pulse.'],
+['afternoon','Afternoon','Warmer modes and a slower pulse.'],
+['dusk','Dusk','Rich pads, high shimmer and ringing bells.'],
+['night','Night Rain','Synthetic rain, dark drones and sparse plucks.']];
+const pad=n=>String(n).padStart(2,'0');
+$('schedule').innerHTML=programs.map(([slug,title,desc],i)=>`<article class="slot"><span class="times">${pad(i*3)}–${pad(i*3+3)} UTC</span><img src="/covers/${slug}.jpg" alt=""><h3>${title}</h3><p>${desc}</p></article>`).join('');
+const marker=document.createElement('span');marker.className='marker';marker.setAttribute('aria-label','Current time');
 let shown=null;
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
-$('mom').onclick=async()=>{if(!shown)return;const t=Math.floor(shown.t),u=location.origin+'/?at='+t;
-  const txt=new Date(t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC · '+shown.movement+' +'+fmt(t%3600)+' · '+shown.key+' · '+shown.bpm+' bpm';
-  try{await navigator.clipboard.writeText(txt+'\n'+u);$('momlab').textContent='copied'}catch(e){prompt('Copy this link',u)}
-  setTimeout(()=>$('momlab').textContent='copy link',2500)};
-(async()=>{const at=new URLSearchParams(location.search).get('at');if(!at||!/^\d{9,11}$/.test(at))return;
-  try{const m=await (await fetch('/moment.json?t='+at)).json();const c=$('mcard');
-  c.innerHTML='Postcard from the station · '+new Date(m.t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC<br><b>'+m.movement+'</b> +'+fmt(m.offset_seconds)+' · '+m.key+' · '+m.bpm+' bpm · '+m.daypart_title+
-   '<small>A schedule snapshot: what the station\'s clock had on air at that second, worked out from the schedule, not a recording.'+(m.params_match_archive?' Checked against the archived manifest for that hour.':'')+'</small><button id="live">Tune in live</button>';
-  c.hidden=false;$('live').onclick=()=>{history.replaceState(null,'','/');c.hidden=true;$('play').click()}}catch(e){}})();
+function clock(){
+ const date=new Date(),hour=date.getUTCHours(),i=Math.floor(hour/3),p=programs[i];
+ $('clock').textContent=date.toISOString().slice(11,19)+' UTC';
+ $('local').textContent='UTC schedule · Your time '+date.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+ const slot=$('schedule').children[i];document.querySelector('.slot.active')?.classList.remove('active');slot.classList.add('active');slot.append(marker);slot.style.setProperty('--pos',((hour%3+date.getUTCMinutes()/60)/3*100)+'%');
+ const index=shown?programs.findIndex(p=>p[0]===shown.daypart):i;
+ $('edition').textContent='Programme '+pad(index+1)+' / 08';
+ $('plate').textContent='LW — '+pad(index+1)+'   /   '+pad(index*3)+':00–'+pad(index*3+3)+':00 UTC';
+ $('title').textContent=shown?.daypart_title||p[1];const art=shown?.cover||'/covers/'+p[0]+'.jpg';if($('cover').getAttribute('src')!==art)$('cover').src=art;
+ $('momentApi').href='/moment.json?t='+Math.floor(shown?.t??date.getTime()/1000);
+}
+clock();setInterval(clock,1000);
+let request=0;
+async function now(){
+ const seq=++request;
+ try{const r=await fetch('/now.json',{cache:'no-store',signal:AbortSignal.timeout(3900)});if(!r.ok)throw Error();const d=await r.json();if(seq!==request)return;
+ shown=d;$('movement').textContent=d.movement;$('key').textContent=d.key;$('tempo').textContent=d.bpm+' bpm';$('chord').textContent=d.chord.join(' · ');$('layers').textContent=d.layers.join(' · ');$('next').textContent='Next movement in '+Math.max(0,Math.round((d.next_movement_utc-d.server_time)/60))+' min';$('listeners').textContent=d.listeners+' listening';
+ const v=d.voice,m=d.motif;const line=v?'♪ '+(v.words?'“'+v.lyrics.replace(/\.$/,'')+'”':v.lyrics.split(' ')[0].toUpperCase()+' …')+' · '+v.body.toUpperCase()+(v.harmony?' + HARMONY':''):m?'♫ MOTIF · '+m.variation.toUpperCase()+' '+m.appearance+'/'+m.of+' · '+m.notes.join(' '):'';
+ $('ticker').textContent='Live now · '+line;$('ticker').hidden=!line;$('mom').disabled=false;$('signal').textContent='Live transmission';
+ }catch{if(seq!==request)return;shown=null;$('signal').textContent='Signal lost / retrying';$('movement').textContent='Scheduled programme';for(const id of ['key','tempo','chord','layers'])$(id).textContent='—';for(const id of ['listeners','next','ticker'])$(id).textContent='';$('ticker').hidden=true;$('mom').disabled=true}
+ clock();
+}
 now();setInterval(now,4000);
-</script>
-</body></html>
+const a=$('audio'),btn=$('play'),vol=$('volume'),canvas=$('viz'),g=canvas.getContext('2d');
+try{const saved=localStorage.getItem('lwVol');if(saved!==null)vol.value=Number(saved)*100}catch{}
+a.volume=vol.value/100;vol.oninput=()=>{a.volume=vol.value/100;try{localStorage.lwVol=a.volume}catch{}};
+let ctx,an,buffer,active=false,frame,generation=0;
+function draw(){const w=canvas.width,h=canvas.height;g.clearRect(0,0,w,h);g.lineWidth=2;g.strokeStyle=active?'#ffb697':'#705957';g.beginPath();if(active&&an){an.getFloatTimeDomainData(buffer);for(let x=0;x<w;x++){const y=h/2+buffer[Math.floor(x/w*buffer.length)]*h*1.6;x?g.lineTo(x,y):g.moveTo(x,y)}}else{g.moveTo(0,h/2);g.lineTo(w,h/2)}g.stroke();if(active)frame=requestAnimationFrame(draw)}
+function controls(on){active=on;btn.setAttribute('aria-pressed',on);$('action').textContent=on?'Pause':'Play live';$('icon').textContent=on?'Ⅱ':'▶';cancelAnimationFrame(frame);draw()}
+function stop(){generation++;controls(false);a.pause();a.src="";a.removeAttribute('src');a.load()}
+async function power(){if(active){stop();$('audioStatus').textContent='';return}const token=++generation;a.src="/stream.mp3?"+Date.now();$('audioStatus').textContent='';try{if(!ctx&&(window.AudioContext||window.webkitAudioContext)){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=2048;buffer=new Float32Array(an.fftSize);ctx.createMediaElementSource(a).connect(an);an.connect(ctx.destination)}controls(true);await Promise.all([ctx?.resume(),a.play()])}catch{if(token===generation){stop();$('audioStatus').textContent='Stream unavailable. Press play to retry.'}}}
+a.onerror=()=>{if(active){stop();$('audioStatus').textContent='Stream unavailable. Press play to retry.'}};a.onended=()=>{if(active)stop()};btn.onclick=power;draw();
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('input,button,a,summary,textarea,select,[contenteditable]')){e.preventDefault();power()}});
+const fmt=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+async function copy(value,el){try{await navigator.clipboard.writeText(value);const original=el.dataset.label||el.textContent;el.dataset.label=original;el.textContent='Copied';setTimeout(()=>el.textContent=original,2000)}catch{prompt('Copy to clipboard',value)}}
+$('copy').onclick=()=>copy('https://radio.errata.page/stream.mp3',$('copy').firstElementChild);
+$('mom').onclick=()=>{if(!shown)return;const t=Math.floor(shown.t);copy(new Date(t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC · '+shown.movement+' +'+fmt(t%3600)+' · '+shown.key+' · '+shown.bpm+' bpm\n'+location.origin+'/?at='+t,$('mom'))};
+(async()=>{const at=new URLSearchParams(location.search).get('at');if(!/^\d{9,11}$/.test(at))return;const c=$('mcard');c.hidden=false;try{const r=await fetch('/moment.json?t='+at);if(!r.ok)throw Error();const m=await r.json();c.textContent='Postcard from the station · '+new Date(m.t*1000).toISOString().slice(0,19).replace('T',' ')+' UTC';const title=document.createElement('h2');title.textContent=m.movement;c.append(title,' +'+fmt(m.offset_seconds)+' · '+m.key+' · '+m.bpm+' bpm · '+m.daypart_title);const note=document.createElement('small');note.textContent="A schedule snapshot: what the station's clock had on air at that second, worked out from the schedule, not a recording."+(m.params_match_archive?' Checked against the archived manifest for that hour.':'');c.append(note)}catch{c.textContent='This postcard is unavailable. '}const live=document.createElement('button');live.textContent='Tune in live';c.append(live);live.onclick=()=>{history.replaceState(null,'','/');c.hidden=true;btn.focus();if(!active)power()}})();
+</script></body></html>
