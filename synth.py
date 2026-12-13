@@ -242,6 +242,7 @@ def lead(hz, n, r):
 
 
 MOTIF_EVERY = 150.0   # seconds between motif appearances (rounded to whole slots)
+MOTIF_FLOOR = 60     # MIDI C4: no motif appearance starts below it (masking check 13.12)
 MOTIF_ECHO = 40.0     # the second, unchanged statement follows the first this soon, so the ear gets one easy match
 # contour-keeping variations first, contour-changing ones (inversion, retrograde) last: a listener who loses the
 # tune then tells us which transform lost them (markedet, board 13.12)
@@ -306,6 +307,10 @@ def motif_notes(mv, deg, n_th):
         x += shift
         notes.append((base + sc[x % 7] + 12 * (x // 7), at, l))
         at += l
+    # register floor: below C4 the tune sits on the pad and bass and is masked (tests/masking.py, 13.12: dawn notes
+    # at 220-370 Hz were 0-3 dB over the bed in their own bands and 18 of 54 were recovered), so lift it an octave
+    if min(m for m, _, _ in notes) < MOTIF_FLOOR:
+        notes = [(m + 12, a, l) for m, a, l in notes]
     return var, notes
 
 

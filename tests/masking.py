@@ -1,0 +1,154 @@
+"""Is the hour's motif buried in the mix? An offline lower-bound check, no listeners (markedet, theone; board 13.12).
+
+For each motif appearance: render the same window twice from one clock time, once as broadcast and once with the
+motif muted at the mix input (lead() returns zeros; every other random draw is unchanged, which is checked by
+comparing the two renders outside the motif). Then, per note:
+  mbr_db   motif-to-bed ratio in the best of three bands (fundamental and the first two partials, each +-1/2 ERB),
+           where motif = broadcast - muted (so reverb, follower and tanh are included) and bed = muted;
+  found    the strongest spectral rise at the note's onset (note window minus the 150 ms before it) inside the motif's
+           register of the broadcast mix has the note's pitch class (+-50 cent);
+  false    the same test on the muted render (what a peak picker 'finds' with no motif there).
+A note the score-guided peak picker cannot pull out is a weak candidate for a casual ear. These numbers flag hours
+to fix; they do not show that anyone hears the tune.
+usage: masking.py DAY_EPOCH [hours, e.g. 0-23 or 1-22/3] [appearances per hour, default 9] [procs]"""
+import sys, os, json, math, numpy as np
+from multiprocessing import Pool
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import synth
+from synth import Radio, SR, movement
+
+WARM = 40.0      # cold-start resume converges in ~38 s (tests/coldstart.py)
+NFFT = 8192
+_orig_lead = synth.lead
+
+
+def appearances(hour):
+    """(at0, end, meta) of every motif appearance in the hour, computed as _motif() does (no rendering)."""
+    import voice
+    mv = movement(hour)
+    L, beat = mv["slot"], 60.0 / mv["bpm"]
+    out = []
+    ms = synth.motif_slots(mv, set(voice.phrase_slots(hour)))
+    for i in ms:
+        st = hour * 3600 + i * L
+        deg = synth.chord_for(mv, i)[0]
+        var, notes = synth.motif_notes(mv, deg, ms.index(i))
+        at0 = st + beat
+        out.append((at0, at0 + sum(l for _, _, l in notes) * beat / 2, {"variation": var}))
+    return out
+
+
+def render(at0, end, mute):
+    notes = []
+    pend = []
+
+    def lead(hz, n, rr):
+        s = _orig_lead(hz, n, rr)
+        pend.append((hz, n))
+        return s * 0 if mute else s
+
+    class R(Radio):
+        def _add(self, at, sig):
+            if pend:
+                hz, n = pend.pop()
+                notes.append((at, hz, n))
+            return Radio._add(self, at, sig)
+
+    synth.lead = lead
+    try:
+        t0 = at0 - WARM
+        r = R(t0)
+        blocks = []
+        while r.t < end + 2.0:
+            blocks.append(r.render(2.0))
+    finally:
+        synth.lead = _orig_lead
+    x = np.concatenate(blocks, axis=1).mean(axis=0)
+    return t0, x, [nn for nn in notes if at0 - 0.01 <= nn[0] < end + 0.01]
+
+
+def erb(f):
+    return 24.7 * (4.37 * f / 1000 + 1)
+
+
+def spec(x, t0, a, b):
+    i, j = int((a - t0) * SR), int((b - t0) * SR)
+    seg = x[max(i, 0):j]
+    if len(seg) > NFFT:
+        seg = seg[:NFFT]
+    if len(seg) < 1024:
+        return None, None
+    w = np.hanning(len(seg))
+    S = np.abs(np.fft.rfft(seg * w, n=NFFT)) ** 2 / (w ** 2).sum()     # power density, comparable across lengths
+    f = np.fft.rfftfreq(NFFT, 1 / SR)
+    return f, S
+
+
+def cents(a, b):
+    return 1200 * math.log2(a / b)
+
+
+def one(args):
+    hour, k, at0, end, meta = args
+    t0, xw, notes = render(at0, end, False)
+    _, xm, _ = render(at0, end, True)
+    d = xw - xm
+    pre = int((WARM - 1.0) * SR)            # before the motif starts: the two renders must agree
+    bed_diff = float(np.abs(d[:pre]).max())
+    his = [hz for _, hz, _ in notes]
+    lo, hi = min(his) / 2 ** (3 / 12), max(his) * 2 ** (3 / 12)
+    rows = []
+    for at, hz, n in notes:
+        a, b = at + 0.04, at + min(n / SR, 1.2) * 0.8
+        f, Sw = spec(xw, t0, a, b)
+        if f is None:
+            continue
+        _, Sm = spec(xm, t0, a, b)
+        _, Sd = spec(d, t0, a, b)
+        best = -99
+        for h in (1, 2, 3):
+            fc = hz * h
+            m = (f > fc - erb(fc) / 2) & (f < fc + erb(fc) / 2)
+            r = 10 * math.log10((Sd[m].sum() + 1e-20) / (Sm[m].sum() + 1e-20))
+            best = max(best, r)
+        reg = (f >= lo) & (f <= hi)
+
+        _, Pw = spec(xw, t0, at - 0.16, at - 0.01)
+        _, Pm = spec(xm, t0, at - 0.16, at - 0.01)
+
+        def hit(S, P):
+            # onset-gated: what rose at this note's onset, so the previous note's own tail does not count
+            S = np.clip(S - P, 0, None) if P is not None else S
+            pk = f[reg][np.argmax(S[reg])]
+            c = cents(pk, hz) % 1200
+            return min(c, 1200 - c) <= 50     # pitch class, any octave inside the register
+        rows.append({"hz": round(hz, 1), "mbr_db": round(best, 1), "found": hit(Sw, Pw), "false": hit(Sm, Pm)})
+    mv = movement(hour)
+    return {"hour": hour, "k": k, "at0": round(at0, 2), "daypart": mv["daypart"], "movement": mv["name"],
+            "variation": meta["variation"], "bed_diff_before": bed_diff, "notes": rows}
+
+
+def main():
+    day = int(sys.argv[1])
+    hs = sys.argv[2] if len(sys.argv) > 2 else "0-23"
+    hs, step = (hs.split("/") + ["1"])[:2]
+    a, b = (map(int, hs.split("-")) if "-" in hs else (int(hs), int(hs)))
+    per = int(sys.argv[3]) if len(sys.argv) > 3 else 9
+    procs = int(sys.argv[4]) if len(sys.argv) > 4 else 4
+    jobs = []
+    for h in range(a, b + 1, int(step)):
+        hour = day // 3600 + h
+        for k, (at0, end, meta) in enumerate(appearances(hour)[:per]):
+            jobs.append((hour, k, at0, end, meta))
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "masking-%d.jsonl" % day)
+    with Pool(procs) as p, open(out, "a") as fo:
+        for res in p.imap_unordered(one, jobs):
+            fo.write(json.dumps(res) + "\n"); fo.flush()
+            ns = res["notes"]
+            print(res["hour"] % 24, res["k"], res["variation"], "found %d/%d false %d mbr_med %.1f bed_diff %.2g" % (
+                sum(x["found"] for x in ns), len(ns), sum(x["false"] for x in ns),
+                float(np.median([x["mbr_db"] for x in ns])) if ns else float("nan"), res["bed_diff_before"]), flush=True)
+
+
+if __name__ == "__main__":
+    main()
