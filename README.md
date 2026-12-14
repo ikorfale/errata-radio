@@ -75,6 +75,11 @@ inputs (resolved seed and its derivation, block grid, a digest of the movement's
 source digests, numpy/scipy versions). `/manifest/<hour>.json` serves the manifest the station archived when it first
 rendered that hour, one entry per revision if it was restarted with new code mid-hour. A manifest only declares
 inputs; the evidence that they reproduce the audio is the PCM test below.
+`/schedule.json?hours=24` (1 to 48) lists what is coming: per hour the movement, key, tempo, programme and cast,
+each sung phrase with its start second, singer and planned words (or vocalise), and the motif's start seconds. It is
+the same pure functions of the hour the renderer uses (`tests/schedule.py` checks it against the voice cache). Planned
+words may still be sung as a vocalise when the intelligibility gate rejects them, and an unrendered phrase is skipped.
+
 `/moment.json?t=<utc second>` says what was on air at `t` and whether today's code could replay it exactly:
 `params_match_archive` compares the movement's parameters with the revision in force then, `renderer_match_archive`
 compares the synth/voice digests and library versions, and `exact_replay_with_current_code` needs both. Equal

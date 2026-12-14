@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """errata radio server: synth -> ffmpeg (mp3) -> fan-out HTTP on 127.0.0.1:8795.
   /stream.mp3   endless mp3 stream (any player: browser, VLC, Home Assistant)
-  /now.json     what is playing now (movement, key, chord), listener count"""
+  /now.json     what is playing now (movement, key, chord), listener count
+  /schedule.json the next 24 h (?hours=1..48): movements, keys, sung phrases, motif times"""
 import json, os, re, queue, subprocess, sys, threading, time, collections
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -539,6 +540,38 @@ def moment(t):
     return d
 
 
+def schedule(t0, hours=24):
+    """What the station will play from the hour containing t0 for `hours` hours (#1043). Everything here is a
+    pure function of the UTC hour (movement(), voice.phrase_slots(), voice.plan(), motif_slots()), so the
+    listing is the same one the renderer will follow. Planned lyrics can still change on air: the worker's
+    intelligibility gate may swap a worded phrase for a vocalise, and a phrase not rendered in time is skipped."""
+    import voice
+    from synth import motif_slots
+    h0 = int(t0 // 3600)
+    out = []
+    for h in range(h0, h0 + hours):
+        mv = movement(h)
+        c = voice.CAST[mv["daypart"]]
+        vs = voice.phrase_slots(h)
+        phrases = []
+        for s in vs:
+            # words/lyrics/body are drawn before the syllable count matters, so a stand-in counter gives the same
+            # text without calling CHIMERA; melody and harmony do depend on it and are left out
+            p = voice.plan(h, s, lambda t: max(1, len(t.split())))
+            phrases.append({"at_utc": round(p["start_utc"], 1), "singer": p["body"],
+                            "lyrics": p["lyrics"] if p["words"] else None, "vocalise": None if p["words"] else p["lyrics"]})
+        ms = motif_slots(mv, set(vs))
+        out.append({"start_utc": h * 3600, "end_utc": (h + 1) * 3600, "movement": mv["name"], "key": mv["key"],
+                    "bpm": round(mv["bpm"]), "daypart": mv["daypart"], "programme": mv["daypart_title"],
+                    "cast": {"lead": c["lead"], "second": c["second"]}, "voice": phrases,
+                    "motif_utc": [round(h * 3600 + i * mv["slot"], 1) for i in ms],
+                    "manifest": "/manifest/%d.json" % h})
+    return {"generated_utc": int(t0), "hours": hours, "source": "schedule (pure function of the hour; see note)",
+            "note": "Planned lyrics may be sung as a vocalise if the intelligibility gate rejects them, and a phrase "
+                    "not rendered in time is skipped. Times are seconds since the Unix epoch, UTC.",
+            "movements": out}
+
+
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.0"
 
@@ -555,6 +588,21 @@ class H(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if p == "/schedule.json":
+            m = re.search(r"(?:^|&)hours=(\d{1,2})(?:&|$)", self.path.partition("?")[2])
+            n = int(m.group(1)) if m else 24
+            if not 1 <= n <= 48:
+                self.send_error(400, "hours must be 1..48")
+                return
+            body = json.dumps(schedule(time.time(), n)).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "public, max-age=300")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()

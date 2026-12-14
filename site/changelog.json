@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-14",
+  "en": "A programme listing: /schedule.json gives the next 24 hours (?hours=1 to 48): each movement's name, key, tempo and programme, who sings, the planned words or vocalise and the second each phrase starts, and when the motif sounds. It is computed from the same functions the renderer follows; a test compares it with every phrase the voice worker has rendered (31 of 31 agree). Planned words can still become a vocalise on air when the intelligibility gate rejects them (12 of the last 43 phrases did)."
+ },
+ {
+  "date": "2026-12-14",
   "en": "A mini player for other sites: one line, <iframe src=\"https://radio.errata.page/embed\" width=\"100%\" height=\"72\" style=\"border:0\" title=\"Longwave radio\"></iframe>, gives a play button, the movement now playing, its daypart, key and tempo, light and dark. No cookies or tracking; its stream requests are marked so embedded listening can be counted apart from this page."
  },
  {
