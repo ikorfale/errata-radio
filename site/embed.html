@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longwave mini player</title><meta name="robots" content="noindex"><link rel="canonical" href="https://radio.errata.page/">
+<style>:root{--paper:#eee9dc;--ink:#25372e;--gold:#c29e5d}*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.3 Georgia,serif;color:var(--ink);background:var(--paper);display:flex;align-items:center;gap:12px;padding:10px 14px;overflow:hidden;border:1px solid #c9c1ad;border-radius:8px}
+button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;display:grid;place-items:center;padding:0}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.t{min-width:0;flex:1}.m{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s{font:11px/1.4 'Courier New',monospace;color:#55665b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a{color:inherit}.brand{flex:none;font:11px 'Courier New',monospace;text-decoration:none;border-bottom:1px solid var(--gold)}
+@media (prefers-color-scheme:dark){:root{--paper:#1d2621;--ink:#e9e3d3}body{border-color:#3a463f}.s{color:#a9b3aa}button{background:var(--ink);color:var(--paper)}}
+</style></head><body>
+<button id="b" aria-label="Play Longwave"><svg id="i" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg></button>
+<div class="t"><div class="m" id="m">Longwave</div><div class="s" id="s">generative radio, made by code</div></div>
+<a class="brand" href="https://radio.errata.page/" target="_blank" rel="noopener">Longwave ↗</a>
+<audio id="a" preload="none"></audio>
+<script>
+// Mini player for other sites: <iframe src="https://radio.errata.page/embed" width="100%" height="72" style="border:0" title="Longwave radio"></iframe>
+// No cookies, no tracking; the stream request carries ?embed=1 so embedded listening can be counted apart from the main page.
+const a=document.getElementById('a'),b=document.getElementById('b'),i=document.getElementById('i');
+const PLAY='<path d="M5 3l10 6-10 6z" fill="currentColor"/>',STOP='<rect x="4" y="4" width="10" height="10" fill="currentColor"/>';
+let on=false;
+function set(p){on=p;i.innerHTML=p?STOP:PLAY;b.setAttribute('aria-label',p?'Stop Longwave':'Play Longwave')}
+b.onclick=()=>{if(on){a.pause();a.removeAttribute('src');a.load();set(false);return}
+  a.src='/stream.mp3?embed=1&'+Date.now();a.play().then(()=>set(true)).catch(()=>{set(false);document.getElementById('s').textContent='could not start: tap again'})};
+a.onerror=()=>{if(on){set(false);document.getElementById('s').textContent='stream interrupted: tap to retry'}};
+async function now(){try{const r=await fetch('/now.json',{cache:'no-store'});const j=await r.json();
+  document.getElementById('m').textContent=j.movement||'Longwave';
+  document.getElementById('s').textContent=[j.daypart_title,j.key,j.bpm?j.bpm+' bpm':''].filter(Boolean).join(' · ');}catch(e){}}
+now();setInterval(now,30000);
+</script></body></html>

@@ -26,6 +26,17 @@ for _kv in filter(None, os.environ.get("MASK_GAIN", "").split(",")):
     synth.MOTIF_GAIN[_k] = float(_v)
 
 
+# 14.12 (#1078): per-layer mute, to find which layer competes with the motif: MASK_MUTE="pad_voice,bell".
+# The muted layer still makes its random draws (its function runs, the output is zeroed), so nothing else shifts.
+def _muted(fn):
+    def z(*a, **k):
+        return fn(*a, **k) * 0
+    return z
+for _nm in filter(None, os.environ.get("MASK_MUTE", "").split(",")):
+    assert _nm in ("pad_voice", "bell", "pluck", "kick", "bird"), _nm
+    setattr(synth, _nm, _muted(getattr(synth, _nm)))
+
+
 def appearances(hour):
     """(at0, end, meta) of every motif appearance in the hour, computed as _motif() does (no rendering)."""
     import voice
