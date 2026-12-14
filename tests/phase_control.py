@@ -2,7 +2,9 @@
 
 Same 80-bpm score, envelope and gain as repeat_control.py; only the second attack's initial phase changes:
   reset    second lead starts at phase 0 (what synth.lead does live)
-  matched  second lead starts at the first note's running phase at re-entry (all three harmonics follow)
+  matched  second lead starts at the first note's running phase at re-entry (all three harmonics follow);
+           14.12: phi0 = ph[n0-1], so the first rendered sample has the old tail's phase at n0 (before: one
+           sample ahead, see the boundary invariant in vibrato_control.py)
 Raw in-band rise (amp_db) is printed before the frozen gate is applied. If the phase explanation is right,
 matched must recover the rise at the pitches where reset fails, with no gain change.
 Negative control: the one-attack tie must still give found 1 of 1 (first slot only).
@@ -38,7 +40,7 @@ def main():
         hz = synth.midi_hz(m); lo, hi = hz / 2 ** (3 / 12), hz * 2 ** (3 / 12)
         first, ph = lead_phase(hz, n1, 0.0)
         row = []
-        for mode, phi0 in (("reset", 0.0), ("matched", float(ph[k - 1] + (ph[k - 1] - ph[k - 2])))):
+        for mode, phi0 in (("reset", 0.0), ("matched", float(ph[k - 1]))):
             x = np.zeros(int(4 * SR)); place(x, first, t1); place(x, lead_phase(hz, n1, phi0)[0], t2)
             a = [scored(x, hz, t, lo, hi) for t in (t1, t2)]
             both = a[0][0] and a[1][0]; res[mode] += both
