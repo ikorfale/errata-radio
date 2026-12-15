@@ -7,6 +7,7 @@ import json, os, re, queue, subprocess, sys, threading, time, collections
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from synth import Radio, SR, movement, grid_align, manifest
+import guests
 
 PORT = int(os.environ.get("RADIO_PORT", "8795"))
 BLOCK = 2.0
@@ -467,6 +468,10 @@ def producer():
         if ahead < -10:                      # fell far behind (suspend?): jump to now
             r = Radio(grid_align(time.time())); note_cold_start(r.t, "fell behind, jumped to now")
         wall = time.time()
+        try:
+            guests.drain(r, BLOCK)           # listeners' taps go into the dry buffer before reverb
+        except Exception as e:
+            print("guests:", e, file=sys.stderr)
         x = r.render(BLOCK)
         # programme fields above are scheduled (derived from the sample clock r.t); these two are observed
         state["now"] = {**r.now, "rendered_at_utc": round(wall, 3), "render_lead_seconds": round(r.now["t"] - wall, 3),
@@ -578,11 +583,35 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def _json(self, body, code=200):
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        if self.path.split("?")[0] != "/tap":
+            self.send_error(404)
+            return
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            d = json.loads(self.rfile.read(n).decode()) if 0 < n <= 200 else {}
+        except Exception:
+            d = {}
+        ok, info = guests.add(d.get("x"), d.get("y"), self.headers.get("CF-Connecting-IP") or self.client_address[0])
+        if ok:
+            self._json(json.dumps({"ok": True, **info, "head": state["now"].get("t")}).encode())
+        else:
+            self._json(json.dumps({"ok": False, "error": info}).encode(), 429 if info == "too fast" else 400)
+
     def do_GET(self):
         p = self.path.split("?")[0]
         if p == "/now.json":
             d = dict(state["now"])
             d["listeners"] = len(clients)
+            d["guests"] = guests.counts()
             d["server_time"] = time.time()
             body = json.dumps(d).encode()
             self.send_response(200)
@@ -592,6 +621,14 @@ class H(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if p == "/taps.json":
+            m = re.search(r"(?:^|&)since=(\d{9,11}(?:\.\d+)?)(?:&|$)", self.path.partition("?")[2])
+            since = float(m.group(1)) if m else time.time() - 30
+            body = json.dumps({"server_time": time.time(), "head": state["now"].get("t"),
+                               "notes": guests.recent(since, self.headers.get("CF-Connecting-IP") or self.client_address[0]),
+                               **guests.counts()}).encode()
+            self._json(body)
             return
         if p == "/schedule.json":
             m = re.search(r"(?:^|&)hours=(\d{1,2})(?:&|$)", self.path.partition("?")[2])

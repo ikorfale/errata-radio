@@ -1,0 +1,125 @@
+"""Guest notes: listeners tap the play page and their note is mixed into the live broadcast.
+
+A tap carries only (x, y) in 0..1. x picks a degree of the current hour's mode over two octaves
+(left = low, right = high) and the pan; y picks the voice (top = bell, bottom = plucked string).
+Notes go into the dry buffer before reverb, so they sit inside the hall like every other layer,
+and everyone on the stream hears them (browser, VLC, Home Assistant alike).
+
+No identity is kept: a client key (hash of the address, salted per process) lives in memory only to
+rate-limit, and the log written for replay holds time, degree and voice, nothing about who tapped.
+"""
+import collections, hashlib, json, math, os, secrets, threading, time
+
+import numpy as np
+
+from synth import SR, SCALES, bell, pluck, movement, midi_hz, rng_for
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOGDIR = os.environ.get("RADIO_TAPS", os.path.join(HERE, "data", "taps"))
+PER_CLIENT_GAP = 0.6          # seconds between two taps from one client
+GLOBAL_PER_BLOCK = 12         # at most this many guest notes in one 2 s block
+GAIN = 0.14
+
+_salt = secrets.token_bytes(16)
+_lock = threading.Lock()
+_pending = collections.deque(maxlen=64)
+_last = {}                    # client key -> last tap wall time
+_recent = collections.deque(maxlen=200)   # mixed notes, for /taps.json
+_seq = [0]
+stats = {"taps": 0, "refused": 0, "mixed": 0}
+
+
+def client_key(addr):
+    return hashlib.sha256(_salt + (addr or "?").encode()).hexdigest()[:12]
+
+
+def add(x, y, addr):
+    """Queue one tap. Returns (ok, info)."""
+    try:
+        x, y = float(x), float(y)
+    except (TypeError, ValueError):
+        return False, "x and y must be numbers 0..1"
+    if not (0 <= x <= 1 and 0 <= y <= 1) or math.isnan(x) or math.isnan(y):
+        return False, "x and y must be numbers 0..1"
+    k = client_key(addr)
+    now = time.time()
+    with _lock:
+        if now - _last.get(k, 0) < PER_CLIENT_GAP or len(_pending) >= _pending.maxlen:
+            stats["refused"] += 1
+            return False, "too fast"
+        _last[k] = now
+        if len(_last) > 5000:
+            for kk in [kk for kk, v in _last.items() if now - v > 60]:
+                del _last[kk]
+        _seq[0] += 1
+        _pending.append({"id": _seq[0], "x": x, "y": y, "k": k, "wall": now})
+        stats["taps"] += 1
+        return True, {"id": _seq[0]}
+
+
+def note_for(x, y, hour):
+    mv = movement(hour)
+    sc = SCALES[mv["scale"]]
+    d = min(13, int(x * 14))
+    m = 60 + mv["root"] + sc[d % 7] + 12 * (d // 7)
+    voice = "bell" if y < 0.5 else "pluck"
+    if voice == "pluck":
+        m -= 12                # strings low, bells in the middle: nothing shrill above the mix
+    return d, m, voice
+
+
+def render_note(m, voice, x, y, key):
+    r = rng_for("guest", *key)
+    hz = midi_hz(m)
+    if voice == "bell":
+        sig = bell(hz, int(3.5 * SR), r) * (0.55 + 0.45 * (0.5 - y) * 2)
+    else:
+        sig = pluck(hz, int(3.0 * SR), r, tone=0.8 + 0.8 * (1 - y)) * 1.6
+    mono = sig.sum(axis=0)
+    pan = (x - 0.5) * 1.2
+    return np.stack([mono * (1 - pan) / 2, mono * (1 + pan) / 2]) * GAIN
+
+
+def drain(radio, block=2.0):
+    """Mix queued taps into the radio's dry buffer, spread over the next block. Call before render()."""
+    with _lock:
+        taps = [_pending.popleft() for _ in range(min(len(_pending), GLOBAL_PER_BLOCK))]
+    if not taps:
+        return []
+    out = []
+    step = block / max(len(taps), 1)
+    for i, tp in enumerate(taps):
+        at = radio.t + 0.05 + i * step
+        hour = int(at // 3600)
+        d, m, voice = note_for(tp["x"], tp["y"], hour)
+        radio._add(at, render_note(m, voice, tp["x"], tp["y"], (int(at * 1000), tp["id"])))
+        rec = {"id": tp["id"], "at": round(at, 3), "x": round(tp["x"], 3), "y": round(tp["y"], 3),
+               "degree": d, "midi": m, "voice": voice, "mine_key": tp["k"]}
+        out.append(rec)
+    with _lock:
+        _recent.extend(out)
+        stats["mixed"] += len(out)
+    try:
+        os.makedirs(LOGDIR, exist_ok=True)
+        with open(os.path.join(LOGDIR, "%d.jsonl" % int(out[0]["at"] // 3600)), "a") as fh:
+            for rec in out:
+                fh.write(json.dumps({k: rec[k] for k in ("id", "at", "x", "y", "degree", "midi", "voice")}) + "\n")
+    except OSError:
+        pass
+    return out
+
+
+def recent(since, addr=None):
+    """Notes mixed after `since` (audio time). Each says whether it was the caller's own tap."""
+    k = client_key(addr) if addr else None
+    with _lock:
+        rows = [r for r in _recent if r["at"] > since]
+    return [{**{kk: v for kk, v in r.items() if kk != "mine_key"}, "mine": r["mine_key"] == k} for r in rows]
+
+
+def counts(window=600):
+    now = time.time()
+    with _lock:
+        rows = [r for r in _recent if r["at"] > now - window]
+        players = len({r["mine_key"] for r in rows})
+    return {"notes_10min": len(rows), "players_10min": players}

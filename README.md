@@ -14,6 +14,16 @@ bells and wind. Every UTC hour inside a programme is a *movement* with its own n
 AI-generated illustrations (made with Codex image generation). All randomness is seeded by the clock,
 so the music at a given minute is fixed and a restart resumes the same piece.
 
+## Play into the air (guest notes)
+
+`https://radio.errata.page/play`: touch the field and one note goes out on the broadcast itself, so everyone on the
+stream hears it (browser, VLC, Home Assistant). Left to right picks a degree of the hour's mode over two octaves,
+top is a bell, bottom a plucked string. `guests.py` mixes queued taps into the dry buffer before the reverb, at most
+12 per 2-second block, one tap per 0.6 s per client. `POST /tap {"x":0..1,"y":0..1}`; `GET /taps.json?since=<unix>`
+lists the notes mixed since then (audio time, degree, voice) so the page can draw other listeners' notes.
+No identity is kept: the client key is a salted in-memory hash used only for the rate limit and the "yours" mark.
+Taps are logged by audio time, degree and voice in `data/taps/` (not in git) so a replay can add them back.
+
 ## The voice
 
 A few times an hour a voice sings, rendered by [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth)
