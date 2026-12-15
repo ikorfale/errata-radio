@@ -99,7 +99,7 @@ check out the commit whose `synth.py` and `voice.py` match the archived digests 
 `/clip.mp3?t=<utc second>` is that replay as a 20 s mp3, so a moment link (`/?at=<utc second>`) can carry its sound.
 It runs `replay.py` on the server, caches the result, and refuses what it cannot prove: the future and the last
 minute (400), hours with no archived manifest (404), and moments rendered by another revision of the music code
-(422, the same refusal as exit 4). New renders are rate-limited (one at a time, 6 per address and 40 in total per
+(422). A moment rendered by older music code is replayed from the commit whose `synth.py` and `voice.py` match the archived digests (a git worktree under `data/rev/`); 422 only when no commit matches or the code changed inside the clip. New renders are rate-limited (one at a time, 6 per address and 40 in total per
 hour); cached clips are free. Test: `tests/clip_endpoint.py`.
 
 `python3 replay.py 2026-12-10T15:31:10Z 30 out.wav [--revision HEX]` renders any stretch from its UTC time,

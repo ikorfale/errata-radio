@@ -529,6 +529,42 @@ _clip_lock = threading.Lock()
 _clip_log = collections.deque()          # (time, ip) of renders in the last hour
 
 
+def _rev_tree(t):
+    """For a moment rendered by older music code: the git worktree of the commit whose synth.py and voice.py match
+    the archived renderer digests (created once under data/rev/, manifests and data linked to the live ones), or None."""
+    import hashlib
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        d = json.load(open(os.path.join(MANDIR, "%d.json" % (t // 3600))))
+        revs = sorted(d["revisions"], key=lambda r: r["from_utc"])
+        r = [x for x in revs if x["from_utc"] <= t + CLIP_SECONDS] or revs[:1]
+        want = r[-1]["manifest"]["renderer"]
+        if any(x["manifest"]["renderer"] != want for x in revs if t <= x["from_utc"] < t + CLIP_SECONDS):
+            return None        # a code change inside the clip: two trees, not attempted
+        ws, wv = want["synth_py_sha256"], want["voice_py_sha256"]
+    except (OSError, ValueError, KeyError, IndexError):
+        return None
+    git = lambda *a: subprocess.run(["git", "-C", here] + list(a), capture_output=True, timeout=30)
+    for c in git("log", "--format=%H", "--", "synth.py", "voice.py").stdout.decode().split():
+        tree = os.path.join(here, "data", "rev", c[:12])
+        if os.path.exists(os.path.join(tree, "replay.py")):
+            if (hashlib.sha256(open(os.path.join(tree, "synth.py"), "rb").read()).hexdigest() == ws and
+                    hashlib.sha256(open(os.path.join(tree, "voice.py"), "rb").read()).hexdigest() == wv):
+                return tree
+            continue
+        a, b = git("show", c + ":synth.py"), git("show", c + ":voice.py")
+        if hashlib.sha256(a.stdout).hexdigest() != ws or hashlib.sha256(b.stdout).hexdigest() != wv:
+            continue
+        if git("worktree", "add", "--detach", tree, c).returncode != 0:
+            return None
+        for name in ("manifests", "data"):
+            dst = os.path.join(tree, name)
+            if not os.path.lexists(dst):
+                os.symlink(os.path.join(here, name), dst)
+        return tree
+    return None
+
+
 def clip(t, ip):
     """-> (http code, mp3 path or message)"""
     now = time.time()
@@ -555,6 +591,11 @@ def clip(t, ip):
         try:
             r = subprocess.run(["nice", "-n", "10", sys.executable, os.path.join(here, "replay.py"), str(t),
                                 str(CLIP_SECONDS), wav], capture_output=True, text=True, timeout=90, cwd=here)
+            if r.returncode == 4:      # older music code: replay from the commit whose digests match the archive
+                tree = _rev_tree(t)
+                if tree:
+                    r = subprocess.run(["nice", "-n", "10", sys.executable, os.path.join(tree, "replay.py"), str(t),
+                                        str(CLIP_SECONDS), wav], capture_output=True, text=True, timeout=90, cwd=tree)
             if r.returncode in (3, 4):
                 return 422, "this moment was rendered by another revision of the music code: " + (r.stderr.strip().splitlines() or ["?"])[-1][:200]
             if r.returncode != 0 or not os.path.exists(wav):
