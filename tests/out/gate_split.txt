@@ -1,0 +1,13 @@
+hour group     n  amp   rise_w  pre_w  pre_m  pre_d  pre_sum | pre_d>pre_m  (dB, medians; rejected = found ungated, amp<-5)
+06   rejected  15  -7.7     3.0   12.0    6.6    9.7    11.3 | 8 of 15
+06   accepted  21  -2.5     4.7    6.1    2.4    2.8     5.8 | 9 of 21
+     sanity: amp_w identical to holdout-2 file for 54 of 54 eligible notes
+07   rejected  13  -6.6     3.9   10.8    7.0    8.3    11.1 | 8 of 13
+07   accepted  17  -2.8     5.2    8.6    5.2    5.9     9.1 | 10 of 17
+     sanity: amp_w identical to holdout-2 file for 44 of 44 eligible notes
+21   rejected   6 -10.6     0.3   10.5   -3.6   10.2    10.6 | 6 of 6
+21   accepted  27   2.7     3.2   -0.7  -12.7   -3.5    -0.3 | 18 of 27
+     sanity: amp_w identical to holdout-2 file for 27 of 36 eligible notes
+22   rejected  18  -5.9     6.3   12.4    5.0   11.0    12.3 | 18 of 18
+22   accepted  25  -0.1     6.5    7.8   -2.0    4.9     7.7 | 14 of 25
+     sanity: amp_w identical to holdout-2 file for 44 of 44 eligible notes

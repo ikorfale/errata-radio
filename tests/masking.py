@@ -57,8 +57,8 @@ def render(at0, end, mute):
     notes = []
     pend = []
 
-    def lead(hz, n, rr):
-        s = _orig_lead(hz, n, rr)
+    def lead(hz, n, rr, *a):     # *a: ph0, t0 since the repeat phase fix (f49abfc)
+        s = _orig_lead(hz, n, rr, *a)
         pend.append((hz, n))
         return s * 0 if mute else s
 
@@ -177,12 +177,29 @@ def one(args):
             share = float(tb / tot) if tot > 0 else 0.0
             amp = 10 * math.log10((tb + 1e-20) / (P[reg].sum() + 1e-20))
             return round(share, 4), round(amp, 2)
+
+        def db(v):
+            return round(10 * math.log10(v + 1e-20), 2)
+
+        def band_rise(S, P):
+            # the two terms of amp_db (markedet #139316): in-band positive rise after onset, and register level before
+            fr = f[reg]
+            c = np.array([cents(x, hz) % 1200 if x > 0 else 600 for x in fr])
+            band = np.minimum(c, 1200 - c) <= 50
+            return float(np.clip(S - P, 0, None)[reg][band].sum()), float(P[reg].sum())
+        split = None
+        if Pw is not None and Pm is not None and Pd is not None:
+            rw, bw = band_rise(Sw, Pw); rm, bm = band_rise(Sm, Pm); rd, bd = band_rise(Sd, Pd)
+            # rise_* = numerator, pre_* = denominator; w = broadcast, m = bed alone, d = motif alone (incl. previous
+            # notes' tails). pre_w vs pre_m + pre_d shows the cross-term, so no dB is subtracted to assign a cause.
+            split = {"rise_w": db(rw), "rise_m": db(rm), "rise_d": db(rd), "pre_w": db(bw), "pre_m": db(bm),
+                     "pre_d": db(bd), "pre_sum": db(bm + bd)}
         g_w, g_m = gate(Sw, Pw), gate(Sm, Pm)
         rep = bool(rows_hz and abs(cents(hz, rows_hz[-1])) < 50)
         rows_hz.append(hz)
         rows.append({"hz": round(hz, 1), "mbr_db": round(best, 1), "found": hit(Sw, Pw), "false": hit(Sm, Pm),
                      "bed_flux_db": flux, "solo_found": hit(Sd, Pd), "solo_rise_db": solo_rise, "repeat": rep,
-                     "share_w": g_w[0], "amp_w": g_w[1], "share_m": g_m[0], "amp_m": g_m[1]})
+                     "share_w": g_w[0], "amp_w": g_w[1], "share_m": g_m[0], "amp_m": g_m[1], "split": split})
     mv = movement(hour)
     return {"hour": hour, "k": k, "at0": round(at0, 2), "daypart": mv["daypart"], "movement": mv["name"],
             "variation": meta["variation"], "bed_diff_before": bed_diff, "notes": rows}
