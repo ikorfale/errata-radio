@@ -1,0 +1,21 @@
+06  n=30  rejected/total   prev_rise median 3.5 dB
+    interval <=2:  2/6    >2: 11/24
+    prev loud:     5/15   soft:  8/15
+    loud&close  2/4   loud&far  3/11  soft&close  0/2   soft&far  8/13
+    balanced accuracy: close 0.46  loud 0.40  loud-or-close 0.34  loud-and-close 0.52
+07  n=25  rejected/total   prev_rise median 3.9 dB
+    interval <=2:  2/5    >2:  9/20
+    prev loud:     6/12   soft:  5/13
+    loud&close  0/1   loud&far  6/11  soft&close  2/4   soft&far  3/9 
+    balanced accuracy: close 0.48  loud 0.56  loud-or-close 0.58  loud-and-close 0.46
+21  n=25  rejected/total   prev_rise median 1.8 dB
+    interval <=2:  0/0    >2:  6/25
+    prev loud:     6/12   soft:  0/13
+    loud&close  0/0   loud&far  6/12  soft&close  0/0   soft&far  0/13
+    balanced accuracy: close 0.50  loud 0.84  loud-or-close 0.84  loud-and-close 0.50
+22  n=34  rejected/total   prev_rise median 6.3 dB
+    interval <=2:  9/15   >2:  9/19
+    prev loud:    12/17   soft:  6/17
+    loud&close  5/7   loud&far  7/10  soft&close  4/8   soft&far  2/9 
+    balanced accuracy: close 0.56  loud 0.68  loud-or-close 0.66  loud-and-close 0.58
+score/record mismatches skipped (gate_gaps): 0
