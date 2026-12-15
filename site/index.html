@@ -80,8 +80,8 @@ function clock(){
  $('momentApi').href='/moment.json?t='+Math.floor(shown?.t??date.getTime()/1000);
 }
 function moon(){const P=29.530588853,age=(((Date.now()/864e5+2440587.5-2451550.26)%P)+P)%P,lit=Math.round(50*(1-Math.cos(2*Math.PI*age/P)));
- const names=['new moon','waxing crescent','first quarter','waxing gibbous','full moon','waning gibbous','last quarter','waning crescent'];
- $('moon').textContent='moon '+names[Math.floor((age/P)*8+.5)%8]+', about '+lit+'% lit'}
+ const w=age<P/2,n=lit<3?'new moon':lit>97?'full moon':lit>=47&&lit<=53?(w?'first quarter':'last quarter'):(w?'waxing ':'waning ')+(lit<50?'crescent':'gibbous');
+ $('moon').textContent='moon '+n+', about '+lit+'% lit'}
 moon();setInterval(moon,6e5);
 clock();setInterval(clock,1000);
 let request=0;
