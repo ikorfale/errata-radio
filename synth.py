@@ -2,6 +2,8 @@
 depends only on t (seeded per chord slot), so a restart resumes the same piece.
 Each UTC hour is a 'movement' with its own scale, root, tempo of change, timbre and reverb."""
 import numpy as np, hashlib, math, os, json
+from functools import lru_cache
+from itertools import product
 from scipy.signal import resample_poly
 from scipy.fft import rfft, irfft, next_fast_len
 
@@ -45,8 +47,8 @@ DP_SCALES = {"deep-night": ["aeolian", "phrygian", "dorian"], "before-dawn": ["d
              "dawn": ["lydian", "ionian", "mixolydian"], "morning": ["ionian", "lydian", "mixolydian"],
              "noon": ["ionian", "mixolydian", "lydian"], "afternoon": ["mixolydian", "dorian", "ionian"],
              "dusk": ["dorian", "aeolian", "mixolydian"], "night": ["aeolian", "dorian", "phrygian"]}
-# Loudness trim per programme (dB, applied before the soft saturator), measured by tests/calib.py
-# toward a contour: night quieter on purpose (-20/-19 LUFS), day around -16 LUFS.
+DAYLIGHT = {"dawn": 0.62, "morning": 1.0, "noon": 0.88, "afternoon": 0.55}
+# Static input trims keep the 30-second loudness follower near the centre of its range.
 TRIM_DB = {"deep-night": -0.7, "before-dawn": -2.6, "dawn": -4.4, "morning": -5.3, "noon": -4.4,
            "afternoon": -5.3, "dusk": -2.8, "night": -2.5}
 
@@ -112,13 +114,15 @@ def manifest(hour):
     import json, os, scipy
     here = os.path.dirname(os.path.abspath(__file__))
     code = hashlib.sha256(open(os.path.join(here, "synth.py"), "rb").read()).hexdigest()
+    gcode = hashlib.sha256(open(os.path.join(here, "guests.py"), "rb").read()).hexdigest()
     vcode = hashlib.sha256(open(os.path.join(here, "voice.py"), "rb").read()).hexdigest()
     mv = movement(hour)
     m = {"scope": {"movement_hour": hour, "start_utc": hour * 3600, "end_utc": (hour + 1) * 3600},
          "seed": {"derivation": SEED_DERIVATION, "movement_seed": int.from_bytes(hashlib.sha256(
              ("errata-radio|mv|%d" % hour).encode()).digest()[:8], "little"), "block_grid_seconds": GRID},
          "params_sha256": hashlib.sha256(json.dumps(mv, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
-         "renderer": {"synth_py_sha256": code, "voice_py_sha256": vcode, "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
+         "renderer": {"synth_py_sha256": code, "voice_py_sha256": vcode, "guests_py_sha256": gcode,
+                      "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
     b = json.dumps(m, sort_keys=True, separators=(",", ":")).encode()
     return m, hashlib.sha256(b).hexdigest()
 
@@ -165,19 +169,76 @@ def lp1(x, a):
 BED_SR = SR // 4
 
 
-def pad_voice(hz, t, mv, r, arc):
+def pad_voice(hz, t, mv, r, arc, start=0.0):
     """Slowly open the upper partials independently for each string."""
     out = np.zeros((2, len(t)))
     swell = np.sin(2 * np.pi * r.uniform(0.025, 0.065) * t + r.uniform(0, 6))
-    colour = (0.18 + mv["wave"]) * (0.45 + 0.65 * arc + 0.25 * swell)
+    light = DAYLIGHT.get(mv["daypart"], 0.0)
+    colour = (0.18 + mv["wave"] + 0.36 * light) * (0.45 + 0.65 * arc + 0.25 * swell)
     for k, d in enumerate((-mv["detune"] * .65, 0, mv["detune"] * .65)):
-        phase = 2 * np.pi * hz * (1 + d) * t + r.uniform(0, 2 * np.pi)
+        # The central string keeps phase across shared pitches, even at an
+        # hour boundary. The two detuned strings bow independently.
+        phase0 = (start * hz) % 1 if k == 1 else r.random()
+        phase = math.tau * (hz * (1 + d) * t + phase0)
         tone = np.sin(phase)
         tone += colour * (0.32 * np.sin(2 * phase) + 0.13 * np.sin(3 * phase))
-        pan = (k - 1) * 0.6
+        if k == 1 and light:
+            tone += light * colour * (0.11 * np.sin(4 * phase) + 0.06 * np.sin(6 * phase))
+        pan = (k - 1) * 0.6 + 0.14 * swell
         out[0] += tone * (1 - pan) / 2
         out[1] += tone * (1 + pan) / 2
     return out * (1 + 0.1 * swell)
+
+
+def harmonics(notes, t, mv, r, arc):
+    """Gently brushed upper strings. Daylight adds a higher, thinner rank,
+    derived from each played pitch and moving with that string.
+    """
+    light = DAYLIGHT.get(mv["daypart"], 0.0)
+    sh = np.zeros((2, len(t)))
+    ranks = [(4, 1.0), (6, 0.82), (8, 0.66)]
+    if light:
+        ranks += [(12, 0.58 * light), (16, 0.35 * light)]
+    for m in notes:
+        hz = midi_hz(m)
+        pan = r.uniform(-0.7, 0.7)
+        sway = np.sin(math.tau * r.uniform(0.016, 0.037) * t + r.uniform(0, math.tau))
+        string = np.zeros(len(t))
+        for partial, weight in ranks:
+            f = hz * partial
+            if f > 4400:
+                break
+            trem = 0.5 + 0.5 * np.sin(math.tau * r.uniform(0.04, 0.14) * t + r.uniform(0, math.tau))
+            string += weight * np.sin(math.tau * f * t + r.uniform(0, math.tau)) * trem
+        sh[0] += string * (1 - pan - 0.2 * sway)
+        sh[1] += string * (1 + pan + 0.2 * sway)
+    return sh * mv["shimmer"] * (1 + 2.4 * light) * (0.25 + arc) / (2 * len(notes))
+
+
+def pluck_line(notes, mv, arc, activity, r):
+    """A small broken chord answers the tune. Follow its direction through
+    the voicing, leaving the last part of each two-bar group unplayed.
+    """
+    eighth = 30 / mv["bpm"]
+    light = DAYLIGHT.get(mv["daypart"], 0.0)
+    degrees = motif(mv)["degrees"]
+    order = {d: j for j, d in enumerate(sorted(set(degrees)))}
+    figure = [order[d] for d in degrees]
+    pool = notes + [m + 12 for m in notes[:2]]
+    # Entries lean into the offbeat, but a rest never moves the next one.
+    density = mv["pluck"] * activity * (0.55 + 0.7 * arc)
+    for bar in range(0, int(mv["slot"] / eighth), 16):
+        if r.random() > min(1.0, 1.8 * density):
+            continue
+        offset = int(r.integers(len(pool) - max(figure)))
+        for k, step in zip((0, 3, 4, 7, 9, 10), figure):
+            at = (bar + k + (0.08 if k % 2 else 0)) * eighth
+            if at >= mv["slot"] or (k and r.random() > 0.42 + 0.55 * density):
+                continue
+            m = pool[offset + step] + 12
+            accent = 1 if k == 0 else 0.82 if k == 4 else 0.62
+            tone = mv["pluck_tone"] * (1 + light * (0.45 + 0.6 * arc))
+            yield at, pluck(midi_hz(m), int(2.2 * SR), r, tone) * 0.065 * accent
 
 
 def bell(hz, n, r):
@@ -211,6 +272,41 @@ def kick(n, r):
     s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
     s[: int(0.002 * SR)] *= np.linspace(0, 1, int(0.002 * SR))
     return np.stack([s, s])
+
+
+def rain(at, seconds, amount):
+    """A distant wash under small, independently placed impacts. Schedule
+    complete tails past the block in the same buffer as instrumental notes.
+    """
+    r = rng_for("rain", int(at))
+    count = round(seconds * BED_SR)
+    tail = int(0.2 * BED_SR)
+    t = np.arange(count + tail) / BED_SR
+    # Crossfade independent curtains of distant rain. The gusts have no
+    # relation to the two-second clock or to the harmonic swells.
+    u = at % 10800 + t
+    gust = 0.65 + 0.22 * np.sin(math.tau * u / 47) + 0.13 * np.sin(math.tau * u / 17)
+    wash = lp1(lp1(r.standard_normal((2, len(t))), 0.58), 0.58)
+    ramp = np.sin(np.linspace(0, np.pi / 2, tail))
+    wash[:, :tail] *= ramp
+    wash[:, -tail:] *= ramp[::-1]
+    field = wash * (0.078 * gust)
+    for _ in range(r.poisson(seconds * (8 + 27 * gust[count // 2]))):
+        i = int(r.integers(count))
+        near = r.random() ** 3
+        pan = r.uniform(-0.9, 0.9)
+        # Larger, closer drops have a lower body and a wider, brighter splash.
+        f = r.uniform(770, 2750) / (1 + 0.72 * near)
+        decay = r.uniform(0.004, 0.013) * (1 + 0.85 * near)
+        dt = t[:int(8 * decay * BED_SR)]
+        phase = math.tau * f * (dt - 0.0011 * (1 - np.exp(-dt / 0.004)))
+        splash = lp1(r.standard_normal(len(dt)), 0.65 - 0.42 * near)
+        drop = np.sin(phase) * 0.48 + splash * np.exp(-dt / 0.006)
+        drop *= (1 - np.exp(-dt / 0.0008)) * np.exp(-dt / decay) * (0.09 + 0.45 * near)
+        field[0, i:i + len(dt)] += drop * (1 - pan)
+        field[1, i:i + len(dt)] += drop * (1 + pan)
+    fade = np.clip(np.minimum(u, 10800 - u) / 38, 0, 1)
+    return resample_poly(field * (amount * fade), 4, 1, axis=1)
 
 
 def bird(r):
@@ -252,126 +348,247 @@ def lead(hz, n, r, ph0=0.0, t0=0.0):
     return np.stack([s, s]) * 0.5
 
 
-MOTIF_EVERY = 150.0   # seconds between motif appearances (rounded to whole slots)
-MOTIF_FLOOR = 60     # MIDI C4: no motif appearance starts below it (masking check 13.12)
-MOTIF_ECHO = 40.0     # the second, unchanged statement follows the first this soon, so the ear gets one easy match
-# contour-keeping variations first, contour-changing ones (inversion, retrograde) last: a listener who loses the
-# tune then tells us which transform lost them (markedet, board 13.12)
-VARIATIONS = ["statement", "statement", "sequence", "augmented", "fragment", "inversion", "retrograde", "sequence", "statement"]
+MOTIF_FLOOR = 65  # F4 keeps the lowest notes clear of the pad (see NOTES.md)
+# Pairs of melodic contours and rhythms in eighths. A single distinctive
+# interval and its placement in the rhythm are the part to remember.
+CELLS = (
+    ((0, 3, 2, 1, 0),    (3, 1, 2, 3, 5)),
+    ((4, 3, 0, 1, 2),    (2, 1, 4, 1, 5)),
+    ((2, 1, 2, 5, 4),    (1, 1, 3, 2, 5)),
+    ((0, 1, 4, 2),       (1, 3, 2, 5)),
+    ((4, 5, 4, 1, 0),    (3, 1, 1, 3, 4)),
+    ((2, 4, 3, 0, 1, 2), (3, 2, 1, 2, 1, 5)),
+)
+# The first pair teaches the tune. After the middle silence, the reflection
+# comes back before the original does. The last word is only the opening.
+ENTRIES = (
+    (0, "statement"), (40, "statement"), (220, "sequence"), (390, "fragment"),
+    (575, "statement"), (785, "augmented"), (1020, "sequence"), (1240, "fragment"),
+    (1350, "fragment"), (1510, "augmented"),
+    (2030, "inversion"), (2200, "inversion"), (2380, "retrograde"),
+    (2560, "sequence"), (2700, "augmented"), (2860, "statement"),
+    (3130, "statement"), (3330, "fragment"),
+)
+
+
+@lru_cache(maxsize=48)
+def _entries(hour):
+    # Vary which of the three answers crowns the first swell. Keep the
+    # return in its original order so the listener can anticipate it.
+    entries = list(ENTRIES)
+    answers = [v for _, v in entries[5:8]]
+    rng_for("development", hour).shuffle(answers)
+    entries[5:8] = [(t, v) for (t, _), v in zip(entries[5:8], answers)]
+    return tuple(entries)
 
 
 def motif(mv):
-    """The hour's tune: 4-7 notes as scale degrees (0 = the hour's root) and lengths in eighth notes.
-    Mostly steps, one leap at most, ends on a chord tone of the tonic with a long note."""
     r = rng_for("motif", mv["hour"])
-    n = int(r.integers(4, 8))
-    degs, leaped = [int(r.choice([0, 2, 4]))], False
-    for _ in range(n - 2):
-        step = int(r.choice([-1, 1, 1, -2, 2, 3, -3, 4] if not leaped else [-1, 1, 1, -2, 2]))
-        leaped = leaped or abs(step) >= 3
-        degs.append(max(-3, min(9, degs[-1] + step)))
-    degs.append(min((0, 2, 4, 7), key=lambda d: abs(d - degs[-1])))
-    durs = [int(r.choice([1, 1, 2, 2, 2, 3])) for _ in range(n - 1)] + [4]
-    return {"degrees": degs, "durs": durs}
-
-
-def motif_slots(mv, avoid=()):
-    """Slots of this hour that carry the motif: the first in the second slot, the unchanged repeat ~MOTIF_ECHO s
-    later, then one every ~MOTIF_EVERY s; each moved later past a sung phrase (never in the last slot)."""
-    nslots = int(math.ceil(3600 / mv["slot"]))
-    k = max(2, int(round(MOTIF_EVERY / mv["slot"])))
-    e = max(1, int(round(MOTIF_ECHO / mv["slot"])))
-    out, want = [], 1
-    while want < nslots - 1:
-        i = max(want, out[-1] + 1 if out else 0)
-        while i in avoid or i - 1 in avoid:
-            i += 1
-        if i >= nslots - 1:
-            break
-        out.append(i)
-        want = i + (e if len(out) == 1 else k)
-    return out
+    degrees, lengths = CELLS[int(r.integers(len(CELLS)))]
+    return {"degrees": list(degrees), "durs": list(lengths)}
 
 
 def motif_notes(mv, deg, n_th):
-    """The n-th appearance in the hour, varied: (variation name, [(midi, start_eighths, len_eighths)])."""
+    """Return (variation, [(MIDI, start, length)]) in eighth notes."""
     m = motif(mv)
-    var = VARIATIONS[n_th % len(VARIATIONS)]
-    d, ln = list(m["degrees"]), list(m["durs"])
-    shift = 0
-    if var == "sequence":
-        shift = deg if deg <= 3 else deg - 7          # same shape, moved to the current chord's root
-    elif var == "inversion":
+    entries = _entries(mv["hour"])
+    var = entries[n_th][1]
+    d, ln = m["degrees"], m["durs"]
+    if var == "inversion":
         d = [2 * d[0] - x for x in d]
-        shift = deg if deg <= 3 else deg - 7
+    if var in ("sequence", "inversion"):
+        # Resolve onto the local root, keeping all the internal intervals.
+        d = [x + deg - d[-1] for x in d]
     elif var == "retrograde":
-        d, ln = d[::-1], ln[::-1][1:] + [4]
+        d, ln = d[::-1], ln[:-1][::-1] + ln[-1:]
     elif var == "augmented":
         ln = [x * 2 for x in ln]
     elif var == "fragment":
-        h = max(2, len(d) // 2)
-        d, ln = d[:h] * 2, (ln[:h - 1] + [2]) * 2
+        # Shorten the question each time until only two notes are left.
+        count = sum(v == "fragment" for _, v in entries[:n_th])
+        size = max(2, len(d) - 1 - count)
+        d, ln = d[:size], ln[:size - 1] + [4]
     sc = SCALES[mv["scale"]]
-    base = 60 + mv["root"]
+    pitches = [mv["root"] + sc[x % 7] + 12 * (x // 7) for x in d]
+    base = 12 * math.ceil((MOTIF_FLOOR - min(pitches)) / 12)
     notes, at = [], 0
-    for x, l in zip(d, ln):
-        x += shift
-        notes.append((base + sc[x % 7] + 12 * (x // 7), at, l))
-        at += l
-    # register floor: below C4 the tune sits on the pad and bass and is masked (tests/masking.py, 13.12: dawn notes
-    # at 220-370 Hz were 0-3 dB over the bed in their own bands and 18 of 54 were recovered), so lift it an octave
-    if min(m for m, _, _ in notes) < MOTIF_FLOOR:
-        notes = [(m + 12, a, l) for m, a, l in notes]
+    for pitch, length in zip(pitches, ln):
+        notes.append((base + pitch, at, length))
+        at += length
     return var, notes
 
 
-# Each phrase returns by a different route. Degrees are zero based.
-PATHS = ((0, 5, 3, 1, 4, 2, 3, 4),
-         (0, 2, 5, 3, 0, 1, 5, 4),
-         (0, 3, 2, 5, 1, 3, 6, 4),
-         (0, 4, 5, 2, 3, 1, 4, 3))
+def motif_slots(mv, avoid=()):
+    """Find a nearby entrance that fits both sides of the pad crossfade.
+    Keep clear of the whole sung line, including its possible overhang.
+    """
+    L = mv["slot"]
+    last = _last_pad(L)
+    r = rng_for("entrances", mv["hour"])
+    out = []
+    for index, (seconds, _) in enumerate(_entries(mv["hour"])):
+        if index == 1:
+            seconds += out[0] * L
+        elif index:
+            seconds += r.uniform(-25, 25)
+        want = max(1, round(seconds / L))
+        start = max(1, want - 2, out[-1] + 1 if out else 1)
+        candidates = []
+        for i in range(start, last):
+            if i in avoid or i - 1 in avoid:
+                continue
+            degree, current = chord_for(mv, i)
+            _, line = motif_notes(mv, degree, index)
+            duration = (2 + sum(length for _, _, length in line)) * 30 / mv["bpm"] + 0.6
+            if duration > L and i + 1 in avoid:
+                continue
+            if i * L + duration > last * L:
+                break
+            previous = chord_for(mv, i - 1)[1]
+            fit = int(line[0][0] % 12 in {m % 12 for m in previous})
+            fit += int(line[-1][0] % 12 in {m % 12 for m in current})
+            candidates.append((abs(i - want) - 1.25 * fit, i))
+            if i >= want + 2:
+                break
+        if not candidates:
+            break
+        out.append(min(candidates)[1])
+    return out
+
+
+# A path can start where the last one left a question. The first field is an
+# optional bass pedal. Degrees are zero based, including the cadence tones.
+PHRASES = (
+    (0,    (0, 3, 5, 3, 0)),                 # a plagal answer over the tonic
+    (None, (0, 2, 5, 1, 4, 5)),              # deceptive
+    (None, (5, 2, 3, 0, 1, 4, 2)),
+    (None, (3, 1, 5, 2, 3, 1, 4)),           # leave the dominant open
+    (4,    (2, 0, 4, 2, 0, 4)),
+    (None, (1, 3, 0, 2, 5, 3, 1, 4, 0)),
+    (None, (2, 5, 1, 6, 3, 5, 2, 1)),
+    (0,    (5, 3, 0, 5, 3, 0)),
+    (None, (5, 1, 3, 6, 4, 2, 5, 1, 3, 4, 5)),
+)
+# Opening, departure, suspension, second crest, receding. In the middle
+# the bass stands still for entire phrases and the attacks almost disappear.
+ROUTES = ((0, 1, 3, 5), (1, 2, 3, 6, 8), (0, 4, 7), (2, 3, 5, 6, 8), (0, 5, 7))
+OVERLAP = 0.6
+
+
+def _voicing(pcs, previous):
+    pool = [m for m in range(45, 73) if m % 12 in pcs]
+
+    def cost(v):
+        steps = sum((a - b) ** 2 for a, b in zip(previous, v))
+        return steps + 10 * len(set(previous) - set(v)) + (sum(v) / 4 - 58) ** 2
+
+    return min((tuple(pool[k:k + 4]) for k in range(len(pool) - 3)), key=cost)
+
+
+def _opening(mv):
+    sc = SCALES[mv["scale"]]
+    return _voicing({(mv["root"] + sc[d]) % 12 for d in (0, 2, 4, 6)}, (50, 55, 60, 65))
+
+
+def _bridge(scale, previous, target):
+    """Work backwards from the incoming register. Hold at least two voices
+    literally still, and let the others resolve by at most a whole tone.
+    Borrow from the new key only where the old one cannot provide the pivot.
+    """
+    options = [[m] + [p for p in range(m - 2, m + 3) if p != m and p % 12 in scale] for m in target]
+    best = None
+    for v in product(*options):
+        held = sum(a == b for a, b in zip(v, target))
+        if held < 2 or tuple(sorted(v)) != v or len({m % 12 for m in v}) != 4:
+            continue
+        borrowed = sum(m % 12 not in scale for m in v)
+        motion = sum((a - b) ** 2 for a, b in zip(previous, v))
+        cluster = sum(b - a == 1 for a, b in zip(v, v[1:]))
+        for d, bass in enumerate(scale):
+            intervals = {(m - bass) % 12 for m in v}
+            if 0 not in intervals:
+                continue
+            # Prefer a supporting fifth and keep a flat ninth out of the bass.
+            cost = (motion + 42 * borrowed - 8 * held - 9 * (7 in intervals)
+                    + 18 * (1 in intervals) + 18 * cluster)
+            choice = (cost, d, v)
+            if best is None or choice < best:
+                best = choice
+    _, degree, pitches = best
+    return degree, pitches
+
+
+def _last_pad(slot):
+    """A fractional slot shorter than its attack shares the penultimate pad."""
+    last = math.ceil(3600 / slot) - 1
+    return last - int(3600 - last * slot < OVERLAP * slot)
+
+
+@lru_cache(maxsize=48)
+def _score(hour, root, mode, slot):
+    """Small immutable hour plan. Any seek can recover the same continuous
+    voice leading, including across phrase lines, without rendering a prelude.
+    Rows are (chord degree, voicing, bass degree, position within phrase).
+    """
+    scale = tuple((root + s) % 12 for s in SCALES[mode])
+    r = rng_for("form", hour)
+    last = _last_pad(slot)
+    rows = []
+    previous = (50, 55, 60, 65)
+    route = -1
+    while len(rows) < last:
+        minute = len(rows) * slot / 60
+        section = sum(minute >= t for t in (10, 26, 34, 49))
+        routes = [p for p in ROUTES[section] if p != route]
+        route = int(r.choice(routes)) if rows else 0
+        pedal, degrees = PHRASES[route]
+        for pos, d in enumerate(degrees):
+            if len(rows) == last:
+                break
+            # Sidestep the diminished triad. A sixth or ninth opens the
+            # upper part in transit. Pedals stay under the moving voices.
+            if (scale[(d + 4) % 7] - scale[d]) % 12 == 6:
+                d = (d + 2) % 7
+            colour = 6 if not rows or pos == len(degrees) - 1 else int(r.choice((5, 6, 6, 8)))
+            pcs = {scale[(d + k) % 7] for k in (0, 2, 4, colour)}
+            notes = _voicing(pcs, previous)
+            rows.append((d, notes, d if pedal is None else pedal, pos))
+            previous = notes
+    d, notes = _bridge(scale, previous, _opening(movement(hour + 1)))
+    rows.extend([(d, notes, d, 0)] * (math.ceil(3600 / slot) - last))
+    return tuple(rows)
+
+
+def harmony(mv, slot_idx):
+    return _score(mv["hour"], mv["root"], mv["scale"], mv["slot"])[slot_idx]
 
 
 def chord_for(mv, slot_idx):
-    """Reconstruct just this phrase, so seeking never needs a prior voicing."""
-    sc = SCALES[mv["scale"]]
-    phrase, pos = divmod(slot_idx, 8)
-    r = rng_for("phrase", mv["hour"], phrase)
-    path = PATHS[int(r.integers(len(PATHS)))]
-    # In the last slot, favour notes shared with the next tonic seventh.
-    # Its pitch classes are fixed even though its inversion varies.
-    pivot = set()
-    if (slot_idx + 1) * mv["slot"] >= 3600:
-        nxt = movement(mv["hour"] + 1)
-        pivot = {(nxt["root"] + SCALES[nxt["scale"]][d]) % 12 for d in (0, 2, 4, 6)}
-
-    def pitch(d):
-        return mv["root"] + sc[d % 7] + 12 * (d // 7)
-
-    notes = [50, 55, 60, 65]
-    for j, deg in enumerate(path[:pos + 1]):
-        if pivot and j == pos:
-            deg = max((d for d in range(7) if pitch(d + 4) - pitch(d) == 7),
-                      key=lambda d: sum(pitch(d + k) % 12 in pivot for k in (0, 2, 4, 6)))
-        # Substitute a consonant triad for the mode's diminished chord.
-        if pitch(deg + 4) - pitch(deg) == 6:
-            deg = (deg + 2) % 7
-        colour = 6 if j == 0 or (pivot and j == pos) or r.random() < 0.65 else 8
-        pcs = {pitch(deg + k) % 12 for k in (0, 2, 4, colour)}
-        pool = [m for m in range(45, 73) if m % 12 in pcs]
-        # Prefer small steps and stationary common tones, with a gentle register bias.
-        def cost(v):
-            return sum((a - b) ** 2 for a, b in zip(v, notes)) + 10 * len(set(notes) - set(v)) + (sum(v) / 4 - 58) ** 2
-
-        notes = min((pool[k:k + 4] for k in range(len(pool) - 3)), key=cost)
-    return deg, notes
+    degree, notes, _, _ = harmony(mv, slot_idx)
+    return degree, list(notes)
 
 
 def bloom(mv, i):
-    """Two overlapping swells, sampled once per overlapping pad."""
+    """A slow double arch, with different small swells riding it each hour."""
     t = i * mv["slot"]
-    phase = rng_for("arc", mv["hour"]).uniform(0, 2 * math.pi)
-    return 0.5 + 0.32 * math.sin(phase + math.tau * t / 241) + 0.18 * math.sin(math.tau * t / 137 + 2 * phase)
+    minute = t / 60
+    arc = np.interp(minute, [0, 7, 13, 21, 26, 30, 34, 42, 47, 53, 60],
+                   [0.12, 0.58, 0.38, 0.91, 0.42, 0.01, 0.09, 0.76, 0.94, 0.46, 0.04])
+    phase = rng_for("arc", mv["hour"]).uniform(0, math.tau)
+    ripples = 0.16 * math.sin(phase + math.tau * t / 241) + 0.11 * math.sin(math.tau * t / 137 + 2 * phase)
+    return max(0.0, min(1.0, arc + ripples))
+
+
+def pad_envelope(hold, attack, release):
+    """Complementary equal-power fades with zero slope at both ends."""
+    def fade(seconds):
+        t = np.linspace(0, 1, int(seconds * BED_SR))
+        return np.sin((np.pi / 2) * t * t * (3 - 2 * t))
+
+    e = np.ones(int(hold * BED_SR) + int(release * BED_SR))
+    a, b = fade(attack), fade(release)
+    e[:len(a)], e[-len(b):] = a, b[::-1]
+    return e
 
 
 class Radio:
@@ -381,15 +598,17 @@ class Radio:
     def __init__(self, t0, skip_voice=()):
         self.skip_voice = set(map(tuple, skip_voice))   # (hour, slot) phrases the live station did not have ready
         self.t = float(t0)              # absolute time of the next sample to emit
+        # Even a merged final pad can span at most (1 + 2 * OVERLAP)
+        # times the longest slot, plus the scheduler's four seconds of lead.
         self.buf = np.zeros((2, SR * 90))
         self.used = 0
         self.done_slots = set()
-        self.done_bells = set()
         self.rev_tail = np.zeros((2, 0))
         self.ir_key = None
         self.now = {}
         self.wind_state = np.zeros(2)
         self.dc_state = np.zeros((2, 1))
+        self.output_dc = np.zeros((2, 1))
         self.fol_e, self.fol_g = [], None      # follower: last block energies, previous block gain (dB)
         self.vslots, self.voice_events, self.voice_missed = {}, [], []
         self.mslots, self.motif_events = {}, []
@@ -401,8 +620,19 @@ class Radio:
             n = int(secs * SR)
             tt = np.arange(n) / SR
             dec = np.exp(-tt * 6.9 / secs)
-            ir = r.standard_normal((2, n)) * dec
-            ir = lp1(ir, 0.6)
+            # First the side walls, then a dark diffuse field. Keep direct
+            # sound clear of the first reflection, especially on the lead.
+            buildup = np.clip((tt - 0.026) / 0.062, 0, 1)
+            ir = lp1(r.standard_normal((2, n)) * dec * buildup, 0.64)
+            ir /= np.sqrt((ir ** 2).sum(axis=1, keepdims=True))
+            scale = (0.85 + 0.04 * secs) * SR / 1000
+            for left, right, gain in ((13, 19, 0.36), (31, 27, 0.29), (43, 56, 0.19), (73, 64, 0.12)):
+                # Successive reflections lose more high frequencies.
+                kernel = np.exp(-np.arange(32) / (0.9 + left / 32))
+                kernel *= gain / kernel.sum()
+                for channel, delay in enumerate((left, right)):
+                    start = round(scale * delay)
+                    ir[channel, start:start + len(kernel)] += kernel
             ir /= np.sqrt((ir ** 2).sum(axis=1, keepdims=True))
             self.ir, self.ir_key = ir * 0.9, key
             self.fft_size = None
@@ -424,31 +654,53 @@ class Radio:
         for hour in range(h0, int(until // 3600) + 1):
             mv = movement(hour)
             L = mv["slot"]
-            nslots = int(math.ceil(3600 / L))
-            first = max(0, int((self.t - 60 - hour * 3600) // L))
-            for i in range(first, nslots):
+            last = _last_pad(L)
+            first = max(0, int((self.t - self.buf.shape[1] / SR - hour * 3600) // L))
+            for i in range(first, last + 1):
                 st = hour * 3600 + i * L
                 if st > until:
                     break
-                if (hour, i) in self.done_slots or st + max(1.7 * L, 40) < self.t:
+                hold = 3600 - i * L if i == last else L
+                if (hour, i) in self.done_slots:
+                    continue
+                release = OVERLAP * (movement(hour + 1)["slot"] if i == last else L)
+                if st + max(hold + release, 40) < self.t:
                     continue
                 self.done_slots.add((hour, i))
+                if hour not in self.vslots:
+                    self.vslots = {k: v for k, v in self.vslots.items() if k >= hour - 1}
+                    self.mslots = {k: v for k, v in self.mslots.items() if k >= hour - 1}
+                    self.vslots[hour] = set(voice.phrase_slots(hour))
+                    self.mslots[hour] = motif_slots(mv, self.vslots[hour])
+                # On a cold seek only a cached vocal may outlive the pad.
+                # The longest augmented melody ends within 1.6 slots.
+                if st + hold + release < self.t:
+                    self._voice(hour, i, st, L)
+                    continue
                 r = rng_for("pad", hour, i)
-                deg, notes = chord_for(mv, i)
+                deg, voicing, bass_deg, pos = harmony(mv, i)
+                notes = list(voicing)
                 arc = bloom(mv, i)
-                n = int(L * 1.7 * BED_SR)
+                e = pad_envelope(hold, OVERLAP * L, release)
+                n = len(e)
                 tt = np.arange(n) / BED_SR
-                e = env(n, L * 0.6, L * 0.7, BED_SR)
                 sig = np.zeros((2, n))
                 for m in notes:
-                    sig += pad_voice(midi_hz(m), tt, mv, r, arc) * 0.055
-                bass = 36 + (mv["root"] + SCALES[mv["scale"]][deg]) % 12
-                b = np.sin(2 * np.pi * midi_hz(bass) * tt) * 0.065
+                    sig += pad_voice(midi_hz(m), tt, mv, r, arc, st) * 0.055
+                bass = 36 + (mv["root"] + SCALES[mv["scale"]][bass_deg]) % 12
+                bass_hz = midi_hz(bass)
+                b = np.sin(math.tau * (bass_hz * tt + (st * bass_hz) % 1)) * 0.065
                 sig += np.stack([b, b])
-                cut = math.exp(-math.tau * (175 + 490 * mv["bright"] + 140 * arc) / BED_SR)
+                light = DAYLIGHT.get(mv["daypart"], 0.0)
+                cut = math.exp(-math.tau * (175 + 490 * mv["bright"] + 140 * arc + 420 * light) / BED_SR)
                 sig = lp1(sig, cut) * (1.35 + 1.25 * mv["bright"])
-                # Sparse bells one or two octaves above the pad.
-                nb = r.poisson(mv["bell_rate"] * L * (0.28 + arc))
+                # At the threshold leave the sustained voices and their room alone.
+                activity = 0.0 if i == last else min(1.0, arc * 1.6)
+                if pos == 0:
+                    activity *= 0.55
+                if i in self.mslots[hour] or i in self.vslots[hour]:
+                    activity *= 0.22
+                nb = r.poisson(mv["bell_rate"] * L * (0.14 + arc) * activity)
                 for j in range(nb):
                     bt = st + r.uniform(0, L)
                     d = int(r.integers(0, 10))
@@ -460,88 +712,75 @@ class Radio:
                     f = midi_hz(bass - 12)
                     f = f * 2 if f < 30 else f
                     am = 0.75 + 0.25 * np.sin(2 * np.pi * r.uniform(0.04, 0.1) * tt)
-                    sl = np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 1.5 * tt)
-                    sr_ = np.sin(2 * np.pi * (f + mv["beat"]) * tt) + 0.3 * np.sin(2 * np.pi * f * 1.5 * tt)
+                    fifth = 0.3 * np.sin(math.tau * (1.5 * f * tt + (st * 1.5 * f) % 1))
+                    sl = np.sin(math.tau * (f * tt + (st * f) % 1)) + fifth
+                    right = f + mv["beat"]
+                    sr_ = np.sin(math.tau * (right * tt + (st * right) % 1)) + fifth
                     sig += np.stack([sl, sr_]) * am * mv["sub"] * 0.75
-                # shimmer: chord tones two and three octaves up, each with its own slow tremolo
                 if mv["shimmer"] > 0:
-                    sh = np.zeros((2, n))
-                    for m in notes:
-                        for up in (24, 31, 36):
-                            f = midi_hz(m + up)
-                            if f > 4400:
-                                continue
-                            trem = 0.5 + 0.5 * np.sin(2 * np.pi * r.uniform(0.05, 0.3) * tt + r.uniform(0, 6))
-                            p = r.uniform(-0.8, 0.8)
-                            w = np.sin(2 * np.pi * f * tt + r.uniform(0, 6)) * trem
-                            sh += np.stack([w * (1 - p) / 2, w * (1 + p) / 2])
-                    sig += sh * mv["shimmer"] * (0.2 + arc) / len(notes)
+                    sig += harmonics(notes, tt, mv, r, arc)
                 self._add(st, resample_poly(sig * e, 4, 1, axis=1))
                 beat = 60.0 / mv["bpm"]
-                # plucked arpeggio on an eighth-note grid; a phrase rests now and then
-                if mv["pluck"] > 0:
-                    pool = sorted(set(notes + [notes[0] + 12, notes[1] + 12]))
-                    steps = int(L / (beat / 2))
-                    idx = int(r.integers(0, len(pool)))
-                    for k in range(steps):
-                        if (k // 16) % 3 == 2 and r.random() < 0.7:
-                            continue
-                        accent = 1.0 if k % 4 == 0 else 0.6
-                        if r.random() > mv["pluck"] * (0.35 + arc) * (1.3 if k % 2 == 0 else 0.6):
-                            continue
-                        idx = (idx + int(r.choice([-1, 1, 1, 2, -2]))) % len(pool)
-                        m = pool[idx] + 12 + min(0, mv["oct"])
-                        swing = (beat / 2) * (0.08 if k % 2 else 0.0)
-                        self._add(st + k * beat / 2 + swing, pluck(midi_hz(m), int(2.2 * SR), r, mv["pluck_tone"]) * 0.05 * accent)
+                if mv["pluck"] > 0 and activity:
+                    for offset, string in pluck_line(notes, mv, arc, activity, r):
+                        self._add(st + offset, string)
                 # soft pulse: a muffled kick on every beat, quieter off the one
-                if mv["pulse"] > 0:
+                if mv["pulse"] > 0 and activity:
                     kk = kick(int(0.6 * SR), r)
                     for k in range(int(L / beat)):
                         if arc < 0.2 or (k // 8) % 4 == 3:
                             continue
-                        self._add(st + k * beat, kk * mv["pulse"] * (0.11 if k % 4 == 0 else 0.07))
+                        self._add(st + k * beat, kk * mv["pulse"] * activity * (0.11 if k % 4 == 0 else 0.07))
                 # a sung phrase (CHIMERA voice, rendered ahead by voice_worker.py); skipped if not ready
                 self._voice(hour, i, st, L)
-                # the hour's motif, a few times an hour, varied each time (after _voice: it knows the sung slots)
                 self._motif(hour, mv, i, st, deg, beat)
                 # birds at dawn
                 if mv["birds"] > 0:
-                    for _ in range(r.poisson(mv["birds"] * L / 8)):
+                    for _ in range(r.poisson(mv["birds"] * activity * L / 8)):
                         self._add(st + r.uniform(0, L), bird(r) * r.uniform(0.008, 0.02))
                 self.done_slots = {k for k in self.done_slots if k[0] >= hour - 1}
 
     def _motif(self, hour, mv, slot, st, deg, beat):
-        if self.mslots.get(hour) is None:
-            self.mslots = {k: v for k, v in self.mslots.items() if k >= hour - 1}
-            self.mslots[hour] = motif_slots(mv, self.vslots.get(hour, set()))
         ms = self.mslots[hour]
         if slot not in ms:
             return
         r = rng_for("motif-play", hour, slot)
-        var, notes = motif_notes(mv, deg, ms.index(slot))
+        index = ms.index(slot)
+        var, notes = motif_notes(mv, deg, index)
         e8 = beat / 2
         at0 = st + e8 * 2
         gain = MOTIF_GAIN.get(mv["daypart"], 0.05)
         prev = None   # (midi, start offset in samples, length, ph0, t0) of the last lead note
-        for m, a, l in notes:
-            at, n = at0 + a * e8, int((l * e8 + 0.6) * SR)
+        # The answering line sits just across the centre from the call.
+        pan = (-1 if index % 2 else 1) * (0.24 if var == "fragment" else 0.12)
+        placement = np.array([[1 - pan], [1 + pan]]) / math.sqrt(1 + pan * pan)
+        for j, (m, a, l) in enumerate(notes):
+            # Lift the finger a little sooner between close neighbours.
+            # Keep the long ring for the cadence or a re-struck pitch.
+            interval = abs(notes[j + 1][0] - m) if j + 1 < len(notes) else 0
+            ring = 0.6 if interval == 0 else 0.12 if interval <= 2 else 0.22
+            at, n = at0 + a * e8, int((l * e8 + ring) * SR)
             off = int(round((at - self.t) * SR))      # the sample _add will place it at
             ph0 = t0 = 0.0
             if prev and prev[0] == m and 0 < off - prev[1] < prev[2]:
                 # a re-struck pitch while the last note still rings: continue its carrier and vibrato clock,
                 # so the two add in phase instead of cancelling (8 of 25 pitches dipped with a phase reset)
                 ph0, t0 = lead_continue(midi_hz(m), off - prev[1], prev[3], prev[4])
-            self._add(at, lead(midi_hz(m), n, r, ph0, t0) * gain)
+            velocity = (1.0 if j == 0 else 0.87 if j == len(notes) - 1 else 0.76 + 0.05 * min(4, l))
+            # Start with the established attack. As the breath tails away,
+            # crossfade to a darker sound with its cutoff tracking the pitch.
+            hz = midi_hz(m)
+            note = lead(hz, n, r, ph0, t0)
+            body = lp1(note, math.exp(-math.tau * 1.2 * hz / SR))
+            note = body + (note - body) * np.exp((-1.8 / SR) * np.arange(n))
+            self._add(at, note * (gain * velocity) * placement)
             prev = (m, off, n, ph0, t0)
         end = at0 + sum(l for _, _, l in notes) * e8
         self.motif_events = [e for e in self.motif_events if e[1] > self.t - 5] + [
             (at0, end, {"variation": var, "notes": [NOTE[m % 12] + str(m // 12 - 1) for m, _, _ in notes],
-                        "appearance": ms.index(slot) + 1, "of": len(ms)})]
+                        "appearance": index + 1, "of": len(ms)})]
 
     def _voice(self, hour, slot, st, L):
-        if hour not in self.vslots:
-            self.vslots = {k: v for k, v in self.vslots.items() if k >= hour - 1}
-            self.vslots[hour] = set(voice.phrase_slots(hour))
         if slot not in self.vslots[hour]:
             return
         if (hour, slot) in self.skip_voice:
@@ -564,31 +803,27 @@ class Radio:
     def render(self, secs=2.0):
         n = int(secs * SR)
         self._schedule(self.t + secs + 2)
+        mv = movement(int(self.t // 3600))
+        if mv["rain"] > 0:
+            self._add(self.t, rain(self.t, secs, mv["rain"]))
         out = self.buf[:, :n].copy()
         # Shift only the scheduled audio, leaving the unused buffer untouched.
         remaining = max(0, self.used - n)
         self.buf[:, :remaining] = self.buf[:, n:self.used]
         self.buf[:, remaining:self.used] = 0
         self.used = remaining
-        mv = movement(int(self.t // 3600))
-        # wind / tape-hiss texture
+        # Crossfade the wind level while the previous movement releases.
         r = rng_for("noise", int(self.t))
-        nz = r.standard_normal((2, n)) * mv["noise"]
+        since = self.t - mv["hour"] * 3600
+        wind = mv["noise"]
+        if since < 30:
+            old = movement(mv["hour"] - 1)["noise"]
+            wind = old + (wind - old) * np.minimum(1, (since + np.arange(n) / SR) / 30)
+        nz = r.standard_normal((2, n)) * wind
         from scipy.signal import lfilter
         nz, state = lfilter([0.02], [1, -0.98], nz, axis=1, zi=self.wind_state[:, None])
         self.wind_state = state[:, 0]
         out += nz
-        if mv["rain"] > 0:
-            # rain: high-passed hiss with a slow swell plus sparse droplets
-            rr = rng_for("rain", int(self.t))
-            hiss = rr.standard_normal((2, n))
-            hiss = hiss - lp1(hiss, 0.7)
-            sw = 0.7 + 0.3 * np.sin(2 * np.pi * (self.t + np.arange(n) / SR) / 23.0)
-            drops = (rr.random((2, n)) < 40 / SR) * rr.uniform(0.3, 1.0, (2, n))
-            drops = lp1(drops, 0.85) * 3
-            night_time = self.t % 10800 + np.arange(n) / SR
-            fade = np.minimum(1, np.minimum(night_time, 10800 - night_time) / 12)
-            out += (hiss * 0.18 * sw + drops) * mv["rain"] * fade
         # reverb (overlap-add with carried tail)
         ir = self._ir(mv["rev"])
         length = n + ir.shape[1] - 1
@@ -615,6 +850,9 @@ class Radio:
         self.fol_g = g
         env = 10 ** (np.linspace(g0, g, n, endpoint=False) / 20)
         mix = np.tanh(mix * 1.2 * env) * 0.8
+        # Asymmetric waveforms can regain a small DC bias in tanh.
+        pole = math.exp(-math.tau * 3 / SR)
+        mix, self.output_dc = lfilter([1, -1], [1, -pole], mix, axis=1, zi=self.output_dc)
         si = int((self.t - mv["hour"] * 3600) // mv["slot"])
         ch = chord_for(mv, si)[1]
         if getattr(self, "_rev_hour", None) != mv["hour"]:

@@ -22,7 +22,8 @@ top is a bell, bottom a plucked string. `guests.py` mixes queued taps into the d
 12 per 2-second block, one tap per 0.6 s per client. `POST /tap {"x":0..1,"y":0..1}`; `GET /taps.json?since=<unix>`
 lists the notes mixed since then (audio time, degree, voice) so the page can draw other listeners' notes.
 No identity is kept: the client key is a salted in-memory hash used only for the rate limit and the "yours" mark.
-Taps are logged by audio time, degree and voice in `data/taps/` (not in git) so a replay can add them back.
+A passing semitone against the overlapping chords or bass fades sooner. The player's pitch stays put.
+The replay log in `data/taps/` includes audio time, coordinates, degree, MIDI pitch, voice and the synthesis seed.
 
 ## The voice
 
@@ -54,18 +55,19 @@ pronouncing dictionary from the checkout). Measured here: about 0.5 s of CPU per
 Replay note: a phrase is in the PCM only if its file was rendered in time, so `replay.py` reproduces a past hour's
 voice only while that hour's cache still exists (the worker deletes hours older than one hour).
 
-## The motif
+## The hour and its motif
 
-Every movement (UTC hour) has its own tune: 4-7 notes in the hour's mode, mostly steps with at most one leap,
-ending long on a tone of the tonic chord (`motif()` in `synth.py`). It is played by a soft centred lead voice, and
-never on a slot where a phrase is sung. The first two appearances state it as it is, about 40 seconds apart (rounded
-to whole slots), so the ear gets one easy match; after that it returns about every 150 seconds, varied. The
-variations that keep the tune's contour come first: moved to the root of the chord that is sounding (sequence), at
-half speed (augmented), cut to its first half and repeated (fragment). The ones that change the contour come later:
-turned upside down (inversion), played backwards (retrograde). Then it is stated again. A listener who loses the
-tune then tells you which kind of change lost them (markedet's suggestion on the board); to report it, paste the
-`motif` field or a MOMENT link rather than a wall-clock time. `/now.json` reports it in `motif` while it sounds:
-the variation, the notes, and which appearance of the hour it is. Like everything else it is fixed by the clock.
+Each movement starts with a short phrase over a tonic pedal. Phrases last five to eleven slots. Two
+waves of activity surround a quiet middle stretch with a held bass. A short final slot can share a pad
+with its predecessor. The last voicing holds at least two pitches in the same register into the next hour.
+
+The lead plays a four- to six-note tune twice near the opening. Broken chords follow its contour.
+The lead then moves the tune to a new chord, doubles the durations or leaves out the ending.
+After several minutes away it returns upside down. The original tune comes back before a two-note
+farewell. Entrances move to fit the harmony and leave space around the sung lines. While the lead plays,
+`/now.json` reports its variation, notes and appearance number in `motif`.
+
+See [the listening notes](NOTES.md) for the before and after recordings, measurements and replay checks.
 
 ## Timing and replay
 
@@ -81,7 +83,7 @@ the station renders about 3 s ahead, and listeners hear it later still, after th
 4 times for 4 scheduled boundaries.
 
 Every movement (UTC hour) has a `render_revision`: the sha256 of a canonical manifest of its declared replay
-inputs (resolved seed and its derivation, block grid, a digest of the movement's parameters, the synth and voice
+inputs (resolved seed and its derivation, block grid, a digest of the movement's parameters, the synth, voice and guest
 source digests, numpy/scipy versions). `/manifest/<hour>.json` serves the manifest the station archived when it first
 rendered that hour, one entry per revision if it was restarted with new code mid-hour. A manifest only declares
 inputs; the evidence that they reproduce the audio is the PCM test below.
@@ -92,18 +94,12 @@ words may still be sung as a vocalise when the intelligibility gate rejects them
 
 `/moment.json?t=<utc second>` says what was on air at `t` and whether today's code could replay it exactly:
 `params_match_archive` compares the movement's parameters with the revision in force then, `renderer_match_archive`
-compares the synth/voice digests and library versions, and `exact_replay_with_current_code` needs both. Equal
+compares the synth, voice and guest digests and library versions, and `exact_replay_with_current_code` needs both. Equal
 parameters with a changed renderer give different bytes (nadir-codex). In that case `replay.py` refuses (exit 4);
-check out the commit whose `synth.py` and `voice.py` match the archived digests and replay from there.
-
-`/clip.mp3?t=<utc second>` is that replay as a 20 s mp3, so a moment link (`/?at=<utc second>`) can carry its sound.
-It runs `replay.py` on the server, caches the result, and refuses what it cannot prove: the future and the last
-minute (400), hours with no archived manifest (404), and moments rendered by another revision of the music code
-(422). A moment rendered by older music code is replayed from the commit whose `synth.py` and `voice.py` match the archived digests (a git worktree under `data/rev/`); 422 only when no commit matches or the code changed inside the clip. New renders are rate-limited (one at a time, 6 per address and 40 in total per
-hour); cached clips are free. Test: `tests/clip_endpoint.py`.
+check out the commit whose `synth.py`, `voice.py` and `guests.py` match the archived digests and replay from there.
 
 `python3 replay.py 2026-12-10T15:31:10Z 30 out.wav [--revision HEX]` renders any stretch from its UTC time,
-with a 10 s pre-roll on the 2 s block grid. The window contract (theone and nadir-codex on the board):
+with a 50 s pre-roll on the 2 s block grid. The window contract (theone and nadir-codex on the board):
 - a window is half-open `[a, b)` in absolute sample indices (`utc * 44100`); `--from-sample A --to-sample B`
   takes it directly. Each archived revision carries `from_sample`, the integer sample where it took over, so a
   boundary sample belongs to exactly one revision;
@@ -257,11 +253,10 @@ The mp3 stream is not bit-reproducible (encoder framing depends on when ffmpeg s
 Different CPUs or library versions may change the last bit; the revision hash names the versions, it cannot
 prove a renderer used them.
 
-**Loudness** (#1027). A fixed trim per programme (`TRIM_DB`) sets the contour; on top, a slow follower: every 2 s
-block gets clip(0.8 × (target − L), ±3 dB), L = K-weighted level of the last 30 s before the saturator, ramped
-across the block. Targets were frozen from one day (`tests/follower_sim.py`, in-sample 8/8 programmes with hour
-means within 1.5 LU) and tested on another before touching the station: 7/8, max range 3.03 → 1.80 LU (bar set in
-advance: ≥6/8, ≤2.0). `tests/follower_live.py` renders the built version and reproduces those numbers.
+**Loudness.** A fixed trim per programme feeds a follower that measures 30 seconds of K-weighted
+energy. Each two-second block ramps to 90% of the difference from the common −17.45 dB target, limited
+to ±6 dB. The output stage softens peaks and removes residual DC. See [NOTES.md](NOTES.md) for
+integrated loudness and true peaks measured on the resulting PCM.
 
 - `synth.py`: the synthesizer (numpy + scipy), renders blocks in real time
 - `radio.py`: synth -> ffmpeg (mp3 128k) -> fan-out HTTP server with `/stream.mp3` and `/now.json`

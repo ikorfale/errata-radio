@@ -12,7 +12,7 @@ import collections, hashlib, json, math, os, secrets, threading, time
 
 import numpy as np
 
-from synth import SR, SCALES, bell, pluck, movement, midi_hz, rng_for
+from synth import SR, SCALES, OVERLAP, bell, harmony, pluck, movement, midi_hz, rng_for
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGDIR = os.environ.get("RADIO_TAPS", os.path.join(HERE, "data", "taps"))
@@ -68,16 +68,49 @@ def note_for(x, y, hour):
     return d, m, voice
 
 
+def _damping(m, mv, at):
+    """Let passing semitones die away sooner, without retuning the player's note."""
+    def rub(score, slot):
+        _, notes, bass_degree, _ = harmony(score, slot)
+        bass = score["root"] + SCALES[score["scale"]][bass_degree]
+        intervals = {(m - p) % 12 for p in (*notes, bass)}
+        return float(0 not in intervals and (1 in intervals or 11 in intervals))
+
+    slot, age = divmod(at - mv["hour"] * 3600, mv["slot"])
+    i = int(slot)
+    # Follow the incoming pad's share of the crossfade power, including the
+    # change of mode at the hour while the last chord is still sounding.
+    attack = OVERLAP * mv["slot"]
+    current = rub(mv, i)
+    if age >= attack:
+        return current
+    prev = mv if i else movement(mv["hour"] - 1)
+    previous = rub(prev, i - 1 if i else math.ceil(3600 / prev["slot"]) - 1)
+    t = age / attack
+    weight = math.sin(math.pi * 0.5 * t * t * (3 - 2 * t)) ** 2
+    return previous + weight * (current - previous)
+
+
 def render_note(m, voice, x, y, key):
     r = rng_for("guest", *key)
     hz = midi_hz(m)
+    # The logged seed starts with the quantised audio time in milliseconds.
+    at = key[0] / 1000
+    mv = movement(int(at // 3600))
+    # Meet at the same velocity on the seam between the two instruments.
     if voice == "bell":
-        sig = bell(hz, int(3.5 * SR), r) * (0.55 + 0.45 * (0.5 - y) * 2)
+        sig = bell(hz, int(3.5 * SR), r) * (0.8 + 0.4 * (0.5 - y))
     else:
-        sig = pluck(hz, int(3.0 * SR), r, tone=0.8 + 0.8 * (1 - y)) * 1.6
+        sig = pluck(hz, int(3.0 * SR), r, tone=0.8 + 0.8 * (1 - y)) * (0.8 + 1.2 * (y - 0.5))
     mono = sig.sum(axis=0)
+    damping = _damping(m, mv, at)
+    if damping:
+        mono *= np.exp((-1.4 * damping / SR) * np.arange(mono.size))
+    # Follow some of the pad's daylight lift. Keep pan from adding level
+    # at the outer edges, where the highest bells are played.
     pan = (x - 0.5) * 1.2
-    return np.stack([mono * (1 - pan) / 2, mono * (1 + pan) / 2]) * GAIN
+    gain = GAIN * (0.8 + 0.35 * mv["bright"]) / math.sqrt(1 + pan * pan)
+    return np.stack([mono * (1 - pan) / 2, mono * (1 + pan) / 2]) * gain
 
 
 def drain(radio, block=2.0):
