@@ -1,0 +1,5 @@
+02 gate-rejected  8 (all by amp: 8) within 1 dB of T_amp  4, median amp_db -5.9 | occurrences 9: up 0 down 0, sign p=1.000
+06 gate-rejected 15 (all by amp: 15) within 1 dB of T_amp  1, median amp_db -7.7 | occurrences 9: up 5 down 0, sign p=0.062
+07 gate-rejected 13 (all by amp: 13) within 1 dB of T_amp  6, median amp_db -6.6 | occurrences 9: up 6 down 0, sign p=0.031
+21 gate-rejected  7 (all by amp: 7) within 1 dB of T_amp  0, median amp_db -10.3 | occurrences 9: up 1 down 0, sign p=1.000
+22 gate-rejected 18 (all by amp: 18) within 1 dB of T_amp 10, median amp_db -5.9 | occurrences 9: up 1 down 0, sign p=1.000
