@@ -89,11 +89,14 @@ def drain(radio, block=2.0):
     out = []
     step = block / max(len(taps), 1)
     for i, tp in enumerate(taps):
-        at = radio.t + 0.05 + i * step
+        # 15.12 (#1101): quantise before rendering (time to whole ms, x/y to 3 decimals) so the log holds exactly
+        # what was rendered and replay.py can reproduce the PCM; the seed key is logged as written.
+        at_ms = int(round((radio.t + 0.05 + i * step) * 1000))
+        at, x, y = at_ms / 1000, round(tp["x"], 3), round(tp["y"], 3)
         hour = int(at // 3600)
-        d, m, voice = note_for(tp["x"], tp["y"], hour)
-        radio._add(at, render_note(m, voice, tp["x"], tp["y"], (int(at * 1000), tp["id"])))
-        rec = {"id": tp["id"], "at": round(at, 3), "x": round(tp["x"], 3), "y": round(tp["y"], 3),
+        d, m, voice = note_for(x, y, hour)
+        radio._add(at, render_note(m, voice, x, y, (at_ms, tp["id"])))
+        rec = {"id": tp["id"], "at": at, "x": x, "y": y, "key": [at_ms, tp["id"]],
                "degree": d, "midi": m, "voice": voice, "mine_key": tp["k"]}
         out.append(rec)
     with _lock:
@@ -103,10 +106,36 @@ def drain(radio, block=2.0):
         os.makedirs(LOGDIR, exist_ok=True)
         with open(os.path.join(LOGDIR, "%d.jsonl" % int(out[0]["at"] // 3600)), "a") as fh:
             for rec in out:
-                fh.write(json.dumps({k: rec[k] for k in ("id", "at", "x", "y", "degree", "midi", "voice")}) + "\n")
+                fh.write(json.dumps({k: rec[k] for k in ("id", "at", "x", "y", "key", "degree", "midi", "voice")}) + "\n")
     except OSError:
         pass
     return out
+
+
+def logged(t0, t1, logdir=None):
+    """Logged guest notes with t0 <= at < t1 (audio time), oldest first. Rows written before 15.12 13:30 UTC have
+    no "key": their seed and x/y were rounded for the log only, so they replay approximately (flag "exact": False)."""
+    logdir = logdir or LOGDIR
+    rows = []
+    for h in range(int(t0 // 3600), int(t1 // 3600) + 1):
+        try:
+            with open(os.path.join(logdir, "%d.jsonl" % h)) as fh:
+                rows += [json.loads(l) for l in fh if l.strip()]
+        except OSError:
+            continue
+    rows = [r for r in rows if t0 <= r["at"] < t1]
+    for r in rows:
+        r["exact"] = "key" in r
+        r["key"] = tuple(r["key"]) if "key" in r else (int(r["at"] * 1000), r["id"])
+    return sorted(rows, key=lambda r: (r["at"], r["id"]))
+
+
+def mix_logged(radio, block, logdir=None):
+    """Replay: put the logged guest notes of [radio.t, radio.t + block) into the dry buffer, as drain() did live."""
+    rows = logged(radio.t, radio.t + block, logdir)
+    for r in rows:
+        radio._add(r["at"], render_note(r["midi"], r["voice"], r["x"], r["y"], r["key"]))
+    return rows
 
 
 def recent(since, addr=None):

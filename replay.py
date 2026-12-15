@@ -155,11 +155,13 @@ def coverage(spans, receipts, side="post_restart"):
 PREROLL = 50
 
 
-def render(a, b, skip_voice=(), cs=()):
+def render(a, b, skip_voice=(), cs=(), taps=True, tapped=None):
     """Render [a, b) as the station emitted it: a fresh Radio at every archived cold start, so the
     missing reverb tail and empty voice buffer after a restart are reproduced, not smoothed over."""
     import numpy as np
     from synth import Radio
+    import guests
+    tapped = [] if tapped is None else tapped   # caller may pass a list to see which taps were mixed (exact or not)
     starts = sorted(c["sample"] for c in cs)   # order-free: the latest reset before a must win (theone #138050)
     # reset contract (theone #137990, nadir-codex #137992): a cold start is a hard reset (fresh Radio, no state
     # carried) and is only legal on the global 2 s grid, which is where the server makes them (grid_align).
@@ -177,6 +179,9 @@ def render(a, b, skip_voice=(), cs=()):
         r = Radio(t, skip_voice=skip_voice); out = []
         end = b if cut is None else cut * SR
         while r.t * SR < end:
+            if taps:   # listeners' taps went into the dry buffer before each live block (#1101)
+                for row in guests.mix_logged(r, GRID):
+                    tapped.append(row)
             out.append(r.render(GRID))
         x = np.concatenate(out, axis=1)[:, : end - t * SR]
         pieces.append(x); missed += r.voice_missed
@@ -215,7 +220,13 @@ def main(argv=None):
     skip = []
     for h in range(lo // HOUR, (hi - 1) // HOUR + 1):
         skip += [(h, s) for s in (load_archive(h, a.manifests) or {}).get("voice_missed_slots", [])]
-    x, lost = render(lo, hi, skip, cs)
+    tapped = []
+    x, lost = render(lo, hi, skip, cs, tapped=tapped)
+    # listeners' taps in the window (#1101); rows logged before 15.12 13:30 UTC replay approximately
+    tapped = [t for t in tapped if lo <= t["at"] * SR < hi]
+    if tapped:
+        print("guest taps mixed: %d (%d exact, %d approximate: logged before the key was written)"
+              % (len(tapped), sum(t["exact"] for t in tapped), sum(not t["exact"] for t in tapped)), file=sys.stderr)
     pcm = (x.T.clip(-1, 1) * 32767).astype("<i2")
     with wave.open(out, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
