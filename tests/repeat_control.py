@@ -42,7 +42,9 @@ def main():
         t1, t2 = 1.0, 1.0 + SLOT
         rep = np.zeros(int(4 * SR)); tie = np.zeros(int(4 * SR))
         n1 = int((SLOT + RING) * SR)
-        place(rep, synth.lead(hz, n1, r), t1); place(rep, synth.lead(hz, n1, r), t2)
+        place(rep, synth.lead(hz, n1, r), t1)
+        n0 = int(round(t2 * SR)) - int(round(t1 * SR))       # as Radio._motif: offsets of the two placements
+        place(rep, synth.lead(hz, n1, r, *synth.lead_continue(hz, n0, 0.0, 0.0)), t2)   # live repeat rule (#1091)
         place(tie, synth.lead(hz, int((2 * SLOT + RING) * SR), r), t1)
         a = [scored(rep, hz, t, lo, hi) for t in (t1, t2)]
         b = [scored(tie, hz, t, lo, hi) for t in (t1, t2)]

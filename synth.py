@@ -232,12 +232,24 @@ def bird(r):
     return np.stack([s * (1 - pan) / 2, s * (1 + pan) / 2])
 
 
-def lead(hz, n, r):
+def lead_phase(hz, n, ph0=0.0, t0=0.0):
+    """running phase of the motif voice. t0 = the vibrato clock at sample 0, ph0 = the phase one sample before it.
+    Defaults give the original note. A same-pitch repeat continues the ringing note: ph0 = old[n0 - 1] and
+    t0 = old t0 + n0 / SR, so new[j] == old[n0 + j] (carrier and vibrato clock; repeat_control.py, #1091)."""
+    t = t0 + np.arange(n) / SR
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.clip((t - 0.25) * 3, 0, 1)
+    return ph0 + 2 * np.pi * np.cumsum(hz * vib) / SR
+
+
+def lead_continue(hz, n0, ph0, t0):
+    """(ph0, t0) for a same-pitch note struck n0 samples after a ringing note that started with (ph0, t0)."""
+    return float(lead_phase(hz, n0, ph0, t0)[-1]), t0 + n0 / SR
+
+
+def lead(hz, n, r, ph0=0.0, t0=0.0):
     """motif voice: a soft, centred sine with two harmonics and a late gentle vibrato, so the hour's tune
     stands out from the plucks and bells around it."""
-    t = np.arange(n) / SR
-    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.clip((t - 0.25) * 3, 0, 1)
-    ph = 2 * np.pi * np.cumsum(hz * vib) / SR
+    ph = lead_phase(hz, n, ph0, t0)
     s = np.sin(ph) + 0.28 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph)
     s *= env(n, 0.035, min(0.5, n / SR * 0.5))
     return np.stack([s, s]) * 0.5
@@ -473,8 +485,17 @@ class Radio:
         e8 = beat / 2
         at0 = st + e8 * 2
         gain = MOTIF_GAIN.get(mv["daypart"], 0.05)
+        prev = None   # (midi, start offset in samples, length, ph0, t0) of the last lead note
         for m, a, l in notes:
-            self._add(at0 + a * e8, lead(midi_hz(m), int((l * e8 + 0.6) * SR), r) * gain)
+            at, n = at0 + a * e8, int((l * e8 + 0.6) * SR)
+            off = int(round((at - self.t) * SR))      # the sample _add will place it at
+            ph0 = t0 = 0.0
+            if prev and prev[0] == m and 0 < off - prev[1] < prev[2]:
+                # a re-struck pitch while the last note still rings: continue its carrier and vibrato clock,
+                # so the two add in phase instead of cancelling (8 of 25 pitches dipped with a phase reset)
+                ph0, t0 = lead_continue(midi_hz(m), off - prev[1], prev[3], prev[4])
+            self._add(at, lead(midi_hz(m), n, r, ph0, t0) * gain)
+            prev = (m, off, n, ph0, t0)
         end = at0 + sum(l for _, _, l in notes) * e8
         self.motif_events = [e for e in self.motif_events if e[1] > self.t - 5] + [
             (at0, end, {"variation": var, "notes": [NOTE[m % 12] + str(m // 12 - 1) for m, _, _ in notes],
