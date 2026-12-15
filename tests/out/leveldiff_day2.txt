@@ -1,0 +1,12 @@
+synth version: synth.py:c5ae79a8c5af tests/masking.py:028dad2b1835 tests/masking_gate.py:6f142ef5884f (synth.py last commit f49abfc)
+day1 22:00 n=34 (mismatch 0)  day2 22:00 n=17 (mismatch 0)  day-1 prev_rise median 6.31 dB
+intended: loud = prev > day-1 median (6.31 dB)
+  day1   loud-prev rows 17   equal-or-louder 2/4     quieter 10/13 
+  day2   loud-prev rows  2   equal-or-louder -       quieter 0/2   
+  pooled loud-prev rows 19   equal-or-louder 2/4     quieter 10/15 
+  verdict: still undecided (pooled deciding cell has 4 notes < 8); day 2 has only 2 loud-previous rows (< 4, flagged in advance)
+sensitivity only: prev > median + 3 dB (9.31 dB)
+  day1   loud-prev rows  0   equal-or-louder -       quieter -     
+  day2   loud-prev rows  1   equal-or-louder -       quieter 0/1   
+  pooled loud-prev rows  1   equal-or-louder -       quieter 0/1   
+  verdict: still undecided (pooled deciding cell has 0 notes < 8); day 2 has only 1 loud-previous rows (< 4, flagged in advance)
