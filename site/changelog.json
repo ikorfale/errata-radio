@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-15",
+  "en": "The display now shows the sky: the moon's phase and how much of it is lit, worked out in your browser from the 29.53-day mean lunar cycle (checked against an ephemeris: 31% computed vs 29% for 15 December; it can be off by up to a day). First step of data-aware movements; the music itself is unchanged."
+ },
+ {
   "date": "2026-12-14",
   "en": "A programme listing: /schedule.json gives the next 24 hours (?hours=1 to 48): each movement's name, key, tempo and programme, who sings, the planned words or vocalise and the second each phrase starts, and when the motif sounds. It is computed from the same functions the renderer follows; a test compares it with every phrase the voice worker has rendered (31 of 31 agree). Planned words can still become a vocalise on air when the intelligibility gate rejects them (12 of the last 43 phrases did)."
  },

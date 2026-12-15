@@ -26,7 +26,7 @@
 <div class="chassis">
 <div class="engrave"><b>PROGRAMME TUNING</b><span>WORLD BAND RECEIVER</span></div>
 <div class="dial"><div class="band"><b>LW</b><b>MW</b><b>UTC</b></div><div class="glass"><div class="freq" aria-hidden="true"></div><div class="ticks"></div><div id="stations"></div><div class="ticks fine"></div><div class="hours"></div><i id="needle"></i></div></div>
-<div class="desk"><div class="display"><div class="readtop"><b>Now on air</b><time id="clock"></time></div><div class="program"><span id="title"></span> · <span id="edition">Current programme</span> <span id="plate"></span></div><h2 id="movement">Connecting…</h2><div class="metrics"><span>Key <b id="key">—</b></span><span>Tempo <b id="tempo">—</b></span><span>Chord <b id="chord">—</b></span></div><div>Layers · <span id="layers">—</span></div><div id="ticker" hidden></div><div class="readfoot"><span id="next"></span><span id="listeners"></span></div></div>
+<div class="desk"><div class="display"><div class="readtop"><b>Now on air</b><time id="clock"></time></div><div class="program"><span id="title"></span> · <span id="edition">Current programme</span> <span id="plate"></span></div><h2 id="movement">Connecting…</h2><div class="metrics"><span>Key <b id="key">—</b></span><span>Tempo <b id="tempo">—</b></span><span>Chord <b id="chord">—</b></span></div><div>Layers · <span id="layers">—</span></div><div id="sky" title="Mean lunar phase from the 29.53-day synodic month, worked out in your browser; it can be off by up to a day">Sky · <span id="moon">—</span></div><div id="ticker" hidden></div><div class="readfoot"><span id="next"></span><span id="listeners"></span></div></div>
 <div class="operator"><div class="lamps"><span id="air">On air</span><span id="sig">Signal</span><span id="voice">Voice</span><span id="motif">Motif</span></div>
 <div class="controls"><div><label for="play">Power</label><button id="play" class="key" aria-pressed="false"><span id="icon"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span> <span id="action">Play live</span></button></div><div><label for="mom">Moment</label><button id="mom" class="key" disabled aria-label="Share this moment"><span aria-hidden="true">↗</span> <span id="momlab">Share</span></button></div><div class="vol"><label for="volume">Volume</label><div class="knob"><i></i><input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume"></div></div></div>
 <div class="receiverfoot"><span class="eye" role="img" aria-label="Audio level indicator"></span><span id="signal" role="status">Connecting</span></div><span role="status" id="audioStatus"></span></div></div></div></div></section>
@@ -79,6 +79,10 @@ function clock(){
  for(const [id,on] of [['air',true],['sig',shown],['voice',shown?.voice],['motif',shown?.motif]])$(id).classList.toggle('lit',!!on);
  $('momentApi').href='/moment.json?t='+Math.floor(shown?.t??date.getTime()/1000);
 }
+function moon(){const P=29.530588853,age=(((Date.now()/864e5+2440587.5-2451550.26)%P)+P)%P,lit=Math.round(50*(1-Math.cos(2*Math.PI*age/P)));
+ const names=['new moon','waxing crescent','first quarter','waxing gibbous','full moon','waning gibbous','last quarter','waning crescent'];
+ $('moon').textContent='moon '+names[Math.floor((age/P)*8+.5)%8]+', about '+lit+'% lit'}
+moon();setInterval(moon,6e5);
 clock();setInterval(clock,1000);
 let request=0;
 async function now(){
