@@ -1,0 +1,20 @@
+06 n=30  medians: prev_rise 3.5  diff -1.2  target rise 4.6 dB
+    median diff rejected -1.8 vs accepted -0.9 dB
+    diff high  5/15  low  8/15
+    prev loud & target equal-or-louder (diff<=0)  1/6    prev loud & target quieter (diff>0)  4/9 
+    balanced accuracy: prev loud 0.40  diff high 0.40  target quiet (reference, circular) 0.67
+07 n=25  medians: prev_rise 3.9  diff -1.5  target rise 5.0 dB
+    median diff rejected 0.0 vs accepted -2.1 dB
+    diff high  8/12  low  3/13
+    prev loud & target equal-or-louder (diff<=0)  1/5    prev loud & target quieter (diff>0)  5/7 
+    balanced accuracy: prev loud 0.56  diff high 0.72  target quiet (reference, circular) 0.77
+21 n=25  medians: prev_rise 1.8  diff 1.7  target rise 1.2 dB
+    median diff rejected 9.1 vs accepted 0.6 dB
+    diff high  6/12  low  0/13
+    prev loud & target equal-or-louder (diff<=0)   -     prev loud & target quieter (diff>0)  6/12
+    balanced accuracy: prev loud 0.84  diff high 0.84  target quiet (reference, circular) 0.82
+22 n=34  medians: prev_rise 6.3  diff -0.1  target rise 6.3 dB
+    median diff rejected 1.2 vs accepted -0.7 dB
+    diff high 13/17  low  5/17
+    prev loud & target equal-or-louder (diff<=0)  2/4    prev loud & target quieter (diff>0) 10/13
+    balanced accuracy: prev loud 0.68  diff high 0.74  target quiet (reference, circular) 0.50

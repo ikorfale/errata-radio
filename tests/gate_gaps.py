@@ -33,7 +33,7 @@ for r in recs:
         acc = dec(n["found"], n["share_w"], n["amp_w"], 0.0, -5)
         rows.append(dict(h=hour % 24, acc=acc, gap=notes[j - 1][2] * e8, iv=abs(notes[j][0] - notes[j - 1][0]),
                          prev_rise=p["split"]["rise_w"] if p["split"] else float('nan'),
-                         pre_d=n["split"]["pre_d"], bpm=mv["bpm"]))
+                         pre_d=n["split"]["pre_d"], bpm=mv["bpm"], rise=n["split"]["rise_w"]))
 med = lambda xs: st.median(xs) if xs else float('nan')
 print("hour group     n  gap_s  gap<=median_hr  |iv|  prev_rise  pre_d   (medians; first note of each occurrence excluded)")
 for h in (6, 7, 21, 22):
