@@ -12,6 +12,7 @@ buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     g = runpy.run_path(__file__.rsplit('/', 1)[0] + '/gate_gaps.py')
 rows, med = g["rows"], g["med"]
+print(g["stamp"]())
 rej = lambda xs: "%2d/%-2d" % (sum(not x["acc"] for x in xs), len(xs)) if xs else "  -  "
 for h in (6, 7, 21, 22):
     hr = [x for x in rows if x["h"] == h]

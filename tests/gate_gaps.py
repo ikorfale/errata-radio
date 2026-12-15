@@ -8,6 +8,8 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0])
 sys.path.insert(0, __file__.rsplit('/', 2)[0])
 from masking_gate import dec
 import synth
+from synthstamp import stamp
+print(stamp())
 from masking import appearances, movement
 D = __file__.rsplit('/', 1)[0] + '/out/'
 
