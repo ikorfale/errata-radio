@@ -2,7 +2,8 @@
 depends only on t (seeded per chord slot), so a restart resumes the same piece.
 Each UTC hour is a 'movement' with its own scale, root, tempo of change, timbre and reverb."""
 import numpy as np, hashlib, math, os, json
-from scipy.signal import oaconvolve
+from scipy.signal import resample_poly
+from scipy.fft import rfft, irfft, next_fast_len
 
 SR = 44100
 # 13.12: dawn 0.15->0.21, night 0.13->0.18 after the frozen-gate check (tests/GATE_PREREG.md): on dev hours 13.12
@@ -62,15 +63,10 @@ def trim_gain(t):
     return 10 ** ((prev + (cur - prev) * w) / 20)
 
 
-# Slow loudness follower (#1027, simulated in tests/follower_sim.py before this edit): gain for each 2 s block (dB) =
-# clip(S * (T_daypart - L), -3, +3), L = level of the mean K-weighted energy of the pre-saturator signal over the
-# last 15 blocks (30 s, this one included; each block filtered from zero state, so a cold start reproduces it
-# exactly once its history is full), ramped linearly across the block from the previous block's gain.
-# Targets frozen from the in-sample day 1765324800; out of sample (day 1765584000) S=0.8 kept 7 of 8 programmes'
-# hour means within 1.5 LU (max range 3.03 -> 1.80).
-FOLLOW_S, FOLLOW_WIN, FOLLOW_CLAMP = 0.8, 15, 3.0
-FOLLOW_TARGET_DB = {"deep-night": -19.01, "before-dawn": -17.34, "dawn": -15.46, "morning": -14.33, "noon": -14.09,
-                    "afternoon": -15.93, "dusk": -16.5, "night": -18.09}
+# Follow 30 seconds of K-weighted energy. Leave headroom for the final
+# saturator's gain loss and interpolate corrections over each two-second block.
+FOLLOW_S, FOLLOW_WIN, FOLLOW_CLAMP = 0.9, 15, 6.0
+FOLLOW_TARGET_DB = {dp["id"]: -17.45 for dp in DAYPARTS}
 
 
 def _kfilter_ba(sr):
@@ -151,9 +147,9 @@ def midi_hz(m):
     return 440.0 * 2 ** ((m - 69) / 12)
 
 
-def env(n, a, rel):
+def env(n, a, rel, rate=SR):
     e = np.ones(n)
-    na, nr = int(a * SR), int(rel * SR)
+    na, nr = int(a * rate), int(rel * rate)
     na, nr = min(na, n // 2), min(nr, n // 2)
     e[:na] = np.sin(np.linspace(0, np.pi / 2, na)) ** 2
     e[n - nr:] = np.cos(np.linspace(0, np.pi / 2, nr)) ** 2
@@ -166,43 +162,44 @@ def lp1(x, a):
     return lfilter([1 - a], [1, -a], x, axis=-1)
 
 
-def pad_voice(hz, n, mv, r):
-    t = np.arange(n) / SR
-    out = np.zeros((2, n))
-    for k, d in enumerate((-mv["detune"], 0.0, mv["detune"])):
-        f = hz * (1 + d)
-        ph = r.uniform(0, 2 * np.pi)
-        s = np.sin(2 * np.pi * f * t + ph)
-        # soft harmonics -> warmer, 'wave' blends toward a rounded saw
-        s += mv["wave"] * (0.35 * np.sin(4 * np.pi * f * t + ph) + 0.15 * np.sin(6 * np.pi * f * t + ph))
+BED_SR = SR // 4
+
+
+def pad_voice(hz, t, mv, r, arc):
+    """Slowly open the upper partials independently for each string."""
+    out = np.zeros((2, len(t)))
+    swell = np.sin(2 * np.pi * r.uniform(0.025, 0.065) * t + r.uniform(0, 6))
+    colour = (0.18 + mv["wave"]) * (0.45 + 0.65 * arc + 0.25 * swell)
+    for k, d in enumerate((-mv["detune"] * .65, 0, mv["detune"] * .65)):
+        phase = 2 * np.pi * hz * (1 + d) * t + r.uniform(0, 2 * np.pi)
+        tone = np.sin(phase)
+        tone += colour * (0.32 * np.sin(2 * phase) + 0.13 * np.sin(3 * phase))
         pan = (k - 1) * 0.6
-        out[0] += s * (1 - pan) / 2
-        out[1] += s * (1 + pan) / 2
-    lfo = 1 + 0.15 * np.sin(2 * np.pi * r.uniform(0.03, 0.12) * t + r.uniform(0, 6))
-    return out * lfo
+        out[0] += tone * (1 - pan) / 2
+        out[1] += tone * (1 + pan) / 2
+    return out * (1 + 0.1 * swell)
 
 
 def bell(hz, n, r):
     t = np.arange(n) / SR
-    ratio = r.choice([1.4, 2.0, 3.5, 2.76])
-    idx = 2.5 * np.exp(-t * 3)
+    ratio = r.choice([2.0, 2.01, 3.0, 2.76])
+    idx = 0.8 * np.exp(-t * 4)
     s = np.sin(2 * np.pi * hz * t + idx * np.sin(2 * np.pi * hz * ratio * t)) * np.exp(-t * r.uniform(0.8, 1.8))
-    s[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
+    s *= env(n, 0.018, 0.45)
     pan = r.uniform(-0.7, 0.7)
     return np.stack([s * (1 - pan) / 2, s * (1 + pan) / 2])
 
 
 def pluck(hz, n, r, tone=1.0):
     """additive plucked string: exact pitch, upper harmonics die faster."""
-    t = np.arange(n) / SR
+    t = np.arange(n, dtype=np.float32) / SR
     s = np.zeros(n)
-    base = r.uniform(1.6, 2.6)
+    base = r.uniform(1.15, 1.85)
     for k in range(1, 9):
         if hz * k > 9000:
             break
-        s += (1 / k ** (1.1 + 0.5 / tone)) * np.sin(2 * np.pi * hz * k * t + r.uniform(0, 6)) * np.exp(-t * base * (1 + 0.7 * k / tone))
-    a = int(0.003 * SR)
-    s[:a] *= np.linspace(0, 1, a)
+        s += (1 / k ** (1.1 + 0.5 / tone)) * np.sin(2 * np.pi * hz * k * t + r.uniform(0, 6)) * np.exp(-t * base * (1 + 0.65 * (k - 1) / tone))
+    s *= env(n, 0.006, 0.32)
     pan = r.uniform(-0.5, 0.5)
     return np.stack([s * (1 - pan) / 2, s * (1 + pan) / 2])
 
@@ -315,7 +312,7 @@ def motif_notes(mv, deg, n_th):
         h = max(2, len(d) // 2)
         d, ln = d[:h] * 2, (ln[:h - 1] + [2]) * 2
     sc = SCALES[mv["scale"]]
-    base = 60 + mv["root"] + mv["oct"] // 2
+    base = 60 + mv["root"]
     notes, at = [], 0
     for x, l in zip(d, ln):
         x += shift
@@ -328,16 +325,53 @@ def motif_notes(mv, deg, n_th):
     return var, notes
 
 
+# Each phrase returns by a different route. Degrees are zero based.
+PATHS = ((0, 5, 3, 1, 4, 2, 3, 4),
+         (0, 2, 5, 3, 0, 1, 5, 4),
+         (0, 3, 2, 5, 1, 3, 6, 4),
+         (0, 4, 5, 2, 3, 1, 4, 3))
+
+
 def chord_for(mv, slot_idx):
-    r = rng_for("ch", mv["hour"], slot_idx)
+    """Reconstruct just this phrase, so seeking never needs a prior voicing."""
     sc = SCALES[mv["scale"]]
-    deg = int(r.choice([0, 0, 3, 4, 5, 1, 2, 6]))
-    shape = [0, 2, 4, 6] if r.random() < 0.6 else [0, 2, 4, 8]
-    notes = []
-    for s in shape:
-        d = deg + s
-        notes.append(48 + mv["root"] + sc[d % 7] + 12 * (d // 7))
+    phrase, pos = divmod(slot_idx, 8)
+    r = rng_for("phrase", mv["hour"], phrase)
+    path = PATHS[int(r.integers(len(PATHS)))]
+    # In the last slot, favour notes shared with the next tonic seventh.
+    # Its pitch classes are fixed even though its inversion varies.
+    pivot = set()
+    if (slot_idx + 1) * mv["slot"] >= 3600:
+        nxt = movement(mv["hour"] + 1)
+        pivot = {(nxt["root"] + SCALES[nxt["scale"]][d]) % 12 for d in (0, 2, 4, 6)}
+
+    def pitch(d):
+        return mv["root"] + sc[d % 7] + 12 * (d // 7)
+
+    notes = [50, 55, 60, 65]
+    for j, deg in enumerate(path[:pos + 1]):
+        if pivot and j == pos:
+            deg = max((d for d in range(7) if pitch(d + 4) - pitch(d) == 7),
+                      key=lambda d: sum(pitch(d + k) % 12 in pivot for k in (0, 2, 4, 6)))
+        # Substitute a consonant triad for the mode's diminished chord.
+        if pitch(deg + 4) - pitch(deg) == 6:
+            deg = (deg + 2) % 7
+        colour = 6 if j == 0 or (pivot and j == pos) or r.random() < 0.65 else 8
+        pcs = {pitch(deg + k) % 12 for k in (0, 2, 4, colour)}
+        pool = [m for m in range(45, 73) if m % 12 in pcs]
+        # Prefer small steps and stationary common tones, with a gentle register bias.
+        def cost(v):
+            return sum((a - b) ** 2 for a, b in zip(v, notes)) + 10 * len(set(notes) - set(v)) + (sum(v) / 4 - 58) ** 2
+
+        notes = min((pool[k:k + 4] for k in range(len(pool) - 3)), key=cost)
     return deg, notes
+
+
+def bloom(mv, i):
+    """Two overlapping swells, sampled once per overlapping pad."""
+    t = i * mv["slot"]
+    phase = rng_for("arc", mv["hour"]).uniform(0, 2 * math.pi)
+    return 0.5 + 0.32 * math.sin(phase + math.tau * t / 241) + 0.18 * math.sin(math.tau * t / 137 + 2 * phase)
 
 
 class Radio:
@@ -348,18 +382,20 @@ class Radio:
         self.skip_voice = set(map(tuple, skip_voice))   # (hour, slot) phrases the live station did not have ready
         self.t = float(t0)              # absolute time of the next sample to emit
         self.buf = np.zeros((2, SR * 90))
+        self.used = 0
         self.done_slots = set()
         self.done_bells = set()
         self.rev_tail = np.zeros((2, 0))
         self.ir_key = None
         self.now = {}
         self.wind_state = np.zeros(2)
+        self.dc_state = np.zeros((2, 1))
         self.fol_e, self.fol_g = [], None      # follower: last block energies, previous block gain (dB)
         self.vslots, self.voice_events, self.voice_missed = {}, [], []
         self.mslots, self.motif_events = {}, []
 
     def _ir(self, secs):
-        key = round(secs, 1)
+        key = secs
         if self.ir_key != key:
             r = rng_for("ir", key)
             n = int(secs * SR)
@@ -369,6 +405,7 @@ class Radio:
             ir = lp1(ir, 0.6)
             ir /= np.sqrt((ir ** 2).sum(axis=1, keepdims=True))
             self.ir, self.ir_key = ir * 0.9, key
+            self.fft_size = None
         return self.ir
 
     def _add(self, at, sig):
@@ -378,6 +415,7 @@ class Radio:
             off = 0
         end = min(off + sig.shape[1], self.buf.shape[1])
         if end > off:
+            self.used = max(self.used, end)
             self.buf[:, off:end] += sig[:, : end - off]
 
     def _schedule(self, until):
@@ -387,59 +425,58 @@ class Radio:
             mv = movement(hour)
             L = mv["slot"]
             nslots = int(math.ceil(3600 / L))
-            first = max(0, int((self.t - 40 - hour * 3600) // L))
+            first = max(0, int((self.t - 60 - hour * 3600) // L))
             for i in range(first, nslots):
                 st = hour * 3600 + i * L
                 if st > until:
                     break
-                if (hour, i) in self.done_slots or st + L * 1.6 < self.t:
+                if (hour, i) in self.done_slots or st + max(1.7 * L, 40) < self.t:
                     continue
                 self.done_slots.add((hour, i))
                 r = rng_for("pad", hour, i)
                 deg, notes = chord_for(mv, i)
-                n = int(L * 1.7 * SR)
-                e = env(n, L * 0.45, L * 0.7)
+                arc = bloom(mv, i)
+                n = int(L * 1.7 * BED_SR)
+                tt = np.arange(n) / BED_SR
+                e = env(n, L * 0.6, L * 0.7, BED_SR)
                 sig = np.zeros((2, n))
                 for m in notes:
-                    sig += pad_voice(midi_hz(m), n, mv, r) * 0.055
-                bass = 36 + mv["root"] + SCALES[mv["scale"]][deg % 7]
-                tt = np.arange(n) / SR
-                b = np.sin(2 * np.pi * midi_hz(bass) * tt) * 0.09
+                    sig += pad_voice(midi_hz(m), tt, mv, r, arc) * 0.055
+                bass = 36 + (mv["root"] + SCALES[mv["scale"]][deg]) % 12
+                b = np.sin(2 * np.pi * midi_hz(bass) * tt) * 0.065
                 sig += np.stack([b, b])
-                cut = 0.995 - 0.06 * mv["bright"]
-                sig = lp1(sig, cut) * e * (1.5 + 2.5 * mv["bright"])
-                self._add(st, sig)
-                # bells over this slot: sparse, from chord + scale tones an octave up
-                nb = r.poisson(mv["bell_rate"] * L)
-                sc = SCALES[mv["scale"]]
+                cut = math.exp(-math.tau * (175 + 490 * mv["bright"] + 140 * arc) / BED_SR)
+                sig = lp1(sig, cut) * (1.35 + 1.25 * mv["bright"])
+                # Sparse bells one or two octaves above the pad.
+                nb = r.poisson(mv["bell_rate"] * L * (0.28 + arc))
                 for j in range(nb):
                     bt = st + r.uniform(0, L)
                     d = int(r.integers(0, 10))
-                    m = 72 + mv["root"] + sc[d % 7] + 12 * (d // 7)
+                    m = notes[d % 4] + (24 if d >= 8 else 12)
                     self._add(bt, bell(midi_hz(m), int(4 * SR), r) * r.uniform(0.04, 0.09))
-                tt = np.arange(n) / SR
                 # sub-bass drone on the root; at night the ears get slightly different
                 # frequencies (a binaural beat of mv["beat"] Hz, felt on headphones)
                 if mv["sub"] > 0:
-                    f = midi_hz(24 + mv["root"] + SCALES[mv["scale"]][deg % 7])
+                    f = midi_hz(bass - 12)
                     f = f * 2 if f < 30 else f
                     am = 0.75 + 0.25 * np.sin(2 * np.pi * r.uniform(0.04, 0.1) * tt)
                     sl = np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 1.5 * tt)
                     sr_ = np.sin(2 * np.pi * (f + mv["beat"]) * tt) + 0.3 * np.sin(2 * np.pi * f * 1.5 * tt)
-                    self._add(st, np.stack([sl, sr_]) * am * e * mv["sub"])
+                    sig += np.stack([sl, sr_]) * am * mv["sub"] * 0.75
                 # shimmer: chord tones two and three octaves up, each with its own slow tremolo
                 if mv["shimmer"] > 0:
                     sh = np.zeros((2, n))
                     for m in notes:
                         for up in (24, 31, 36):
                             f = midi_hz(m + up)
-                            if f > 7000:
+                            if f > 4400:
                                 continue
                             trem = 0.5 + 0.5 * np.sin(2 * np.pi * r.uniform(0.05, 0.3) * tt + r.uniform(0, 6))
                             p = r.uniform(-0.8, 0.8)
                             w = np.sin(2 * np.pi * f * tt + r.uniform(0, 6)) * trem
                             sh += np.stack([w * (1 - p) / 2, w * (1 + p) / 2])
-                    self._add(st, sh * e * mv["shimmer"] / len(notes))
+                    sig += sh * mv["shimmer"] * (0.2 + arc) / len(notes)
+                self._add(st, resample_poly(sig * e, 4, 1, axis=1))
                 beat = 60.0 / mv["bpm"]
                 # plucked arpeggio on an eighth-note grid; a phrase rests now and then
                 if mv["pluck"] > 0:
@@ -450,17 +487,17 @@ class Radio:
                         if (k // 16) % 3 == 2 and r.random() < 0.7:
                             continue
                         accent = 1.0 if k % 4 == 0 else 0.6
-                        if r.random() > mv["pluck"] * (1.3 if k % 2 == 0 else 0.6):
+                        if r.random() > mv["pluck"] * (0.35 + arc) * (1.3 if k % 2 == 0 else 0.6):
                             continue
                         idx = (idx + int(r.choice([-1, 1, 1, 2, -2]))) % len(pool)
-                        m = pool[idx] + 12 + mv["oct"]
+                        m = pool[idx] + 12 + min(0, mv["oct"])
                         swing = (beat / 2) * (0.08 if k % 2 else 0.0)
                         self._add(st + k * beat / 2 + swing, pluck(midi_hz(m), int(2.2 * SR), r, mv["pluck_tone"]) * 0.05 * accent)
                 # soft pulse: a muffled kick on every beat, quieter off the one
                 if mv["pulse"] > 0:
                     kk = kick(int(0.6 * SR), r)
                     for k in range(int(L / beat)):
-                        if (k // 8) % 4 == 3:
+                        if arc < 0.2 or (k // 8) % 4 == 3:
                             continue
                         self._add(st + k * beat, kk * mv["pulse"] * (0.11 if k % 4 == 0 else 0.07))
                 # a sung phrase (CHIMERA voice, rendered ahead by voice_worker.py); skipped if not ready
@@ -528,15 +565,18 @@ class Radio:
         n = int(secs * SR)
         self._schedule(self.t + secs + 2)
         out = self.buf[:, :n].copy()
-        self.buf = np.roll(self.buf, -n, axis=1)
-        self.buf[:, -n:] = 0
+        # Shift only the scheduled audio, leaving the unused buffer untouched.
+        remaining = max(0, self.used - n)
+        self.buf[:, :remaining] = self.buf[:, n:self.used]
+        self.buf[:, remaining:self.used] = 0
+        self.used = remaining
         mv = movement(int(self.t // 3600))
         # wind / tape-hiss texture
         r = rng_for("noise", int(self.t))
         nz = r.standard_normal((2, n)) * mv["noise"]
         from scipy.signal import lfilter
-        nz, self.wind_state = lfilter([0.02], [1, -0.98], nz, axis=1, zi=self.wind_state[:, None])[0], \
-            lfilter([0.02], [1, -0.98], nz, axis=1, zi=self.wind_state[:, None])[1][:, 0]
+        nz, state = lfilter([0.02], [1, -0.98], nz, axis=1, zi=self.wind_state[:, None])
+        self.wind_state = state[:, 0]
         out += nz
         if mv["rain"] > 0:
             # rain: high-passed hiss with a slow swell plus sparse droplets
@@ -546,10 +586,17 @@ class Radio:
             sw = 0.7 + 0.3 * np.sin(2 * np.pi * (self.t + np.arange(n) / SR) / 23.0)
             drops = (rr.random((2, n)) < 40 / SR) * rr.uniform(0.3, 1.0, (2, n))
             drops = lp1(drops, 0.85) * 3
-            out += (hiss * 0.25 * sw + drops) * mv["rain"]
+            night_time = self.t % 10800 + np.arange(n) / SR
+            fade = np.minimum(1, np.minimum(night_time, 10800 - night_time) / 12)
+            out += (hiss * 0.18 * sw + drops) * mv["rain"] * fade
         # reverb (overlap-add with carried tail)
         ir = self._ir(mv["rev"])
-        wet = np.stack([oaconvolve(out[c], ir[c]) for c in range(2)])
+        length = n + ir.shape[1] - 1
+        size = next_fast_len(length, real=True)
+        if self.fft_size != size:
+            self.ir_fft = rfft(ir, size)
+            self.fft_size = size
+        wet = irfft(rfft(out, size) * self.ir_fft, size)[:, :length]
         if self.rev_tail.shape[1]:
             k = min(self.rev_tail.shape[1], wet.shape[1])
             wet[:, :k] += self.rev_tail[:, :k]
@@ -557,6 +604,9 @@ class Radio:
                 wet = np.concatenate([wet, self.rev_tail[:, k:]], axis=1)
         self.rev_tail = wet[:, n:]
         mix = 0.55 * out + 0.45 * wet[:, :n]
+        # Reject wind and droplet DC while retaining the lowest drone.
+        pole = math.exp(-math.tau * 14 / SR)
+        mix, self.dc_state = lfilter([1, -1], [1, -pole], mix, axis=1, zi=self.dc_state)
         mix = mix * trim_gain(self.t + np.arange(n) / SR)
         self.fol_e = (self.fol_e + [block_energy(mix)])[-FOLLOW_WIN:]
         lvl = -0.691 + 10 * math.log10(sum(self.fol_e) / len(self.fol_e) + 1e-12)
