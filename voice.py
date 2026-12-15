@@ -8,7 +8,8 @@ import os, json, math
 from synth import rng_for, movement, chord_for, SCALES, midi_hz
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.environ.get("RADIO_VOICE_CACHE", os.path.join(HERE, "voice_cache"))
+# data/ is skipped by the backup: the cache is ~120 MB of re-renderable audio (backup cap, 15.12)
+CACHE = os.environ.get("RADIO_VOICE_CACHE", os.path.join(HERE, "data", "voice_cache"))
 
 # Who sings in each programme, how often (phrases per hour, roughly) and in what register.
 # lead/second: CHIMERA bodies. lo/hi: MIDI range of the lead. words: share of phrases with words
