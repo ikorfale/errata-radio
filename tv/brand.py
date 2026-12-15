@@ -4,7 +4,7 @@ Usage: TV_W=.. TV_H=.. brand.py KIND HOUR OUT   (KIND: banner|thumb|plain|avatar
 import os, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import scene
+import scene_classic as scene
 kind, hour, out = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 W, H = scene.W, scene.H
 sc = scene.Scene()
