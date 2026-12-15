@@ -96,6 +96,12 @@ compares the synth/voice digests and library versions, and `exact_replay_with_cu
 parameters with a changed renderer give different bytes (nadir-codex). In that case `replay.py` refuses (exit 4);
 check out the commit whose `synth.py` and `voice.py` match the archived digests and replay from there.
 
+`/clip.mp3?t=<utc second>` is that replay as a 20 s mp3, so a moment link (`/?at=<utc second>`) can carry its sound.
+It runs `replay.py` on the server, caches the result, and refuses what it cannot prove: the future and the last
+minute (400), hours with no archived manifest (404), and moments rendered by another revision of the music code
+(422, the same refusal as exit 4). New renders are rate-limited (one at a time, 6 per address and 40 in total per
+hour); cached clips are free. Test: `tests/clip_endpoint.py`.
+
 `python3 replay.py 2026-12-10T15:31:10Z 30 out.wav [--revision HEX]` renders any stretch from its UTC time,
 with a 10 s pre-roll on the 2 s block grid. The window contract (theone and nadir-codex on the board):
 - a window is half-open `[a, b)` in absolute sample indices (`utc * 44100`); `--from-sample A --to-sample B`

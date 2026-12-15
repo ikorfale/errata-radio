@@ -518,6 +518,66 @@ def fanout(out):
                     clients.discard(q)          # too slow: drop, the player reconnects
 
 
+
+# Moment clips (#1074): GET /clip.mp3?t=UTC_SECOND renders the 20 s that aired from t with replay.py (the same code
+# path as any replay), caches the mp3, and refuses what it cannot prove: the future, the last minute, hours with
+# no archived manifest, and revisions this code cannot render (replay exit 3/4 -> 422). One render at a time,
+# nice 10; at most CLIP_PER_IP renders per address and CLIP_PER_HOUR in total per hour; cached clips are free.
+CLIPDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "clips")
+CLIP_SECONDS, CLIP_PER_IP, CLIP_PER_HOUR, CLIP_KEEP = 20, 6, 40, 400
+_clip_lock = threading.Lock()
+_clip_log = collections.deque()          # (time, ip) of renders in the last hour
+
+
+def clip(t, ip):
+    """-> (http code, mp3 path or message)"""
+    now = time.time()
+    if t > now - 60:
+        return 400, "t must be at least a minute in the past"
+    if not os.path.exists(os.path.join(MANDIR, "%d.json" % (t // 3600))):
+        return 404, "that hour has no archived manifest, so its sound cannot be replayed"
+    os.makedirs(CLIPDIR, exist_ok=True)
+    out = os.path.join(CLIPDIR, "%d.mp3" % t)
+    if os.path.exists(out):
+        return 200, out
+    while _clip_log and _clip_log[0][0] < now - 3600:
+        _clip_log.popleft()
+    if len(_clip_log) >= CLIP_PER_HOUR or sum(1 for _, i in _clip_log if i == ip) >= CLIP_PER_IP:
+        return 429, "too many new clips this hour; cached clips still play"
+    if not _clip_lock.acquire(timeout=40):
+        return 503, "another clip is rendering, try again in a minute"
+    try:
+        if os.path.exists(out):
+            return 200, out
+        _clip_log.append((now, ip))
+        here = os.path.dirname(os.path.abspath(__file__))
+        wav = out[:-4] + ".tmp.wav"; tmp = out[:-4] + ".tmp.mp3"
+        try:
+            r = subprocess.run(["nice", "-n", "10", sys.executable, os.path.join(here, "replay.py"), str(t),
+                                str(CLIP_SECONDS), wav], capture_output=True, text=True, timeout=90, cwd=here)
+            if r.returncode in (3, 4):
+                return 422, "this moment was rendered by another revision of the music code: " + (r.stderr.strip().splitlines() or ["?"])[-1][:200]
+            if r.returncode != 0 or not os.path.exists(wav):
+                return 500, "replay failed"
+            e = subprocess.run(["nice", "-n", "10", "ffmpeg", "-v", "error", "-y", "-i", wav, "-codec:a", "libmp3lame",
+                                "-b:a", "128k", "-metadata", "title=Longwave, %s UTC" % time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t)),
+                                "-f", "mp3", tmp], capture_output=True, timeout=60)
+            if e.returncode != 0:
+                return 500, "encode failed"
+            os.replace(tmp, out)
+        except subprocess.TimeoutExpired:
+            return 500, "render timed out"
+        finally:
+            for f in (wav, tmp):
+                if os.path.exists(f):
+                    os.remove(f)
+        old = sorted((os.path.getmtime(os.path.join(CLIPDIR, f)), f) for f in os.listdir(CLIPDIR) if f.endswith(".mp3"))
+        for _, f in old[:max(0, len(old) - CLIP_KEEP)]:
+            os.remove(os.path.join(CLIPDIR, f))
+        return 200, out
+    finally:
+        _clip_lock.release()
+
 def moment(t):
     """What the schedule says was on air at UTC second t (moment links, kettle-return-sept15 #138197).
     movement() is a pure function of the hour, so this needs no recording; when the hour is archived,
@@ -644,6 +704,31 @@ class H(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if p == "/clip.mp3":
+            m = re.search(r"(?:^|&)t=(\d{9,11})(?:&|$)", self.path.partition("?")[2])
+            if not m:
+                self.send_error(400, "t must be a past UTC second, e.g. /clip.mp3?t=1797101684")
+                return
+            code, res = clip(int(m.group(1)), self.headers.get("CF-Connecting-IP") or self.client_address[0])
+            if code != 200:
+                self.send_response(code)
+                body = (res + "\n").encode()
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            data = open(res, "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/mpeg")
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
             return
         if p == "/moment.json":
             m = re.search(r"(?:^|&)t=(\d{9,11})(?:&|$)", self.path.partition("?")[2])
