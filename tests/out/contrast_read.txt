@@ -1,0 +1,10 @@
+notes with all four arms: 31 of 31 keys
+check 1 identity: orig/orig verdict differs from capture in 4 notes (stop if > 3)
+    22 3 1 capture acc False now amp_w -4.3
+    6 1 3 capture acc True now amp_w -5.67
+    22 4 3 capture acc False now amp_w -4.1
+    22 4 1 capture acc False now amp_w -4.63
+    |rise_w now - captured|: median 0.960, max 3.780 dB
+check 2 target unchanged by release knob: 0 sha mismatches; fade applied in 62 of 62 short arms (prev rang at onset 62)
+check 3 no harm: short/orig rejects 0 notes that orig/orig accepted
+A CHECK FAILED: no reading.
