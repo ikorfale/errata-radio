@@ -1,0 +1,8 @@
+qualifying rows 31, pool 31, seed 20261216, cut 6.31 dB
+pool sha256 83a1f470bba3cfd884bcaca10ce621d1b278122ef12cec3a25282b3d4d3411ba
+  day 1797292800 06:00  n= 4  median prev rise 7.4 dB  rejected at capture 2
+  day 1797292800 07:00  n= 2  median prev rise 8.8 dB  rejected at capture 2
+  day 1797292800 21:00  n= 6  median prev rise 8.9 dB  rejected at capture 5
+  day 1797292800 22:00  n=17  median prev rise 7.5 dB  rejected at capture 12
+  day 1797379200 22:00  n= 2  median prev rise 8.9 dB  rejected at capture 0
+pool: equal-or-louder prev (prev-target <= 0) 4, quieter target 27; rejected at capture 21 of 31
