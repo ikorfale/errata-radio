@@ -1,0 +1,21 @@
+Why check 1 of the designed contrast failed (16.12, after #139765). Commands: /tmp scripts, recorded here.
+
+1. Voice in the bed, as I guessed in #139765: REFUTED.
+   a) No voice phrase of the hour sits within 19 s of any of the 31 pool notes' windows; reverb is 3.6-6.5 s.
+      The worst note (15.12 22h k3 j1) has its nearest phrase ending 51.5 s before it.
+   b) Direct test on hours still cached (16.12 02h, 03h), same code, voice cache on vs empty:
+        phrase 53-57 s before the appearance: every rise_w and amp_w bit-identical
+        phrase 38 s before (inside the 40 s warm-up): rise_w moves by at most 0.23 dB
+      check 1 drifts were 0.4-2.9 dB (median by hour).
+   c) At the capture (commit 2f7d79f, 15.12 04:01) the voice worker rendered only the current and next hour,
+      so hours 06, 07, 21, 22 of 15.12 had no voice in the capture either.
+2. Code between commits: re-rendering from a worktree of 2f7d79f itself gives today's numbers
+   (amp_w -4.30, -5.67, -4.63 = the check-1 values), not the captured ones. numpy 2.3.5 / scipy 1.16.3
+   unchanged since 05.11.
+3. Old motif gains (MASK_GAIN="dawn=0.15,night=0.13"): shifts every note ~3 dB down; capture is scattered
+   +-1 dB around today's values. Not it.
+4. Whole appearances differ, every note (e.g. 22h k3: cap 8.61 6.23 7.76 7.32 7.29 / now 8.17 7.29 8.05 6.88 6.30),
+   while today's renders repeat bit for bit. The capture's state is not recoverable from what was recorded;
+   most likely an uncommitted working tree at render time (unconfirmed).
+Consequence: the 15.12 rows cannot serve as an identity baseline. tests/masking.py now writes <out>.prov.json
+(commit, dirty files, MASK_/RADIO_ env, code hashes loaded, versions, voice slots cached vs planned).

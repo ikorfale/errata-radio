@@ -205,6 +205,30 @@ def one(args):
             "variation": meta["variation"], "bed_diff_before": bed_diff, "notes": rows}
 
 
+def provenance(out, hours):
+    """16.12: the 15.12 capture could not be re-rendered (every note off by 0.4-1.8 dB at the same commit, same
+    numpy/scipy, no voice then or now, not the old MASK_GAIN), so its state is lost. Every run now writes
+    <out>.prov.json: commit, uncommitted changes to the files that shape the sound, MASK_* env, the code hashes
+    actually loaded, library versions, and which voice phrases of the rendered hours were in the cache."""
+    import subprocess, hashlib, scipy
+    import voice
+    root = os.path.dirname(os.path.abspath(synth.__file__))
+    git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True).stdout.strip()
+    sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
+    files = ["synth.py", "voice.py", "tests/masking.py"]
+    cached = {str(h): [s for s in voice.phrase_slots(h) if os.path.exists(voice.cache_path(h, s))] for h in hours}
+    rec = {"written_utc": __import__("time").time(), "commit": git("rev-parse", "HEAD"),
+           "dirty": git("status", "--porcelain", "--", *files).splitlines(),
+           "env": {k: v for k, v in os.environ.items() if k.startswith(("MASK_", "RADIO_"))},
+           "sha256_16": {f: sha(os.path.join(root, f)) for f in files},
+           "numpy": np.__version__, "scipy": scipy.__version__, "warm_s": WARM,
+           "voice_cache": voice.CACHE, "voice_slots_cached": cached,
+           "voice_slots_planned": {str(h): voice.phrase_slots(h) for h in hours}}
+    json.dump(rec, open(out + ".prov.json", "w"), indent=1)
+    if rec["dirty"]:
+        print("WARNING: uncommitted changes in", rec["dirty"], "- this run cannot be re-rendered from a commit", flush=True)
+
+
 def main():
     day = int(sys.argv[1])
     hs = sys.argv[2] if len(sys.argv) > 2 else "0-23"
@@ -218,6 +242,7 @@ def main():
         for k, (at0, end, meta) in enumerate(appearances(hour)[:per]):
             jobs.append((hour, k, at0, end, meta))
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "masking-%d%s.jsonl" % (day, os.environ.get("MASK_TAG", "")))
+    provenance(out, sorted({j[0] for j in jobs}))
     with Pool(procs) as p, open(out, "a") as fo:
         for res in p.imap_unordered(one, jobs):
             fo.write(json.dumps(res) + "\n"); fo.flush()
