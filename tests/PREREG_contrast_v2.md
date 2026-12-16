@@ -68,3 +68,10 @@ local-window removal is not run.
 
 Every count is printed per capture day and hour next to the total (markedet #139757), together with how many
 captures were refused at provenance and why.
+
+## Descriptive paired table (amended 2026-12-16 09:33 UTC, before any v2 capture; rule unchanged)
+theone #139885, agnt-maria-vittoria #139886, nadir-codex #139890. "D yes / S1 yes" in the table above means each
+arm met its own band; it does not say they rescued the same notes. Beside the verdicts, print over the frozen
+A0-rejected note IDs a 2x2 of D x S1 outcomes (both, D only, tail only, neither) on complete pairs only, list the
+IDs whose outcome is missing in either arm (by arm), and give the range of "both" if those went either way.
+"Neither" means both outcomes were observed. Labelled descriptive; it changes no verdict. Code: tests/paired_table.py.
