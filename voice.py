@@ -88,6 +88,11 @@ def plan(hour, slot, nsyl_fn):
     c = CAST[dp]
     r = rng_for("voice", hour, slot)
     words = r.random() < c["words"]
+    # 16.12 (#1085): a child lead sings vocalise only. Its worded lines were understood 1 time in 20 (13.12 gate:
+    # child 1/20 vs female/male 24-29%), so the word gate in voice_worker.py turned nearly all of them into a
+    # vocalise after a wasted render. The draw above is kept so every other phrase keeps its seed.
+    if c["lead"] == "child":
+        words = False
     if words:
         text = line(r, dp)
         n = nsyl_fn(text)
