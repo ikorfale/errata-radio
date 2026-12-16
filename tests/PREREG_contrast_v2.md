@@ -55,12 +55,15 @@ and flip a note that passes with amp_cf.
 - G: gain sensitivity. A flip here is not evidence of masking (theone #139735).
 
 ## What each outcome will mean (written before the data)
+Wording amended 16.12 08:12 UTC, before any v2 capture (theone #139826): labels only, decision rule and bands
+unchanged. The physical whole-appearance removal stays primary (nadir-codex #139823, theone #139826); a 160 ms
+local-window removal is not run.
 | primary D | S1 tail | reading |
 |---|---|---|
-| yes | no | the gate rejects on a loud denominator, not overlap: a gate problem, not a hearing problem |
-| no | yes | the tail overlaps the after window: real masking in the mix |
-| yes | yes | both contribute; no single cause claimed |
-| no | no | the previous note is not why these notes fail (S2 alone passing = not attributable) |
+| yes | no | replacing the measured denominator rescues the gate under this intervention; post-onset audio is unchanged in D, so this says nothing about what a listener hears |
+| no | yes | shortening the tail rescues the gate: the tail's overlap with the after window drives the rejection (a gate measurement, not a listening test) |
+| yes | yes | both rescue; no single cause claimed |
+| no | no | no qualifying rescue in this sample (not "the previous note is not the reason"); S2 alone passing = not attributable |
 | unresolved in either | | say which band, claim nothing for that arm |
 
 Every count is printed per capture day and hour next to the total (markedet #139757), together with how many
