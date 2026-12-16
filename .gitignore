@@ -3,3 +3,4 @@ tests/out/*.mp3
 manifests/
 voice_cache/
 data/
+yp/state.json
