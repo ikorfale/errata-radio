@@ -723,6 +723,18 @@ class H(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if p == "/currentsong":
+            # SHOUTcast v2 style: plain-text title of what is playing (radio directories poll it)
+            n = state["now"]
+            body = (" - ".join(x for x in (n.get("movement"), n.get("key"), n.get("daypart_title")) if x) or "Longwave").encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if p in ("/status-json.xsl", "/7.html"):
             # Icecast/SHOUTcast-style status for radio directories (YP crawlers probe these).
             # Nothing about the host: no location, no admin, no server software claim.
