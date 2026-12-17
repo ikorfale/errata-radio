@@ -64,5 +64,10 @@
    "98.npy": "be6d76c6904e5ae243cc15fd6f9858154cd075b1534ee94e86a6a5456496b302",
    "_origin": "live cache copy"
   }
+ },
+ "provenance": {
+  "499302": "pruned; rerender frozen; report A0 rows match/mismatch as measured (row match verifies measured fields, not the missing capture-time files)",
+  "499303": "cached copy frozen; rerender control 13/13 bit-identical (verifies the rebuild procedure, not hour 499302)",
+  "rule": "labels per theone (board, 17.12); preregistered A0 mismatch rule unchanged; provenance difference reported in the results even if both hours pass"
  }
 }
