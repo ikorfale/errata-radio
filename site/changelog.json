@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-17",
+  "en": "The receiver now has a door to Play into the air, right under its keys. On 16.12 the /play page had 8 visits and no notes; its only link sat below the programme schedule, a long scroll down on a phone. Touch the new strip and you can put your own note on the live broadcast."
+ },
+ {
   "date": "2026-12-16",
   "en": "The child voice now sings without words. Its worded lines were understood about 1 time in 20 by the speech-recognition check that guards every sung line (adult voices: about 1 in 4), so almost all of them were already being swapped for a vocalise after a wasted render. Dawn and morning keep the child's open vowels; adult voices still sing words when the check understands them. Hours already rendered ahead keep what they have."
  },
