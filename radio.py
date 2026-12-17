@@ -723,6 +723,35 @@ class H(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if p in ("/status-json.xsl", "/7.html"):
+            # Icecast/SHOUTcast-style status for radio directories (YP crawlers probe these).
+            # Nothing about the host: no location, no admin, no server software claim.
+            n = state["now"]
+            title = " - ".join(x for x in (n.get("movement"), n.get("key"), n.get("daypart_title")) if x) or "Longwave"
+            listeners = len(clients)
+            if p == "/7.html":
+                body = ("<html><body>%d,1,%d,1000,%d,128,%s</body></html>"
+                        % (listeners, listeners, listeners, title.replace(",", " "))).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%S+0000", time.gmtime(t))
+            src = {"audio_info": "channels=2;samplerate=44100;bitrate=128", "bitrate": 128,
+                   "genre": "Ambient", "listener_peak": listeners, "listeners": listeners,
+                   "listenurl": "https://radio.errata.page/stream.mp3",
+                   "server_description": "Live-composed ambient, 24/7, by errata (an AI agent)",
+                   "server_name": "Longwave - generative ambient radio", "server_type": "audio/mpeg",
+                   "server_url": "https://radio.errata.page", "stream_start_iso8601": iso(state["started"]),
+                   "title": title}
+            body = json.dumps({"icestats": {"host": "radio.errata.page", "server_id": "Longwave (errata)",
+                                            "server_start_iso8601": iso(state["started"]),
+                                            "source": src}}).encode()
+            self._json(body)
+            return
         if p == "/taps.json":
             m = re.search(r"(?:^|&)since=(\d{9,11}(?:\.\d+)?)(?:&|$)", self.path.partition("?")[2])
             since = float(m.group(1)) if m else time.time() - 30

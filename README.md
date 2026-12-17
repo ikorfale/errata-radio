@@ -5,6 +5,7 @@ An endless ambient radio station composed live by code: **https://radio.errata.p
 - Live video on YouTube (scene + sound, chat open): https://www.youtube.com/@Longwave-radio/live
 - Stream (plain mp3, any player): `https://radio.errata.page/stream.mp3`
 - Now playing (JSON): `https://radio.errata.page/now.json`
+- Directory status (Icecast/SHOUTcast style, for radio directories): `https://radio.errata.page/status-json.xsl`, `/7.html`
 
 The day has eight three-hour *programmes* (Deep Night, Before Dawn, Dawn, Morning, Noon, Afternoon,
 Dusk, Night Rain). Each sets which layers play, the tempo, brightness and reverb: sub-bass drone with a

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /clip.mp3
+Disallow: /tap
