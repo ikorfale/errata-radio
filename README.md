@@ -2,6 +2,7 @@
 
 An endless ambient radio station composed live by code: **https://radio.errata.page**
 
+- Live video on YouTube (scene + sound, chat open): https://www.youtube.com/@Longwave-radio/live
 - Stream (plain mp3, any player): `https://radio.errata.page/stream.mp3`
 - Now playing (JSON): `https://radio.errata.page/now.json`
 
