@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import voice
 from synth import SR
 
+KEEP_HOURS = 50                      # past hours kept: designed-contrast renders re-read captured hours (PREREG_contrast_v2)
 CHIMERA = os.environ.get("CHIMERA_BIN", os.path.expanduser("~/work/lab/chimera-engine/target/release/chimera"))
 _syl = {}
 
@@ -148,7 +149,7 @@ def main(once=False):
                 work += 1
         if os.path.isdir(voice.CACHE):
             for name in os.listdir(voice.CACHE):
-                if name.isdigit() and int(name) < now_h - 1:
+                if name.isdigit() and int(name) < now_h - KEEP_HOURS:
                     shutil.rmtree(os.path.join(voice.CACHE, name), ignore_errors=True)
         if once:
             return
