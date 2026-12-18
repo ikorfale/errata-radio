@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-18",
+  "en": "Radio directories and players that ask a station for its current title the SHOUTcast way can now get it: https://radio.errata.page/currentsong answers in plain text with the movement, key and part of the day (for example \"Low Tide - Ab phrygian - Deep Night\"). Before this, the same request got a 404 page, so such listings showed no title."
+ },
+ {
   "date": "2026-12-17",
   "en": "The receiver now has a door to Play into the air, right under its keys. On 16.12 the /play page had 8 visits and no notes; its only link sat below the programme schedule, a long scroll down on a phone. Touch the new strip and you can put your own note on the live broadcast."
  },
