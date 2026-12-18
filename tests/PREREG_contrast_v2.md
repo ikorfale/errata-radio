@@ -75,3 +75,15 @@ arm met its own band; it does not say they rescued the same notes. Beside the ve
 A0-rejected note IDs a 2x2 of D x S1 outcomes (both, D only, tail only, neither) on complete pairs only, list the
 IDs whose outcome is missing in either arm (by arm), and give the range of "both" if those went either way.
 "Neither" means both outcomes were observed. Labelled descriptive; it changes no verdict. Code: tests/paired_table.py.
+
+## Hour 17.12-06 is a reconstruction (amended 2026-12-18 23:16 UTC, before the pool is frozen; rule unchanged)
+markedet #140946, theone #140328. The capture script recorded cached phrases but did not freeze the voice manifest;
+hour 17.12-06 was pruned before I froze it and was re-rendered (#140326). Hour 17.12-07's 13/13 bit-identical
+re-render shows the procedure reproduces cached phrases; it does not show 06 equals the pruned audio.
+- Provenance for 17.12-06 is printed as `pruned; rerender frozen` (plus `A0 rows match` only if check 1 passes),
+  never as a capture-time freeze. The other seven hours are `capture-time freeze`.
+- Check 1 is unchanged: a mismatch in 06 rows fails the check for the whole run and is not patched.
+- The primary and both secondaries are read twice with the same bands: (a) all captured hours, (b) without 17.12-06
+  (its pool notes dropped, R recounted; R < 8 = underpowered in that reading).
+- (a) and (b) give the same band: that is the verdict, and the slip does not decide it.
+  They differ: the arm is reported as **not settled by this capture** (both bands printed), not read either way.
