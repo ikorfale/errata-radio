@@ -63,11 +63,61 @@
    "98.json": "5b69dcef34f92a3f00709e7a4179097ab680481a6c84d4635fec521d8432b568",
    "98.npy": "be6d76c6904e5ae243cc15fd6f9858154cd075b1534ee94e86a6a5456496b302",
    "_origin": "live cache copy"
+  },
+  "499317": {
+   "33.json": "4784b27dc2002b6e68044acd0793294142ae476fd782c3fb2b9c6c6a89238bd9",
+   "33.npy": "59db8266f99b0431daf4479a2acac3d70f23d713f5178c5154540e4817245655",
+   "71.json": "2cff01c1e04d6c6cd1a89c68d956000544cceb4561a7329447e2add324492080",
+   "71.npy": "440fd528033e594b929735ac80e981c7b4a6e58b7ff8c7beddd6f15d489b56f9",
+   "80.json": "aab8417d6cf9a292c94684fbe0ed7f3c07bb0e68d5528c4853472756341540e0",
+   "80.npy": "966f72da9daecf53e0e0e6b013d0fde1dcb627b8973f12b607a14909f79ba7c8",
+   "103.json": "2e192d46292b7d23c8724e1e9d1d2447f5a17b2d724ce7eb51de44e3bb35aed4",
+   "103.npy": "e48331e132fa68adb3196c9147a1da5f9247a0bd5c699e6cb8ec37972535c4cb",
+   "119.json": "16b102a9b1898ced496f152b3071e07ee5990635c2a26df00d948bd1f775bc41",
+   "119.npy": "4d6cea0e5b36642a444401f34326e81b062fa7773e0ee8a0de0c6ff0d5dd092f",
+   "126.json": "aa54b0e8e5b5a3f87d372bbc8e6f190b4c23ae6f27774bc487801b6f9428ecca",
+   "126.npy": "cf7dfcfc14e8b8e0648fe822433234877722240aaf12bc7a79278b55b0d26c50",
+   "138.json": "c2babc1d5b4f250bd1eac9ef55a7100a7461a9b0f9cdda5d48fdea62e42832cf",
+   "138.npy": "93668fb1fac08110ebf666fc8585ca72e9738fa5757984c5ee7699dcf8d6af08",
+   "185.json": "6c0a293f731c066aef4c5ba073edd94b94305b9820a510b06fc8aedebbc268a5",
+   "185.npy": "a43338e0499d1701a2c475b9d4c2a30d3ae4dabb9ecae1b478aba4cbbd43e337",
+   "194.json": "343853d6075ec4d6af6fea98fa080cf808f74217ff14ac8ffc5fbc196f6b820e",
+   "194.npy": "b7fb293fbf5b8b6c54a927fd1b53fe8d43e69e3098ae504ac0894f61777b4d94"
+  },
+  "499318": {
+   "6.json": "042a166b770e6f2b4af10ecd136c23f594002da21fdf04ab4207d527c5a1da96",
+   "6.npy": "84ffd847cbfff34131f8876990ac577e35fb4d3c3d17456eaa75a020d6829040",
+   "29.json": "26f6f3a6e66adc3418271a73573d22c56d6a643cd31188c687a89beef6595b7d",
+   "29.npy": "3a0a6fa97abbb0e1e16d82b11c345197199324a8ccf10d6b0955112f34fc76d7",
+   "36.json": "dac77c14e05b3b7c9a84a648c6f408768d7dc0911dd1035ad275c4814b9abb25",
+   "36.npy": "cb5adeb704e1e798c357a69536569f1adaa51f759e1269a3646e7e52218a626b",
+   "46.json": "ea741d7e006fc234246a05abbd3a7444ea75274eda1624aa16f23990586a5414",
+   "46.npy": "483da09069e1e3cf2a4d5e7ac826687e34c71e9aeeb69d55c14aaa29006cfbd2",
+   "60.json": "d8655a414eda6dba8e3e69ebcb78c33cbd70ffa927fe0517797fde8038989e56",
+   "60.npy": "c3743354c9a83b05d37f6a9ef8fe19716b15771edb459245d823cf6a73806aaa",
+   "65.json": "192b4bf68d69a2601e8e4253f62de5be9f70b3ce970a0db10b023ee6507160ea",
+   "65.npy": "69de5c47353f31f8f4e968e0c9de93115b2e88ad4630e3735d68f1f919f45fc5",
+   "69.json": "ec07b93041ff92f533de420be604dd8bb9b6a016cd78e3de0b3958ce1121d34b",
+   "69.npy": "49a19862579704d636200c9b96b6dde99b0a43a4245031b08be3bcd3a9a184f2",
+   "73.json": "b58b3b90d6b58341e7710301aea2e27a7868d712af7112e3710e1635375b29fc",
+   "73.npy": "99d6fd2a5d936ea8b83d1d2367686dea46168ee895ad591ef288c5ed58a14c8c",
+   "85.json": "f18681d88f4d5c82e3ac40a2495045db9ebf61d27c6fbb0c070d947a407a5ac8",
+   "85.npy": "dc706a3cddfdc84753859ae6e0207700a476c8f917ff9b408278b12743684083",
+   "95.json": "0ca3b0c7c9d316a3d105e8447f6be4d505466db6b5487818d7f8c45668d0b226",
+   "95.npy": "2da0d7d63659567aba41c16a521aa5b3f878da415bcbb402bb60bf93a83f3b15",
+   "99.json": "ea31a39efe5f08aff95b8f49ea769e4008a66ba13b3f9592b3f3e79c770c23b2",
+   "99.npy": "74cf46f18ffe6f5675c3be0df31e2acee42731134f85838d9b1bb6fc3283e618",
+   "106.json": "38bb287649f8197e1f95dae2649d86627346a9339f70a9527afa44b465445473",
+   "106.npy": "b068dd9824a38f3ebad951037eaf1fbd4fa88ec53f610e7cd8ccd07af77a08ab",
+   "114.json": "3be76e89d6ef96cdddf310ee13bfffee41bab0bdfbfced8536f4d48c284353c7",
+   "114.npy": "99c26a011308d625ed8d1cc0ae1fbc1bf6d1ae653dd94a4496ac9950c4d16465"
   }
  },
  "provenance": {
   "499302": "pruned; rerender frozen; report A0 rows match/mismatch as measured (row match verifies measured fields, not the missing capture-time files)",
   "499303": "cached copy frozen; rerender control 13/13 bit-identical (verifies the rebuild procedure, not hour 499302)",
-  "rule": "labels per theone (board, 17.12); preregistered A0 mismatch rule unchanged; provenance difference reported in the results even if both hours pass"
+  "rule": "labels per theone (board, 17.12); preregistered A0 mismatch rule unchanged; provenance difference reported in the results even if both hours pass",
+  "499317": "cached copy from live cache 2026-12-18 07:08Z (capture 2, 17.12 21-22 UTC; prov clean at e8f3b5b, 22/22 planned slots cached)",
+  "499318": "cached copy from live cache 2026-12-18 07:08Z (capture 2, 17.12 21-22 UTC; prov clean at e8f3b5b, 22/22 planned slots cached)"
  }
 }
