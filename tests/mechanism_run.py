@@ -1,7 +1,10 @@
 """Render PREREG_mechanism in fresh capture processes.
 
-Run with /usr/bin/python3 -B tests/mechanism_run.py --worktrees data/rev
-where each checkout is named by the full commit in its v2 sidecar.
+From the directory containing data/rev, run
+    /usr/bin/python3 -B /path/to/tests/mechanism_run.py --worktrees data/rev
+Each clean checkout is named by the full commit in its v2 sidecar. The
+worktree parent is relative to the working directory. The pool, voice
+and output paths are relative to this script, as in v2.
 """
 import argparse
 from itertools import product
