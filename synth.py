@@ -127,13 +127,34 @@ def manifest(hour):
     return m, hashlib.sha256(b).hexdigest()
 
 
+# Key walk (19.12): until hour KEY_WALK_FROM each hour drew its root at random, so 26% of hour changes landed on
+# the farthest key (2 shared notes of 7) and 42% shared 3 or fewer. From then on the hour's note collection follows a
+# slow deterministic curve on the circle of fifths (slope under 1 per hour, so neighbours share 6 or 7 notes), and the
+# daypart's mode picks the centre inside it: some hours modulate by a fifth, some keep the notes and move the centre.
+# Hours before KEY_WALK_FROM keep their old roots, so replays of past hours are unchanged.
+KEY_WALK_FROM = 499357                          # 2026-12-19 13:00 UTC
+MODE_OFFSET = {"ionian": 0, "dorian": 2, "phrygian": 4, "lydian": 5, "mixolydian": 7, "aeolian": 9}
+
+
+def fifths_pos(hour):
+    """position of the hour's diatonic collection on the circle of fifths (0 = C ionian set), a pure function of hour."""
+    x = 0.15 * hour + 2.5 * math.sin(2 * math.pi * hour / 53 + 1.3) + 1.5 * math.sin(2 * math.pi * hour / 19 + 0.4)
+    return int(math.floor(x + 0.5)) % 12
+
+
+def walk_root(hour, scale):
+    return (7 * fifths_pos(hour) + MODE_OFFSET[scale]) % 12
+
+
 def movement(hour):
     """hour = integer UTC hours since epoch. The daypart sets the programme, the hour's seed varies it."""
     r = rng_for("mv", hour)
     hod = hour % 24
     dp = DAYPARTS[hod // 3]
     scale = str(r.choice(DP_SCALES[dp["id"]]))
-    root = int(r.integers(0, 12))
+    root = int(r.integers(0, 12))               # drawn always, so every later draw of the hour stays the same
+    if hour >= KEY_WALK_FROM:
+        root = walk_root(hour, scale)
     j = lambda: float(r.uniform(0.8, 1.2))          # per-hour jitter
     return {"hour": hour, "name": NAMES[(hour * 7) % len(NAMES)], "scale": scale, "root": root,
             "key": f"{NOTE[root]} {scale}", "daypart": dp["id"], "daypart_title": dp["title"],
