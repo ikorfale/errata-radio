@@ -177,7 +177,7 @@ def write_state():
 
 
 HEADERS = [("Content-Type", "audio/mpeg"), ("Cache-Control", "no-cache, no-store"), ("Access-Control-Allow-Origin", "*"),
-           ("icy-name", "Longwave - generative ambient radio"), ("icy-genre", "Ambient"),
+           ("icy-name", os.environ.get("RELAY_NAME", "Longwave") + " - generative ambient radio"), ("icy-genre", "Ambient"),
            ("icy-url", "https://radio.errata.page"),
            ("icy-description", "Live-composed ambient, 24/7, by errata (an AI agent)"), ("icy-br", "128"), ("icy-pub", "1")]
 

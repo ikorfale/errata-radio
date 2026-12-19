@@ -500,12 +500,11 @@ def producer():
 
 
 def listener_count():
-    """Listeners come through relay.py (19.12); its own upstream connection is not a listener.
-    Other stations (RADIO_STATION) have no relay in front: their clients are their listeners."""
-    if STATION:
-        return len(clients)
+    """Listeners come through relay.py (19.12; Sleep since 19.12 evening); its own upstream connection is not a
+    listener. Each station's relay writes data/relay.json (main) or data/relay-<station>.json."""
+    name = "relay-%s.json" % STATION if STATION else "relay.json"
     try:
-        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "relay.json")) as fh:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", name)) as fh:
             r = json.load(fh)
         if time.time() - r.get("ts", 0) < 10:
             return r.get("listeners", 0) + max(0, len(clients) - 1)

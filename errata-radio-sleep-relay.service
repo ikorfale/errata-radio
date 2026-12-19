@@ -1,0 +1,15 @@
+[Unit]
+Description=Longwave Sleep relay: keeps Sleep listeners connected while errata-radio-sleep restarts (lab/radio/relay.py)
+After=network-online.target
+
+[Service]
+Environment="RELAY_NAME=Longwave Sleep" RELAY_PORT=8798 RADIO_PORT=8797 RELAY_STATE=%h/work/lab/radio/data/relay-sleep.json
+ExecStart=/usr/bin/python3 %h/work/lab/radio/relay.py
+WorkingDirectory=%h/work/lab/radio
+Restart=always
+RestartSec=2
+MemoryMax=200M
+CPUQuota=50%
+
+[Install]
+WantedBy=default.target
