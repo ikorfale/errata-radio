@@ -16,6 +16,22 @@ CHIMERA = os.environ.get("CHIMERA_BIN", os.path.expanduser("~/work/lab/chimera-e
 _syl = {}
 
 
+def engine_id():
+    """Which CHIMERA sang: git commit of the checkout and sha256 of the binary. Phrase json files stay as they are
+    (old bit-for-bit controls compare them); this goes to engine.meta beside them, once per hour directory."""
+    import hashlib
+    try:
+        h = hashlib.sha256(open(CHIMERA, "rb").read()).hexdigest()
+    except OSError:
+        h = None
+    src = os.path.dirname(os.path.dirname(os.path.dirname(CHIMERA)))
+    r = subprocess.run(["git", "-C", src, "rev-parse", "HEAD"], capture_output=True, text=True)
+    return {"bin": CHIMERA, "bin_sha256": h, "commit": r.stdout.strip() or None}
+
+
+ENGINE = None
+
+
 def nsyl(text):
     if text not in _syl:
         out = subprocess.run([CHIMERA, "syllables", text], capture_output=True, text=True, timeout=30, check=True).stdout
@@ -124,6 +140,9 @@ def render(hour, slot):
     x = release(x)
     d = os.path.dirname(voice.cache_path(hour, slot))
     os.makedirs(d, exist_ok=True)
+    ef = os.path.join(d, "engine.meta")
+    if not os.path.exists(ef):
+        json.dump(ENGINE or engine_id(), open(ef, "w"), sort_keys=True)
     np.save(voice.cache_path(hour, slot) + ".tmp.npy", x)
     os.replace(voice.cache_path(hour, slot) + ".tmp.npy", voice.cache_path(hour, slot))
     p["seconds"] = round(x.shape[1] / SR, 2)
@@ -132,6 +151,9 @@ def render(hour, slot):
 
 
 def main(once=False):
+    global ENGINE
+    ENGINE = engine_id()
+    print("engine", ENGINE, flush=True)
     while True:
         now_h = int(time.time() // 3600)
         work = 0
