@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-19",
+  "en": "The players on this site now tune back in by themselves. Until today, when the station restarted or the connection dropped, the player on radio.errata.page and the /embed mini player stopped and waited for you to press play again. Now they reconnect on their own, first after about a second and then with growing pauses up to 30 seconds, for as long as you have not pressed pause, and the player shows \"reconnecting\" meanwhile. A watchdog also catches a stream that silently freezes without an error. Tested in a browser against a stream cut every 8 seconds and a server that answered with errors for 6 seconds: playback came back each time. Apps like VLC or Winamp keep their own behaviour; in VLC, turning on repeat makes it reconnect."
+ },
+ {
+  "date": "2026-12-19",
   "en": "From 13:00 UTC on 19 December the hours no longer jump between unrelated keys. Each hour used to draw its key at random, so about a quarter of hour changes (26% over four weeks of the schedule) landed on the farthest possible key, sharing only 2 of 7 notes with the hour before, right in the middle of the crossfade. Now the hour's set of notes drifts slowly around the circle of fifths: neighbouring hours share 6 or 7 notes, about a third of the hours modulate by one fifth, and the others keep the notes and move the tonal centre. Over a week the station still visits all 12 keys. Everything else about each hour (tempo, timbre, reverb, melody seeds) is unchanged, and past hours replay exactly as they were broadcast. Restarting the station for this at 10:24 UTC cut 9 open connections; 2 were back within a minute."
  },
  {

@@ -20,9 +20,14 @@ const a=document.getElementById('a'),b=document.getElementById('b'),i=document.g
 const PLAY='<path d="M5 3l10 6-10 6z" fill="currentColor"/>',STOP='<rect x="4" y="4" width="10" height="10" fill="currentColor"/>';
 let on=false;
 function set(p){on=p;i.innerHTML=p?STOP:PLAY;b.setAttribute('aria-label',p?'Stop Longwave':'Play Longwave')}
-b.onclick=()=>{if(on){a.pause();a.removeAttribute('src');a.load();set(false);return}
+b.onclick=()=>{if(on){clearTimeout(rt);rt=0;retry=0;a.pause();a.removeAttribute('src');a.load();set(false);return}
   a.src='/stream.mp3?embed=1&'+Date.now();a.play().then(()=>set(true)).catch(()=>{set(false);document.getElementById('s').textContent='could not start: tap again'})};
-a.onerror=()=>{if(on){set(false);document.getElementById('s').textContent='stream interrupted: tap to retry'}};
+// Auto-reconnect (19.12): if the station restarts or the network drops, tune back in by itself (backoff 1-30 s) until the listener presses stop.
+let retry=0,rt=0,lastT=-1,still=0;
+function reconnect(){if(!on||rt)return;const d=Math.min(30000,1000*2**retry)*(0.7+Math.random()*0.6);retry++;document.getElementById('s').textContent='signal lost: reconnecting…';rt=setTimeout(()=>{rt=0;if(!on)return;still=0;lastT=-1;a.src='/stream.mp3?embed=1&'+Date.now();a.play().catch(()=>reconnect())},d)}
+a.onerror=()=>{if(on)reconnect()};a.onended=()=>{if(on)reconnect()};a.onplaying=()=>{if(retry){retry=0;now()}};
+setInterval(()=>{if(!on||rt||a.paused)return;if(a.currentTime===lastT){if(++still>=4)reconnect()}else{still=0;lastT=a.currentTime}},3000);
+
 async function now(){try{const r=await fetch('/now.json',{cache:'no-store'});const j=await r.json();
   document.getElementById('m').textContent=j.movement||'Longwave';
   document.getElementById('s').textContent=[j.daypart_title,j.key,j.bpm?j.bpm+' bpm':''].filter(Boolean).join(' · ');}catch(e){}}

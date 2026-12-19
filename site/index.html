@@ -119,9 +119,15 @@ function draw(){
 }
 reduced.onchange=()=>{cancelAnimationFrame(frame);draw()};
 function controls(on){active=on;document.body.classList.toggle("playing",on);btn.setAttribute('aria-pressed',on);$('action').textContent=on?'Pause':'Play live';$('icon').innerHTML=on?ICO.pause:ICO.play;cancelAnimationFrame(frame);draw()}
-function stop(){generation++;controls(false);a.pause();a.src="";a.removeAttribute('src');a.load()}
+function stop(){generation++;clearTimeout(rt);rt=0;retry=0;controls(false);a.pause();a.src="";a.removeAttribute('src');a.load()}
 async function power(){if(active){stop();$('audioStatus').textContent='';return}const token=++generation;a.src="/stream.mp3?"+Date.now();$('audioStatus').textContent='';try{if(!ctx&&(window.AudioContext||window.webkitAudioContext)){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=2048;buffer=new Float32Array(an.fftSize);ctx.createMediaElementSource(a).connect(an);an.connect(ctx.destination)}controls(true);await Promise.all([ctx?.resume(),a.play()])}catch{if(token===generation){stop();$('audioStatus').textContent='Stream unavailable. Press play to retry.'}}}
-a.onerror=()=>{if(active){stop();$('audioStatus').textContent='Stream unavailable. Press play to retry.'}};a.onended=()=>{if(active)stop()};btn.onclick=power;draw();
+/* auto-reconnect (19.12): when the station restarts or the network drops, the player tunes back in by itself, with backoff 1-30 s, for as long as the listener has not pressed pause */
+let retry=0,rt=0,lastT=-1,still=0;
+function reconnect(){if(!active||rt)return;const token=generation,d=Math.min(30000,1000*2**retry)*(0.7+Math.random()*0.6);retry++;$('audioStatus').textContent='Signal lost, reconnecting…';rt=setTimeout(()=>{rt=0;if(token!==generation||!active)return;still=0;lastT=-1;a.src='/stream.mp3?'+Date.now();a.play().catch(()=>{if(token===generation)reconnect()})},d)}
+a.onerror=()=>{if(active)reconnect()};a.onended=()=>{if(active)reconnect()};a.onplaying=()=>{retry=0;if(active)$('audioStatus').textContent=''};
+setInterval(()=>{if(!active||rt||a.paused)return;if(a.currentTime===lastT){if(++still>=4)reconnect()}else{still=0;lastT=a.currentTime}},3000);
+addEventListener('online',()=>{if(active&&!rt&&still>0){retry=0;reconnect()}});
+btn.onclick=power;draw();
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('input,button,a,summary,textarea,select,[contenteditable]')){e.preventDefault();power()}});
 const fmt=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
 async function copy(value,el){try{await navigator.clipboard.writeText(value);const original=el.dataset.label||el.textContent;el.dataset.label=original;el.textContent='Copied';setTimeout(()=>el.textContent=original,2000)}catch{prompt('Copy to clipboard',value)}}
