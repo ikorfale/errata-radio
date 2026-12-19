@@ -148,11 +148,12 @@ def report(by, lines):
     flip = live22 * frozen22 < 0
     lines.extend(["", "## Preregistered verdicts", "",
                   "These verdicts apply only **in this renderer on this evening**.", "",
-                  "The percentages compare the magnitude of median dE. Freezing the follower compares frozen/on "
-                  "with live/on. Turning reverb off compares frozen/off with frozen/on. "
-                  "A change of at least 50% in either direction qualifies.",
-                  f"At 22 UTC, freezing the follower changes the median from {live22:+.3f} to {frozen22:+.3f} dB. "
-                  + ("The sign flip also qualifies." if flip else "There is no sign flip."), "",
+                  "The percentages show how much the magnitude of median dE changed. The follower comparison",
+                  "uses frozen/on relative to live/on. The reverb comparison uses frozen/off relative to frozen/on.",
+                  "A change of at least 50% in either direction qualifies.", "",
+                  f"At 22 UTC with reverb on, median dE was {live22:+.3f} dB with the follower live and",
+                  f"{frozen22:+.3f} dB with it frozen. "
+                  + ("The sign flip also qualifies." if flip else "There was no sign flip."), "",
                   "The last column is the median of the per-note contrast "
                   "`(live/off − live/on) − (frozen/off − frozen/on)`. The preregistered cutoff is ≥ 1 dB.", "",
                   "| Sample | Freeze | Follower contributes | Reverb off | Reverb contributes | Median contrast (dB) |",
