@@ -53,13 +53,37 @@ TRIM_DB = {"deep-night": -0.7, "before-dawn": -2.6, "dawn": -4.4, "morning": -5.
            "afternoon": -5.3, "dusk": -2.8, "night": -2.5}
 
 
+# Stations (19.12, #1025). "" = Longwave, the main station: every code path below is unchanged for it.
+# Another station is a separate radio.py process (RADIO_STATION=<id>, own port and manifest dir) that plays only
+# its own programmes, one per 3-hour block in rotation, with its own seeds, so it never repeats Longwave's hour.
+STATIONS = {"sleep": dict(title="Longwave Sleep", dayparts=["deep-night", "night", "deep-night", "before-dawn"],
+                          voice=False, about="night programmes only, no voices, no pulse")}
+STATION = os.environ.get("RADIO_STATION", "")
+if STATION and STATION not in STATIONS:
+    raise SystemExit("unknown RADIO_STATION %r" % STATION)
+DP_INDEX = {d["id"]: i for i, d in enumerate(DAYPARTS)}
+
+
+def station_dp(hour):
+    """Index into DAYPARTS of the programme playing in this UTC hour (int or int array) on this station."""
+    if not STATION:
+        return (hour % 24) // 3
+    rot = np.array([DP_INDEX[d] for d in STATIONS[STATION]["dayparts"]])
+    return rot[(np.asarray(hour) // 3) % len(rot)]
+
+
 def trim_gain(t):
     """Linear gain per sample; a programme's trim fades in over the first 60 s after it starts."""
     t = np.asarray(t, dtype=float)
     hod = (t // 3600) % 24
     dp = (hod // 3).astype(int)
-    cur = np.array([TRIM_DB.get(d["id"], 0.0) for d in DAYPARTS])[dp]
-    prev = np.array([TRIM_DB.get(d["id"], 0.0) for d in DAYPARTS])[(dp - 1) % 8]
+    trims = np.array([TRIM_DB.get(d["id"], 0.0) for d in DAYPARTS])
+    if STATION:
+        h = (t // 3600).astype(np.int64)
+        cur, prev = trims[station_dp(h)], trims[station_dp(h - 3)]
+    else:
+        cur = trims[dp]
+        prev = trims[(dp - 1) % 8]
     since = t - (t // 10800) * 10800
     w = np.clip(since / 60.0, 0, 1)
     return 10 ** ((prev + (cur - prev) * w) / 20)
@@ -158,9 +182,9 @@ MOON_RANK = 0.45
 
 def movement(hour):
     """hour = integer UTC hours since epoch. The daypart sets the programme, the hour's seed varies it."""
-    r = rng_for("mv", hour)
+    r = rng_for("mv", STATION, hour) if STATION else rng_for("mv", hour)
     hod = hour % 24
-    dp = DAYPARTS[hod // 3]
+    dp = DAYPARTS[int(station_dp(hour))]
     scale = str(r.choice(DP_SCALES[dp["id"]]))
     root = int(r.integers(0, 12))               # drawn always, so every later draw of the hour stays the same
     if hour >= KEY_WALK_FROM:
@@ -732,7 +756,8 @@ class Radio:
                 if hour not in self.vslots:
                     self.vslots = {k: v for k, v in self.vslots.items() if k >= hour - 1}
                     self.mslots = {k: v for k, v in self.mslots.items() if k >= hour - 1}
-                    self.vslots[hour] = set(voice.phrase_slots(hour))
+                    self.vslots[hour] = (set(voice.phrase_slots(hour)) if not STATION or STATIONS[STATION]["voice"]
+                                         else set())
                     self.mslots[hour] = motif_slots(mv, self.vslots[hour])
                 # On a cold seek only a cached vocal may outlive the pad.
                 # The longest augmented melody ends within 1.6 slots.
@@ -935,6 +960,9 @@ class Radio:
                     "motif": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
                                    for e in self.motif_events if e[0] <= self.t < e[1]), None),
                     "voice_engine": "CHIMERA physical-model voice (MIT)", "sky": self._sky(mv)}
+        if STATION:
+            self.now["station"] = {"id": STATION, "title": STATIONS[STATION]["title"], "about": STATIONS[STATION]["about"]}
+            self.now["voice_engine"] = None
         self.t += secs
         return mix
 

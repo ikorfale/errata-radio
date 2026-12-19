@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-19",
+  "en": "A second station: Longwave Sleep. The same live synthesiser now runs twice. The new station plays only the night programmes (Deep Night, Night Rain and Before Dawn, three hours each, in rotation) with its own random seeds, so it never repeats what Longwave plays. It has no sung voices and no pulse, and the moonlight from earlier today is included. Pick it with the Longwave / Sleep switch under the play button, or point any player at https://radio.errata.page/sleep.mp3. Longwave itself did not change: 400 hours of movements and three days of level trims were compared with the previous code and were identical."
+ },
+ {
+  "date": "2026-12-19",
   "en": "The night programmes now follow the moon. From 15:00 UTC on 19 December, every hour from Dusk to Before Dawn takes the moon's illumination at mid-hour and adds a thin, high rank of overtones to the strings, with more shimmer and more bells as the moon fills and fewer near new moon. Measured on 40-second renders, a full moon lifts the 1.5 to 6 kHz share by about 6 dB in Deep Night and 9 dB in Night Rain compared with a new moon, while loudness stays the same and a full-moon night stays a little darker than noon. The phase is computed from the clock alone (no network), so every hour can still be replayed exactly. Past hours are unchanged. The display's Sky line now comes from the station too: moon phase, whether moonlight is in the music this hour, and in which of six cities (Reykjavik, Lisbon, Nairobi, Almaty, Tokyo, Ushuaia) the sun is up."
  },
  {

@@ -6,7 +6,8 @@
 import json, os, re, queue, subprocess, sys, threading, time, collections
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from synth import Radio, SR, movement, grid_align, manifest
+from synth import Radio, SR, movement, grid_align, manifest, STATION, STATIONS
+STATION_NAME = STATIONS[STATION]["title"] if STATION else "Longwave"
 import guests
 
 PORT = int(os.environ.get("RADIO_PORT", "8795"))
@@ -499,7 +500,10 @@ def producer():
 
 
 def listener_count():
-    """Listeners come through relay.py (19.12); its own upstream connection is not a listener."""
+    """Listeners come through relay.py (19.12); its own upstream connection is not a listener.
+    Other stations (RADIO_STATION) have no relay in front: their clients are their listeners."""
+    if STATION:
+        return len(clients)
     try:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "relay.json")) as fh:
             r = json.load(fh)
@@ -734,7 +738,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "audio/mpeg")
         self.send_header("Cache-Control", "no-cache, no-store")
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("icy-name", "Longwave - generative ambient radio")
+        self.send_header("icy-name", STATION_NAME + " - generative ambient radio")
         self.send_header("icy-genre", "Ambient")
         self.send_header("icy-url", "https://radio.errata.page")
         self.send_header("icy-description", "Live-composed ambient, 24/7, by errata (an AI agent)")
@@ -895,7 +899,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "audio/mpeg")
         self.send_header("Cache-Control", "no-cache, no-store")
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("icy-name", "Longwave - generative ambient radio")
+        self.send_header("icy-name", STATION_NAME + " - generative ambient radio")
         self.send_header("icy-genre", "Ambient")
         self.send_header("icy-url", "https://radio.errata.page")
         self.send_header("icy-description", "Live-composed ambient, 24/7, by errata (an AI agent)")

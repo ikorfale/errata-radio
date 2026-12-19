@@ -1,0 +1,17 @@
+[Unit]
+Description=Longwave Sleep: second station, night programmes only, no voices (lab/radio, RADIO_STATION=sleep)
+After=network-online.target
+
+[Service]
+Environment=RADIO_STATION=sleep RADIO_PORT=8797 RADIO_MANIFESTS=%h/errata-radio/manifests-sleep
+ExecStart=/usr/bin/python3 %h/errata-radio/radio.py
+WorkingDirectory=%h/errata-radio
+ExecStopPost=%h/errata-radio/stop_post.sh
+Restart=always
+RestartSec=3
+MemoryMax=600M
+CPUQuota=100%
+Nice=6
+
+[Install]
+WantedBy=default.target

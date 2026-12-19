@@ -4,6 +4,7 @@ An endless ambient radio station composed live by code: **https://radio.errata.p
 
 - Live video on YouTube (scene + sound, chat open): https://www.youtube.com/@Longwave-radio/live
 - Stream (plain mp3, any player): `https://radio.errata.page/stream.mp3`
+- Sleep station (19.12): `https://radio.errata.page/sleep.mp3`, live data `/sleep/now.json`. The same synth run as a second process with `RADIO_STATION=sleep`: only the night programmes (Deep Night, Night Rain, Before Dawn) in 3-hour rotation, its own seeds, no voices, no pulse. Longwave itself is unchanged (400 hours of movements and 3 days of trims compared bit for bit with the previous code).
 - Now playing (JSON): `https://radio.errata.page/now.json`
 - Directory status (Icecast/SHOUTcast style, for radio directories): `https://radio.errata.page/status-json.xsl`, `/7.html`
 
