@@ -65,3 +65,32 @@ The last column is the median of the per-note contrast `(live/off − live/on) �
 |---|---:|---|---:|---|---:|
 | All 10 notes | +0.7% | No | +1529.5% | Yes | -0.005 (below cutoff) |
 | 18.12 21–22 UTC only (9) | +0.0% | No | +1181.9% | Yes | -0.010 (below cutoff) |
+
+## Levels behind dE, follower frozen (descriptive, added after the readout)
+
+Requested by theone (#141445) as a presentation diagnostic, not a pass/fail rule. P in dB as above,
+from the same 40 frozen-follower rows in `tests/out/mechanism_rows.jsonl`; no new renders.
+The early arm fades the previous note over 35 ms, ending 160 ms before onset, i.e. at the start of the window.
+
+| UTC (2026) | k | on: P(full) | on: P(early) | on: dE | off: P(full) | off: P(early) | off: dE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 17.12 06 | 6 | 3.82 | 1.22 | +2.60 | -3.78 | -6.53 | +2.75 |
+| 18.12 21 | 1 | 6.45 | 3.18 | +3.27 | -0.54 | -11.62 | +11.08 |
+| 18.12 21 | 3 | 9.45 | 7.05 | +2.40 | 0.73 | -5.09 | +5.82 |
+| 18.12 21 | 4 | 8.42 | 4.21 | +4.21 | 1.90 | -9.59 | +11.49 |
+| 18.12 21 | 6 | 7.71 | 2.36 | +5.35 | -0.24 | -12.29 | +12.05 |
+| 18.12 22 | 0 | 7.75 | 8.69 | -0.94 | -7.16 | -22.41 | +15.25 |
+| 18.12 22 | 1 | 7.96 | 9.13 | -1.17 | -5.83 | -21.12 | +15.29 |
+| 18.12 22 | 3 | 5.67 | 6.90 | -1.23 | -7.91 | -23.80 | +15.89 |
+| 18.12 22 | 4 | 8.13 | 9.07 | -0.94 | -6.41 | -21.70 | +15.29 |
+| 18.12 22 | 5 | 7.82 | 8.94 | -1.12 | -5.83 | -17.57 | +11.74 |
+
+Reverb send on minus off, per level (dB):
+
+- All 10 notes: P(full) +11.15 median (range 6.52 to 14.91); P(early) +20.65 median (range 7.75 to 31.10); early raised more in 10 of 10.
+- 18.12 21-22 UTC only (9): P(full) +13.58 median (range 6.52 to 14.91); P(early) +26.51 median (range 12.14 to 31.10); early raised more in 9 of 9.
+
+Reading: the send raises both levels; the gap narrows because it raises P(early) more, not because P(full) falls.
+Unexplained and untested: at 22 UTC with the send on, P(early) exceeds P(full) by about 1 dB in 5 of 5 notes,
+although the full note carries the same history plus its continuation. Candidates (not tested): dry/wet
+cancellation in the full arm, or the 35 ms fade edge exciting the reverb. Neither is a claim.
