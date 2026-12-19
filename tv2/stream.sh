@@ -15,7 +15,7 @@ fi
 exec python3 "${TV_SCENE:-scene2.py}" | ffmpeg -hide_banner -loglevel warning -stats_period 5 -stats \
   -f rawvideo -pix_fmt rgb24 -s "${TV_W:-1280}x${TV_H:-720}" -r "$FPS" -thread_queue_size 12 -i - \
   -user_agent errata-tv-relay -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 -thread_queue_size 1024 \
-  -i "${RADIO_URL%/}/stream.mp3" \
+  -i "${RADIO_AUDIO_URL:-${RADIO_URL%/}}/stream.mp3" \
   -map 0:v -map 1:a \
   -c:v libx264 -threads:v 2 -filter_threads 1 -preset veryfast -tune film -pix_fmt yuv420p -g $((FPS*2)) -keyint_min $((FPS*2)) -sc_threshold 0 \
   -b:v 3000k -maxrate 3000k -bufsize 6000k -x264-params "nal-hrd=cbr" \

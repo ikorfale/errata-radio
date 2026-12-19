@@ -498,6 +498,18 @@ def producer():
             os._exit(1)
 
 
+def listener_count():
+    """Listeners come through relay.py (19.12); its own upstream connection is not a listener."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "relay.json")) as fh:
+            r = json.load(fh)
+        if time.time() - r.get("ts", 0) < 10:
+            return r.get("listeners", 0) + max(0, len(clients) - 1)
+    except Exception:
+        pass
+    return len(clients)
+
+
 def fanout(out):
     nbytes = 0
     while True:
@@ -734,7 +746,7 @@ class H(BaseHTTPRequestHandler):
         p = self.path.split("?")[0]
         if p == "/now.json":
             d = dict(state["now"])
-            d["listeners"] = len(clients)
+            d["listeners"] = listener_count()
             d["guests"] = guests.counts()
             d["server_time"] = time.time()
             body = json.dumps(d).encode()
@@ -763,7 +775,7 @@ class H(BaseHTTPRequestHandler):
             # Nothing about the host: no location, no admin, no server software claim.
             n = state["now"]
             title = " - ".join(x for x in (n.get("movement"), n.get("key"), n.get("daypart_title")) if x) or "Longwave"
-            listeners = len(clients)
+            listeners = listener_count()
             if p == "/7.html":
                 body = ("<html><body>%d,1,%d,1000,%d,128,%s</body></html>"
                         % (listeners, listeners, listeners, title.replace(",", " "))).encode()
