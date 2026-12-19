@@ -146,6 +146,16 @@ def walk_root(hour, scale):
     return (7 * fifths_pos(hour) + MODE_OFFSET[scale]) % 12
 
 
+# Moonlight (19.12, #1046): from hour SKY_FROM the moon's illumination at mid-hour (sky.py, pure, so replay needs
+# no recording) colours the night programmes: more shimmer and more bells under a bright moon, a faint shimmer even
+# in Deep Night at full moon, less of both near new moon. Day programmes are untouched. No random draws are added,
+# so every other parameter of the hour stays as it was. Hours before SKY_FROM are unchanged.
+SKY_FROM = 499359                               # 2026-12-19 15:00 UTC
+NIGHT_DP = ("deep-night", "before-dawn", "dusk", "night")
+MOON_SHIMMER = 0.03
+MOON_RANK = 0.45
+
+
 def movement(hour):
     """hour = integer UTC hours since epoch. The daypart sets the programme, the hour's seed varies it."""
     r = rng_for("mv", hour)
@@ -156,7 +166,7 @@ def movement(hour):
     if hour >= KEY_WALK_FROM:
         root = walk_root(hour, scale)
     j = lambda: float(r.uniform(0.8, 1.2))          # per-hour jitter
-    return {"hour": hour, "name": NAMES[(hour * 7) % len(NAMES)], "scale": scale, "root": root,
+    mv = {"hour": hour, "name": NAMES[(hour * 7) % len(NAMES)], "scale": scale, "root": root,
             "key": f"{NOTE[root]} {scale}", "daypart": dp["id"], "daypart_title": dp["title"],
             "slot": float(r.uniform(14, 26) * dp["slot"]), "bpm": float(dp["bpm"] * r.uniform(0.92, 1.08)),
             "bright": float(min(1.0, dp["bright"] * j())), "bell_rate": float(dp["bells"] * j()),
@@ -166,6 +176,21 @@ def movement(hour):
             "pluck": float(min(1.0, dp["pluck"] * j())), "pulse": float(dp["pulse"] * j()),
             "birds": float(dp["birds"] * j()), "rain": float(dp["rain"] * j()), "oct": dp["oct"],
             "pluck_tone": float(r.uniform(0.6, 1.4))}
+    if hour >= SKY_FROM:
+        mv = _moonlight(mv, hour)
+    return mv
+
+
+def _moonlight(mv, hour):
+    import sky
+    m = sky.moon((hour + 0.5) * 3600)
+    mv["moon_illum"], mv["moon_name"] = float(m["illum"]), m["name"]
+    if mv["daypart"] in NIGHT_DP:
+        il = m["illum"]
+        mv["moonlit"] = float(il)                   # harmonics(): a thin silver rank, like daylight's
+        mv["shimmer"] = float(mv["shimmer"] * (0.4 + 1.4 * il) + MOON_SHIMMER * il)
+        mv["bell_rate"] = float(mv["bell_rate"] * (0.6 + 0.8 * il))
+    return mv
 
 
 def midi_hz(m):
@@ -220,6 +245,9 @@ def harmonics(notes, t, mv, r, arc):
     ranks = [(4, 1.0), (6, 0.82), (8, 0.66)]
     if light:
         ranks += [(12, 0.58 * light), (16, 0.35 * light)]
+    moon = mv.get("moonlit", 0.0)                  # only hours from SKY_FROM carry it
+    if moon:
+        ranks += [(10, MOON_RANK * moon), (14, 0.6 * MOON_RANK * moon)]
     for m in notes:
         hz = midi_hz(m)
         pan = r.uniform(-0.7, 0.7)
@@ -612,6 +640,19 @@ def pad_envelope(hold, attack, release):
     return e
 
 
+def _radio_sky(self, mv):
+    """Display only (#1046): moon and which display cities have the sun up, recomputed once a minute.
+    moonlit = the illumination the music used this hour (null when the hour is not coloured by the moon)."""
+    import sky
+    k = int(self.t // 60)
+    if getattr(self, "_sky_k", None) != k:
+        d = sky.sky(self.t)
+        self._sky_k, self._sky_v = k, {"moon": d["moon"], "moonlit": mv.get("moonlit"),
+                                       "sun_up": [c["city"] for c in d["cities"] if c["sun_up"]],
+                                       "cities": [c["city"] for c in d["cities"]]}
+    return self._sky_v
+
+
 class Radio:
     """Renders audio in blocks. Events are scheduled by absolute UTC time and written whole into
     a future buffer, so long tails overlap naturally."""
@@ -883,7 +924,7 @@ class Radio:
                     "slot_seconds": round(mv["slot"], 4), "reverb_seconds": round(mv["rev"], 1),
                     "brightness": round(mv["bright"], 2), "daypart": mv["daypart"], "daypart_title": mv["daypart_title"],
                     "bpm": round(mv["bpm"]), "binaural_beat_hz": round(mv["beat"], 1) if mv["sub"] > 0 else 0,
-                    "layers": [k for k in ("sub", "shimmer", "pluck", "pulse", "birds", "rain") if mv[k] > 0] + ["pad", "bells"] + (["wind"] if mv["noise"] > 0 else []),
+                    "layers": [k for k in ("sub", "shimmer", "pluck", "pulse", "birds", "rain") if mv[k] > 0] + ["pad", "bells"] + (["wind"] if mv["noise"] > 0 else []) + (["moonlight"] if mv.get("moonlit") else []),
                     "cover": "/covers/" + mv["daypart"] + ".jpg", "next_movement_utc": (mv["hour"] + 1) * 3600,
                     "movement_started_utc": h0, "elapsed_in_movement": round(self.t - h0, 1),
                     "slot_index": si, "slot_started_utc": round(h0 + si * mv["slot"], 3),
@@ -893,9 +934,10 @@ class Radio:
                                    for e in self.voice_events if e[0] <= self.t < e[1]), None),
                     "motif": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
                                    for e in self.motif_events if e[0] <= self.t < e[1]), None),
-                    "voice_engine": "CHIMERA physical-model voice (MIT)"}
+                    "voice_engine": "CHIMERA physical-model voice (MIT)", "sky": self._sky(mv)}
         self.t += secs
         return mix
 
 
 import voice  # noqa: E402  (voice imports synth's helpers)
+Radio._sky = _radio_sky
