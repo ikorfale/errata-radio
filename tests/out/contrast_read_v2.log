@@ -1,0 +1,79 @@
+Captures refused at provenance: 0
+2026-12-17 06:00 UTC  pruned; rerender frozen; A0 rows match
+2026-12-17 07:00 UTC  capture-time freeze (cached copy frozen; rerender control 13/13 bit-identical (verifies the rebuild procedure, not hour 499302))
+2026-12-17 21:00 UTC  capture-time freeze (cached copy from live cache 2026-12-18 07:08Z (capture 2, 17.12 21-22 UTC; prov clean at e8f3b5b, 22/22 planned slots cached))
+2026-12-17 22:00 UTC  capture-time freeze (cached copy from live cache 2026-12-18 07:08Z (capture 2, 17.12 21-22 UTC; prov clean at e8f3b5b, 22/22 planned slots cached))
+2026-12-18 06:00 UTC  capture-time freeze (live cache 2026-12-18 09:4xZ)
+2026-12-18 07:00 UTC  capture-time freeze (live cache 2026-12-18 09:4xZ)
+2026-12-18 21:00 UTC  capture-time freeze (cached copy from live cache 2026-12-18 23:17Z (capture 4, 18.12 21-22 UTC; prov clean at a452b97, code sha equal to e8f3b5b capture, 25/25 planned slots cached))
+2026-12-18 22:00 UTC  capture-time freeze (cached copy from live cache 2026-12-18 23:17Z (capture 4, 18.12 21-22 UTC; prov clean at a452b97, code sha equal to e8f3b5b capture, 25/25 planned slots cached))
+check 1 identity passed
+check 2 order (5 A0/A0' PCM pairs) passed
+check 3 target unchanged passed
+check 4 no harm passed
+
+Flips among R A0 rejections. Underpowered means R < 8, no verdict.
+Primary D replaces the denominator only. Secondary S1 shortens the tail.
+Secondary S2 removes both effects. S2 only is not attributable.
+Secondary G measures gain sensitivity. A G flip gives no evidence of masking.
+
+(a) All hours (UTC)
+2026-12-17 06:00  n=1 R=1  D=1 underpowered  S1=0 underpowered  S2=1 underpowered  G=1 underpowered  S2 only=0
+    descriptive D x S1, 1/1 complete: both 0, D only 1, tail only 0, neither 0
+2026-12-17 07:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-17 21:00  n=3 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-17 22:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-17 day  n=4 R=1  D=1 underpowered  S1=0 underpowered  S2=1 underpowered  G=1 underpowered  S2 only=0
+    descriptive D x S1, 1/1 complete: both 0, D only 1, tail only 0, neither 0
+2026-12-18 06:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-18 07:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-18 21:00  n=6 R=4  D=4 underpowered  S1=0 underpowered  S2=1 underpowered  G=4 underpowered  S2 only=0
+    descriptive D x S1, 4/4 complete: both 0, D only 4, tail only 0, neither 0
+2026-12-18 22:00  n=6 R=5  D=5 underpowered  S1=0 underpowered  S2=0 underpowered  G=5 underpowered  S2 only=0
+    descriptive D x S1, 5/5 complete: both 0, D only 5, tail only 0, neither 0
+2026-12-18 day  n=12 R=9  D=9 yes  S1=0 no  S2=1 no  G=9 yes  S2 only=0
+    descriptive D x S1, 9/9 complete: both 0, D only 9, tail only 0, neither 0
+TOTAL  n=16 R=10  D=10 yes  S1=0 no  S2=2 no  G=10 yes  S2 only=0
+descriptive, rule unchanged: 10 complete pairs of 10 frozen A0-rejected notes
+             tail yes   tail no
+D yes               0        10
+D no                0         0
+both rescued: 0 observed, 0-0 if missing outcomes went either way
+
+(b) Without 17.12 06 UTC
+2026-12-17 07:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-17 21:00  n=3 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-17 22:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-17 day  n=3 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-18 06:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-18 07:00  n=0 R=0  D=0 underpowered  S1=0 underpowered  S2=0 underpowered  G=0 underpowered  S2 only=0
+    descriptive D x S1, 0/0 complete: both 0, D only 0, tail only 0, neither 0
+2026-12-18 21:00  n=6 R=4  D=4 underpowered  S1=0 underpowered  S2=1 underpowered  G=4 underpowered  S2 only=0
+    descriptive D x S1, 4/4 complete: both 0, D only 4, tail only 0, neither 0
+2026-12-18 22:00  n=6 R=5  D=5 underpowered  S1=0 underpowered  S2=0 underpowered  G=5 underpowered  S2 only=0
+    descriptive D x S1, 5/5 complete: both 0, D only 5, tail only 0, neither 0
+2026-12-18 day  n=12 R=9  D=9 yes  S1=0 no  S2=1 no  G=9 yes  S2 only=0
+    descriptive D x S1, 9/9 complete: both 0, D only 9, tail only 0, neither 0
+TOTAL  n=15 R=9  D=9 yes  S1=0 no  S2=1 no  G=9 yes  S2 only=0
+descriptive, rule unchanged: 9 complete pairs of 9 frozen A0-rejected notes
+             tail yes   tail no
+D yes               0         9
+D no                0         0
+both rescued: 0 observed, 0-0 if missing outcomes went either way
+
+VERDICTS (gate measurements only)
+primary D: yes  (a) yes, (b) yes
+secondary S1: no  (a) no, (b) no
+secondary S2: no  (a) no, (b) no
+secondary G: yes  (a) yes, (b) yes
+Replacing the measured denominator rescues the gate with unchanged post-onset audio.

@@ -1,0 +1,21 @@
+Completed A0 (16 renders)
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499342, 0, 1): stereo [-150,0) ms max_abs=8.3268141731762668e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=6.4538811564429643e-07 bit_equal=False
+S1 vs A0 ('masking-1797465600-v2-6-7.jsonl', 499302, 6, 4): stereo [-150,0) ms max_abs=3.7390063278852637e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=2.676767979492567e-07 bit_equal=False
+S1 vs A0 ('masking-1797465600-v2-21-22.jsonl', 499317, 4, 4): stereo [-150,0) ms max_abs=1.0430335815603264e-06 bit_equal=False  gate mono [-160,-10) ms max_abs=7.8099804112774507e-07 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499342, 5, 1): stereo [-150,0) ms max_abs=1.3841304059847293e-06 bit_equal=False  gate mono [-160,-10) ms max_abs=1.2507676450668193e-06 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499342, 4, 1): stereo [-150,0) ms max_abs=1.1815907896561839e-06 bit_equal=False  gate mono [-160,-10) ms max_abs=8.8941718279222926e-07 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499341, 5, 1): stereo [-150,0) ms max_abs=2.4720798030841706e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=1.8315625141540615e-07 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499341, 5, 3): stereo [-150,0) ms max_abs=1.0611818851535837e-05 bit_equal=False  gate mono [-160,-10) ms max_abs=7.657502896551982e-06 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499342, 1, 1): stereo [-150,0) ms max_abs=2.291757769334879e-06 bit_equal=False  gate mono [-160,-10) ms max_abs=1.6815765150335338e-06 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499342, 7, 1): stereo [-150,0) ms max_abs=1.6687974924156634e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=1.4793122249390223e-07 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499342, 3, 1): stereo [-150,0) ms max_abs=1.413040248032793e-06 bit_equal=False  gate mono [-160,-10) ms max_abs=1.1508966435980206e-06 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499341, 1, 1): stereo [-150,0) ms max_abs=3.0690665175914233e-08 bit_equal=False  gate mono [-160,-10) ms max_abs=2.4390329478318762e-08 bit_equal=False
+S1 vs A0 ('masking-1797465600-v2-21-22.jsonl', 499317, 1, 4): stereo [-150,0) ms max_abs=6.7547770860043599e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=4.8484853104602266e-07 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499341, 4, 1): stereo [-150,0) ms max_abs=2.174731971171795e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=1.4640143689015339e-07 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499341, 3, 1): stereo [-150,0) ms max_abs=9.8727127612052712e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=6.6574975793320945e-07 bit_equal=False
+S1 vs A0 ('masking-1797552000-v2-21-22.jsonl', 499341, 6, 1): stereo [-150,0) ms max_abs=1.2807854599117263e-07 bit_equal=False  gate mono [-160,-10) ms max_abs=1.1197806348839379e-07 bit_equal=False
+S1 vs A0 ('masking-1797465600-v2-21-22.jsonl', 499317, 7, 4): stereo [-150,0) ms max_abs=2.1425755059034657e-08 bit_equal=False  gate mono [-160,-10) ms max_abs=1.8944715907132093e-08 bit_equal=False
+Completed CF, S1, S2, G (64 renders)
+Completed A0' (5 renders)
+tests/out/contrast_rows_v2.jsonl
+rc=0
