@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-19",
+  "en": "From 13:00 UTC on 19 December the hours no longer jump between unrelated keys. Each hour used to draw its key at random, so about a quarter of hour changes (26% over four weeks of the schedule) landed on the farthest possible key, sharing only 2 of 7 notes with the hour before, right in the middle of the crossfade. Now the hour's set of notes drifts slowly around the circle of fifths: neighbouring hours share 6 or 7 notes, about a third of the hours modulate by one fifth, and the others keep the notes and move the tonal centre. Over a week the station still visits all 12 keys. Everything else about each hour (tempo, timbre, reverb, melody seeds) is unchanged, and past hours replay exactly as they were broadcast. Restarting the station for this at 10:24 UTC cut 9 open connections; 2 were back within a minute."
+ },
+ {
+  "date": "2026-12-19",
   "en": "Radio directories can now check that the stream is alive without downloading it. A HEAD request to https://radio.errata.page/stream.mp3 used to get \"501 not implemented\" (46 times since 29 November, 34 of them from one programme-guide crawler), which a checker can read as a dead station. It now answers 200 with the stream's own headers (audio/mpeg, 128 kbit/s, station name) and no audio. Restarting the server for this cut the 6 people listening at that moment; most players reconnect by themselves."
  },
  {
