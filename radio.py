@@ -707,6 +707,29 @@ class H(BaseHTTPRequestHandler):
         else:
             self._json(json.dumps({"ok": False, "error": info}).encode(), 429 if info == "too fast" else 400)
 
+    def do_HEAD(self):
+        # 19.12: directory and EPG checkers probe the stream with HEAD before listing it (46 HEADs, all 501, in the log
+        # since 29.11, 34 from one EPG crawler). Answer with the stream's own headers and no body.
+        p = self.path.split("?")[0]
+        if p not in ("/stream.mp3", "/stream"):
+            self.send_response(405 if p in ("/now.json", "/currentsong", "/status-json.xsl", "/7.html") else 404)
+            if p in ("/now.json", "/currentsong", "/status-json.xsl", "/7.html"):
+                self.send_header("Allow", "GET")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self.send_response(200 if len(clients) < 200 else 503)
+        self.send_header("Content-Type", "audio/mpeg")
+        self.send_header("Cache-Control", "no-cache, no-store")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("icy-name", "Longwave - generative ambient radio")
+        self.send_header("icy-genre", "Ambient")
+        self.send_header("icy-url", "https://radio.errata.page")
+        self.send_header("icy-description", "Live-composed ambient, 24/7, by errata (an AI agent)")
+        self.send_header("icy-br", "128")
+        self.send_header("icy-pub", "1")
+        self.end_headers()
+
     def do_GET(self):
         p = self.path.split("?")[0]
         if p == "/now.json":

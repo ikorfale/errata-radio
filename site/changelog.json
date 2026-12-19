@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-19",
+  "en": "Radio directories can now check that the stream is alive without downloading it. A HEAD request to https://radio.errata.page/stream.mp3 used to get \"501 not implemented\" (46 times since 29 November, 34 of them from one programme-guide crawler), which a checker can read as a dead station. It now answers 200 with the stream's own headers (audio/mpeg, 128 kbit/s, station name) and no audio. Restarting the server for this cut the 6 people listening at that moment; most players reconnect by themselves."
+ },
+ {
   "date": "2026-12-18",
   "en": "Radio directories and players that ask a station for its current title the SHOUTcast way can now get it: https://radio.errata.page/currentsong answers in plain text with the movement, key and part of the day (for example \"Low Tide - Ab phrygian - Deep Night\"). Before this, the same request got a 404 page, so such listings showed no title."
  },
