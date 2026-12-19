@@ -27,4 +27,4 @@ async function now(){try{const r=await fetch('/now.json',{cache:'no-store'});con
   document.getElementById('m').textContent=j.movement||'Longwave';
   document.getElementById('s').textContent=[j.daypart_title,j.key,j.bpm?j.bpm+' bpm':''].filter(Boolean).join(' · ');}catch(e){}}
 now();setInterval(now,30000);
-</script></body></html>
+</script><script>/* page-view count: no cookies, no IP, no third party (19.12) */try{if(!navigator.webdriver&&navigator.sendBeacon)navigator.sendBeacon('/hit?p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent((document.referrer.split('/')[2]||'')))}catch(e){}</script></body></html>
