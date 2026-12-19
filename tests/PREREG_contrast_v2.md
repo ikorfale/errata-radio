@@ -87,3 +87,12 @@ re-render shows the procedure reproduces cached phrases; it does not show 06 equ
   (its pool notes dropped, R recounted; R < 8 = underpowered in that reading).
 - (a) and (b) give the same band: that is the verdict, and the slip does not decide it.
   They differ: the arm is reported as **not settled by this capture** (both bands printed), not read either way.
+
+## Amendment A1 (2026-12-19 00:04 UTC, before the pool is frozen and before any v2 arm is rendered)
+The gate paragraph above says tb is read over "the 0.15 s after onset". That is wrong about the code the captures ran:
+without `MASK_EQ` (no capture set it; it is a MASK_ override and would have refused the capture), `tests/masking.py`
+reads the after side over the note's onset window, from onset + 0.04 s to onset + 0.8 x min(note length, 1.2 s); only
+P uses the 0.15 s before window (onset - 0.16 to - 0.01 s). The frozen gate is **what the captures computed**, so
+check 1 and every arm use that window. Consequence for reading: (T) is wider than written, since a ringing previous
+note overlaps a longer after window; S2's end point (0.16 s before onset) is unchanged. Found by the v2 code review
+(dry run on non-v2 hours 499333-4 only). Code: contrast_pool_v2.py, contrast_run_v2.py, contrast_read_v2.py.
