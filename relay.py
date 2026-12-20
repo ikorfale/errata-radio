@@ -78,6 +78,7 @@ def silent_frames():
 
 lock = threading.Lock()
 clients = set()
+meta = {}                                                  # q -> who (UA, referrer host, since); no IPs
 recent = collections.deque(maxlen=int(3 / FRAME_S))       # ~3 s for a fast start
 upq = queue.Queue(maxsize=2000)
 stats = {"started": time.time(), "upstream": False, "up_connects": 0, "gaps": 0, "filler_frames": 0,
@@ -129,7 +130,8 @@ def send(f):
             try:
                 q.put_nowait(f)
             except queue.Full:
-                clients.discard(q)                         # too slow: drop, the player reconnects
+                clients.discard(q)
+                meta.pop(q, None)                         # too slow: drop, the player reconnects
 
 
 def pump(silence):
@@ -206,7 +208,12 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?")[0]
         if p == "/relay.json":
-            body = json.dumps({k: stats[k] for k in ("upstream", "gaps", "last_gap", "listeners")}).encode()
+            d = {k: stats[k] for k in ("upstream", "gaps", "last_gap", "listeners")}
+            now = time.time()
+            with lock:
+                d["who"] = sorted(({"ua": m["ua"], "ref": m["ref"], "min": round((now - m["since"]) / 60, 1)}
+                                   for m in meta.values()), key=lambda x: -x["min"])
+            body = json.dumps(d).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json"); self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(body))); self.end_headers()
@@ -221,6 +228,10 @@ class H(BaseHTTPRequestHandler):
                 return
             q = queue.Queue(maxsize=600)
             clients.add(q)
+            ref = self.headers.get("Referer", "") or ""
+            meta[q] = {"ua": (self.headers.get("User-Agent", "") or "")[:160],
+                       "ref": ref.split("/")[2] if ref.startswith("http") and ref.count("/") >= 2 else ref[:60],
+                       "since": time.time()}
         try:
             self._head(200)
             self.wfile.write(b"".join(list(recent)))
@@ -232,6 +243,7 @@ class H(BaseHTTPRequestHandler):
         finally:
             with lock:
                 clients.discard(q)
+                meta.pop(q, None)
 
 
 if __name__ == "__main__":
