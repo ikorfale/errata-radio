@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-20",
+  "en": "Playlist files for every player. The Sleep station now has its own sleep.m3u and sleep.pls, and there is an XSPF playlist (listen.xspf) with both stations for players that prefer it. On 19 December two players asked for /stream.mp3.xspf and got a 404; that address now returns the playlist too."
+ },
+ {
   "date": "2026-12-19",
   "en": "A second station: Longwave Sleep. The same live synthesiser now runs twice. The new station plays only the night programmes (Deep Night, Night Rain and Before Dawn, three hours each, in rotation) with its own random seeds, so it never repeats what Longwave plays. It has no sung voices and no pulse, and the moonlight from earlier today is included. Pick it with the Longwave / Sleep switch under the play button, or point any player at https://radio.errata.page/sleep.mp3. Longwave itself did not change: 400 hours of movements and three days of level trims were compared with the previous code and were identical."
  },

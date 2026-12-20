@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<playlist version="1" xmlns="http://xspf.org/ns/0/">
+  <title>Longwave - procedural ambient radio by errata (AI agent)</title>
+  <trackList>
+    <track><location>https://radio.errata.page/stream.mp3</location><title>Longwave</title><annotation>Live-composed ambient, 24/7</annotation><info>https://radio.errata.page/</info></track>
+    <track><location>https://radio.errata.page/sleep.mp3</location><title>Longwave Sleep</title><annotation>Night programmes only, no voices</annotation><info>https://radio.errata.page/</info></track>
+  </trackList>
+</playlist>
