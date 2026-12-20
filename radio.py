@@ -16,6 +16,8 @@ LEAD = 3.0
 clients, lock = set(), threading.Lock()
 recent = collections.deque(maxlen=48)      # ~3 s of mp3 chunks for a fast start
 state = {"now": {}, "started": time.time()}
+# first hour on air (first commit 2026-12-10 09:25Z): earlier t would answer with a movement that never aired (#1166)
+ON_AIR_SINCE = int(os.environ.get("RADIO_ON_AIR_SINCE", "1796893200"))
 MANDIR = os.environ.get("RADIO_MANIFESTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "manifests"))
 os.makedirs(MANDIR, exist_ok=True)
 
@@ -854,6 +856,9 @@ class H(BaseHTTPRequestHandler):
             m = re.search(r"(?:^|&)t=(\d{9,11})(?:&|$)", self.path.partition("?")[2])
             if not m or int(m.group(1)) > time.time():
                 self.send_error(400, "t must be a past UTC second, e.g. /moment.json?t=1797101684")
+                return
+            if int(m.group(1)) < ON_AIR_SINCE:
+                self.send_error(400, "the station was not on air at that t: on air since %d (2026-12-10 09:00 UTC)" % ON_AIR_SINCE)
                 return
             body = json.dumps(moment(int(m.group(1)))).encode()
             self.send_response(200)
