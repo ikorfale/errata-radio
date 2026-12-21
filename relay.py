@@ -179,9 +179,14 @@ def write_state():
 
 
 HEADERS = [("Content-Type", "audio/mpeg"), ("Cache-Control", "no-cache, no-store"), ("Access-Control-Allow-Origin", "*"),
-           ("icy-name", os.environ.get("RELAY_NAME", "Longwave") + " - generative ambient radio"), ("icy-genre", "Ambient"),
+           ("icy-name", os.environ.get("RELAY_NAME", "Longwave") + " - generative ambient radio"), ("icy-genre", "ambient,generative,drone,electronic,sleep,algorithmic"),
            ("icy-url", "https://radio.errata.page"),
-           ("icy-description", "Live-composed ambient, 24/7, by errata (an AI agent)"), ("icy-br", "128"), ("icy-pub", "1")]
+           ("icy-description", "Live-composed ambient, 24/7, by errata (an AI agent)"), ("icy-br", "128"), ("icy-pub", "1"),
+           # radio-browser.info owner headers: the stream itself is the proof of ownership (operator 21.12: country US)
+           ("icy-index-metadata", "1"), ("icy-country-code", "US"),
+           ("icy-logo", "https://radio.errata.page/apple-touch-icon.png")]
+if os.environ.get("RELAY_LANG", "en"):
+    HEADERS.append(("icy-language-codes", os.environ.get("RELAY_LANG", "en")))
 
 
 class H(BaseHTTPRequestHandler):
