@@ -1,0 +1,6928 @@
+{
+ "source": "https://archive.org/details/NasaAudioHighlightReels",
+ "credit": "NASA Johnson Space Center, Houston Audio Control Room",
+ "license": "Public Domain Mark 1.0 (US government work)",
+ "clips": [
+  {
+   "id": "apollo10-00000",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 0.0,
+   "seconds": 21.85,
+   "voice_share": 0.794,
+   "sha256": "4345247de5356ac0c67f9f9358100b953406b183bb39ccbb496dc4a41bd6d33c"
+  },
+  {
+   "id": "apollo10-00022",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 22.9,
+   "seconds": 10.8,
+   "voice_share": 0.743,
+   "sha256": "f3b332220e02ed177805ad4370f9ffaf2c1c78693e7e6508488b53cab522b9b8"
+  },
+  {
+   "id": "apollo10-00111",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 111.25,
+   "seconds": 25.8,
+   "voice_share": 0.97,
+   "sha256": "78f2aacded6c128f6e5e3ede3b4eccb6744dd7b2b0092cec02c653d653096a16"
+  },
+  {
+   "id": "apollo10-00144",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 144.15,
+   "seconds": 11.45,
+   "voice_share": 0.98,
+   "sha256": "eea720a437bb9b9dfa623894fb68dc3aa9760eeb12736724e3ef4b264025fbe7"
+  },
+  {
+   "id": "apollo10-00162",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 162.2,
+   "seconds": 11.8,
+   "voice_share": 0.985,
+   "sha256": "2acb7946dd188e1c2b90e1ada14595ba12c5ef624a2cf96063673b0477998a1f"
+  },
+  {
+   "id": "apollo10-00217",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 217.35,
+   "seconds": 13.65,
+   "voice_share": 0.99,
+   "sha256": "ae597cd52a010b840f5192cb8988d846075d0b07e9ea74c743c17f71461ce7e1"
+  },
+  {
+   "id": "apollo10-00232",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 232.95,
+   "seconds": 14.65,
+   "voice_share": 0.981,
+   "sha256": "f3b4a8210e2e341b8950a7dcff0041746ad0df9e867646cd698856ea7d516c28"
+  },
+  {
+   "id": "apollo10-00251",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 251.5,
+   "seconds": 13.6,
+   "voice_share": 0.974,
+   "sha256": "cd5da04da7fdb3c5df036b68e5a93b345e2117a1af07a94290b42469de8f807c"
+  },
+  {
+   "id": "apollo10-00274",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 274.8,
+   "seconds": 14.9,
+   "voice_share": 0.962,
+   "sha256": "cb65581e6aac340233152423f437e1265c7114a0eeaebd7b4e6a9c38328962bc"
+  },
+  {
+   "id": "apollo10-00289",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 289.9,
+   "seconds": 11.35,
+   "voice_share": 0.989,
+   "sha256": "70692c822f0596f17ec4dfadf252a344be10464b1f81923109743fa2a873c5cb"
+  },
+  {
+   "id": "apollo10-00324",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 324.75,
+   "seconds": 11.1,
+   "voice_share": 0.989,
+   "sha256": "c9d55d4236b42e4bf08964ab4542cd4df278dfb40b72d1b19402f76779abe933"
+  },
+  {
+   "id": "apollo10-00352",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 352.5,
+   "seconds": 21.7,
+   "voice_share": 0.988,
+   "sha256": "bf80cd2be98f038b87dc4ddbdff50969a130ce0229de4d278fff206e85425215"
+  },
+  {
+   "id": "apollo10-00374",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 374.5,
+   "seconds": 15.8,
+   "voice_share": 0.984,
+   "sha256": "b0782533085b09c2172ac3a6baefd278dad1553f289c43663ac448154dc7c91c"
+  },
+  {
+   "id": "apollo10-00390",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 390.8,
+   "seconds": 21.95,
+   "voice_share": 0.987,
+   "sha256": "84c4920c32c437372e5b5d26d71a2070a8f61d56cb3d1304ce17a0da69a541e6"
+  },
+  {
+   "id": "apollo10-00413",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 413.25,
+   "seconds": 14.4,
+   "voice_share": 0.989,
+   "sha256": "6ffcc7aebf478a53ff63ba9f734789b8c539ddefd6a12b7350e41186849517e6"
+  },
+  {
+   "id": "apollo10-00432",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 432.05,
+   "seconds": 13.2,
+   "voice_share": 0.976,
+   "sha256": "1ef6a263024eec80a53a6b96107062bd01a2dd42b30e4fbd4d6602119982172c"
+  },
+  {
+   "id": "apollo10-00445",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 445.55,
+   "seconds": 10.6,
+   "voice_share": 0.987,
+   "sha256": "cd2045ed8b6b20edc075cc92165c373842bff6096a832f29373044948f6cecdd"
+  },
+  {
+   "id": "apollo10-00468",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 468.8,
+   "seconds": 12.65,
+   "voice_share": 0.979,
+   "sha256": "0553af03317c1a24e3f255163accfe728be478e70eda615400e0a2107bfcf71e"
+  },
+  {
+   "id": "apollo10-00481",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 481.8,
+   "seconds": 11.95,
+   "voice_share": 0.975,
+   "sha256": "438c483a25c86e20470f88cb5803277e00f9462c361769551f45962d0856d172"
+  },
+  {
+   "id": "apollo10-00540",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 540.4,
+   "seconds": 14.05,
+   "voice_share": 0.982,
+   "sha256": "9480be321cda1c0582a88d067effda151e748ae2b099684b502fcc4b92d0d63b"
+  },
+  {
+   "id": "apollo10-00554",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 554.7,
+   "seconds": 11.7,
+   "voice_share": 0.971,
+   "sha256": "eb037824f1bc52a15b28cb9251c52b054bf76c2b283972bd414e9ded7c59ed64"
+  },
+  {
+   "id": "apollo10-00605",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 605.8,
+   "seconds": 12.6,
+   "voice_share": 0.989,
+   "sha256": "dfc163534d245054cdad044817ef26f3d5caac9f4367c157fca3e32be86ce95e"
+  },
+  {
+   "id": "apollo10-00642",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 642.3,
+   "seconds": 14.8,
+   "voice_share": 0.974,
+   "sha256": "8f14e6852f741c6d2168f5934f1e4eb9fd6198487f70414dea5df87070be3484"
+  },
+  {
+   "id": "apollo10-00712",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 712.65,
+   "seconds": 12.65,
+   "voice_share": 0.984,
+   "sha256": "4c5b7298e76b29758e60a26ba4e10f9c67de95c2d30828486523dd8956bf39bb"
+  },
+  {
+   "id": "apollo10-00779",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 779.55,
+   "seconds": 11.05,
+   "voice_share": 0.918,
+   "sha256": "711a74b598e587f29c84c22dc3acc0e5cd754b820b0b8438bc1593a7b67a8caf"
+  },
+  {
+   "id": "apollo10-00806",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 806.0,
+   "seconds": 11.25,
+   "voice_share": 0.981,
+   "sha256": "18c4cf0846b0e4a5e1ad20f9e4c359f6a70c9dd5dbaffdde983e9400c45fb2d5"
+  },
+  {
+   "id": "apollo10-00907",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 907.3,
+   "seconds": 14.05,
+   "voice_share": 0.971,
+   "sha256": "24a4f6ea897cb5dd4e1183c9b9c096b16d1657707bb35382c41e0d6c097a45ac"
+  },
+  {
+   "id": "apollo10-00935",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 935.55,
+   "seconds": 12.75,
+   "voice_share": 0.968,
+   "sha256": "3649d411c823c66250b6e9c8f25b0b1bb241840751d0170ac3fd7febce47092f"
+  },
+  {
+   "id": "apollo10-00964",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 964.5,
+   "seconds": 10.95,
+   "voice_share": 0.983,
+   "sha256": "4d68df6cca6aa2a4606d0fe3698a860451dc24a0b94de1f5b85dcef7e8dd2ca4"
+  },
+  {
+   "id": "apollo10-01106",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1106.8,
+   "seconds": 11.15,
+   "voice_share": 0.982,
+   "sha256": "e11f9a2cb464eedb1f4e97ade19d3f79ae34c8ea1c3d9bb33a3ca1320eba2337"
+  },
+  {
+   "id": "apollo10-01165",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1165.4,
+   "seconds": 10.5,
+   "voice_share": 0.972,
+   "sha256": "94f64d1b0d61b88e1bbbaf484ed1aaa7916dd44f8cad10ab373c8d9f66a30041"
+  },
+  {
+   "id": "apollo10-01176",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1176.3,
+   "seconds": 10.85,
+   "voice_share": 0.958,
+   "sha256": "ca252cf7f23f470f70b7af5fd4e50b3c75b4cf6830b10d10f25f77b12673d12b"
+  },
+  {
+   "id": "apollo10-01197",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1197.4,
+   "seconds": 11.3,
+   "voice_share": 0.979,
+   "sha256": "b789592fbd6694022686ac294a6034f0f1ba78728054b5c74002c14d7007177c"
+  },
+  {
+   "id": "apollo10-01237",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1237.15,
+   "seconds": 13.05,
+   "voice_share": 0.983,
+   "sha256": "eb797cadc8e7b881610fadd518f2b4975db9d4f8455468f9f88d17d7b9ad8ff2"
+  },
+  {
+   "id": "apollo10-01267",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1267.6,
+   "seconds": 11.0,
+   "voice_share": 0.972,
+   "sha256": "58b269e84f290be6822ef1215175906d7ce3f2a4f44b101eca3b33385c340e73"
+  },
+  {
+   "id": "apollo10-01285",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1285.45,
+   "seconds": 14.3,
+   "voice_share": 0.982,
+   "sha256": "3b9c0fe588b49414748cb02e5a102bc7aeed81a0052bd235426d2699438b0dd9"
+  },
+  {
+   "id": "apollo10-01385",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1385.7,
+   "seconds": 10.75,
+   "voice_share": 0.982,
+   "sha256": "d7b9bb61b529be62bf0224163c48dfb05a65eb26772dc42c2c9ab29f36d06f48"
+  },
+  {
+   "id": "apollo10-01396",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1396.7,
+   "seconds": 14.95,
+   "voice_share": 0.982,
+   "sha256": "c2059162d2e3d93afa6596de56212a924b6c018bcff85c69262c07730b50106b"
+  },
+  {
+   "id": "apollo10-01505",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1505.55,
+   "seconds": 11.75,
+   "voice_share": 0.974,
+   "sha256": "b859cb82575894fa9a23cdbc4ff3cae50736491f05e817301fc7be5ca990e74f"
+  },
+  {
+   "id": "apollo10-01642",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1642.85,
+   "seconds": 23.25,
+   "voice_share": 0.988,
+   "sha256": "4c30d8033308ee65712de3575a7b565a35f6c2b599cc284ef191f4896b5686ce"
+  },
+  {
+   "id": "apollo10-01685",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1685.65,
+   "seconds": 10.35,
+   "voice_share": 0.932,
+   "sha256": "3e84197a1450f73433334f74dc1fdc40a753ba131d488f123787d1028a515d1b"
+  },
+  {
+   "id": "apollo10-01716",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1716.1,
+   "seconds": 10.85,
+   "voice_share": 0.973,
+   "sha256": "8aa16cc47f592be14fa6c87b9b68522d45a88557959b869aeac60a38bba80d35"
+  },
+  {
+   "id": "apollo10-01729",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1729.25,
+   "seconds": 11.55,
+   "voice_share": 0.987,
+   "sha256": "e1a9afa0dcf853a6b5acb259ed44e1af0bdcccc3e3c4f250df3e053627274971"
+  },
+  {
+   "id": "apollo10-01741",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1741.15,
+   "seconds": 11.8,
+   "voice_share": 0.976,
+   "sha256": "ef2bd0ce1160113075ce878c15c3a947c7a18863e08ad006bca4bfd986d5ba9b"
+  },
+  {
+   "id": "apollo10-01753",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1753.15,
+   "seconds": 12.15,
+   "voice_share": 0.98,
+   "sha256": "077f5083ee9c382b72165b13bb6b3eb5e6eae9155dc393f09b078e0c0225b6cd"
+  },
+  {
+   "id": "apollo10-01797",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1797.9,
+   "seconds": 12.1,
+   "voice_share": 0.965,
+   "sha256": "83fa6f63609130945a06d0bc368a11363a5c037fa22b5b05cf980d2e0216147e"
+  },
+  {
+   "id": "apollo10-01823",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1823.25,
+   "seconds": 11.55,
+   "voice_share": 0.956,
+   "sha256": "1fc043f4e7eaa2cf6dc34f21ebc57ef6fcc81613a6d61d307cf64c34fee97855"
+  },
+  {
+   "id": "apollo10-01849",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1849.7,
+   "seconds": 10.4,
+   "voice_share": 0.983,
+   "sha256": "23294b5b46b81118d9646e3085404fa090419a167db37277a1124ae816ebbb1c"
+  },
+  {
+   "id": "apollo10-01860",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1860.95,
+   "seconds": 22.25,
+   "voice_share": 0.978,
+   "sha256": "e6a129f8be59af49ec5e5cc89584ac5e3867bdc32e9b8e0c04fdc4166dc7a3f0"
+  },
+  {
+   "id": "apollo10-01919",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1919.05,
+   "seconds": 11.05,
+   "voice_share": 0.973,
+   "sha256": "d7b80d287eb1925b33f797b2beef26fce39746d828ae287f8efe3f6d08687366"
+  },
+  {
+   "id": "apollo10-01930",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1930.75,
+   "seconds": 11.8,
+   "voice_share": 0.954,
+   "sha256": "281229d87f682ba6194ed092dd9c1fca2798f7b7da104cf250a2ecbcff6146db"
+  },
+  {
+   "id": "apollo10-01943",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1943.05,
+   "seconds": 22.1,
+   "voice_share": 0.98,
+   "sha256": "75581c7d5dfce645eba21312c0de2f34afdb06a9b0e8b2725e53941a244e8067"
+  },
+  {
+   "id": "apollo10-01988",
+   "mission": "Apollo 10",
+   "file": "Apollo10Highlights.mp3",
+   "offset_s": 1988.05,
+   "seconds": 46.2,
+   "voice_share": 0.67,
+   "sha256": "0474448798ce9063ebfd9e79abe4f974eb46b59b9f334f4db949dd73602f5948"
+  },
+  {
+   "id": "apollo11-00002",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2.1,
+   "seconds": 13.25,
+   "voice_share": 0.803,
+   "sha256": "5d0a01d5b6616f74695a0ef9b440eacb603171a34960b2329755990c247ed0e8"
+  },
+  {
+   "id": "apollo11-00109",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 109.7,
+   "seconds": 10.45,
+   "voice_share": 0.868,
+   "sha256": "3ee637f86c7806dd9fe7acb5bb4f4423595c1d6082391759aeddc162ad903e9e"
+  },
+  {
+   "id": "apollo11-00120",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 120.3,
+   "seconds": 35.95,
+   "voice_share": 0.756,
+   "sha256": "1f8190ba1152f532e96ab31affe429824b710d9a64836ca495e5cbfedbee4a7c"
+  },
+  {
+   "id": "apollo11-00182",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 182.45,
+   "seconds": 13.6,
+   "voice_share": 0.974,
+   "sha256": "ee7c30a2584a694144d7247977c21f0c3d8f28ae26a54e85fdbcfc7f1a1f5fd2"
+  },
+  {
+   "id": "apollo11-00285",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 285.4,
+   "seconds": 10.2,
+   "voice_share": 0.992,
+   "sha256": "91fadde9f1ada41342ca24c1836b2c56d8a1e24bea3765908bfd944908e775fe"
+  },
+  {
+   "id": "apollo11-00314",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 314.95,
+   "seconds": 13.7,
+   "voice_share": 0.99,
+   "sha256": "b4e3646604e9b8930402d0d94ebb200567bb3eacf3ad0adb108ee72c861bae09"
+  },
+  {
+   "id": "apollo11-00330",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 330.7,
+   "seconds": 12.4,
+   "voice_share": 0.988,
+   "sha256": "a58e350b65eff9441df7f9eb9a8c81a593041994afe7a07fa0af1df0992ff9ab"
+  },
+  {
+   "id": "apollo11-00343",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 343.55,
+   "seconds": 10.7,
+   "voice_share": 0.919,
+   "sha256": "ed286ef1c0b2dc674f8649269ad09fea8852f23f59e658b7c010948f4a41ef8f"
+  },
+  {
+   "id": "apollo11-00355",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 355.05,
+   "seconds": 10.75,
+   "voice_share": 0.984,
+   "sha256": "700aa381c887d79efe25306996d7b91b4a9b94282d575a10c6248b04ad22f878"
+  },
+  {
+   "id": "apollo11-00366",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 366.2,
+   "seconds": 11.45,
+   "voice_share": 0.983,
+   "sha256": "785d5444a88d8dfbc0c0d92c98ae2400116274536f6e4664e7f7dbf1471ecb11"
+  },
+  {
+   "id": "apollo11-00377",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 377.8,
+   "seconds": 11.35,
+   "voice_share": 0.99,
+   "sha256": "ea58b7d81268b9d98fb15dcc48965743c1153ff167ce2be39cdf67b433daf72e"
+  },
+  {
+   "id": "apollo11-00389",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 389.35,
+   "seconds": 11.25,
+   "voice_share": 0.994,
+   "sha256": "09d473191be05d195972dda1e82dbff1889f79cc22d114aa421265c9fee48998"
+  },
+  {
+   "id": "apollo11-00401",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 401.35,
+   "seconds": 10.8,
+   "voice_share": 0.989,
+   "sha256": "2811cacd0f623fb882bc94917df9d53a8bd4aefcfd077b4bba946283bad60575"
+  },
+  {
+   "id": "apollo11-00412",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 412.4,
+   "seconds": 15.95,
+   "voice_share": 0.995,
+   "sha256": "e6df3a1fe1a4be1f968b1bb8b3430dc22574b8df7a3ccb1753f11d1e43bfe558"
+  },
+  {
+   "id": "apollo11-00428",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 428.85,
+   "seconds": 10.2,
+   "voice_share": 0.988,
+   "sha256": "69c19e057f1128fd81d7752efa5e3d6124c24dfb8c7fd2d5445d9af32277d39a"
+  },
+  {
+   "id": "apollo11-00492",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 492.9,
+   "seconds": 11.4,
+   "voice_share": 0.991,
+   "sha256": "dc46c3c0ecf399f4346c0cc18793f7ef81c34b6d9a555a95308207162246f40f"
+  },
+  {
+   "id": "apollo11-00542",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 542.6,
+   "seconds": 13.3,
+   "voice_share": 0.991,
+   "sha256": "6f88e3f4bcd6c786b0a4dff6bbae9d88147d2fa5d50fa3ceaf6e252856f11bc6"
+  },
+  {
+   "id": "apollo11-00556",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 556.25,
+   "seconds": 14.35,
+   "voice_share": 0.994,
+   "sha256": "71b2aaadec3ad4ba63895bc553f3f4f7379a69a16715904fb77ca7d28c08b73d"
+  },
+  {
+   "id": "apollo11-00690",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 690.4,
+   "seconds": 21.0,
+   "voice_share": 0.991,
+   "sha256": "605b9cfc001d816c6edd3164a486d6c1f522b9aa03fb70ec615732606afec12b"
+  },
+  {
+   "id": "apollo11-00711",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 711.85,
+   "seconds": 10.8,
+   "voice_share": 0.996,
+   "sha256": "eb58eb8f4dc7e08f3f550fcf47db9eb825d4374ff8bce465021ed5eeffb4fceb"
+  },
+  {
+   "id": "apollo11-00722",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 722.85,
+   "seconds": 30.05,
+   "voice_share": 0.995,
+   "sha256": "1d98b154100c3c4f1f969bced9d3cc1d83e905dc63cfc15e0527d1e77bf882a6"
+  },
+  {
+   "id": "apollo11-00759",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 759.1,
+   "seconds": 10.95,
+   "voice_share": 0.99,
+   "sha256": "cbf1a485cc9c250323f0bfe2b0a0436f76e2c3e5fdb9ec487defa37dd202fb37"
+  },
+  {
+   "id": "apollo11-00780",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 780.95,
+   "seconds": 13.0,
+   "voice_share": 0.983,
+   "sha256": "126a5754aa975c5e45a1ea48da2cdc811651e7236e3f42a9cb05044860054784"
+  },
+  {
+   "id": "apollo11-00794",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 794.25,
+   "seconds": 11.7,
+   "voice_share": 0.975,
+   "sha256": "af5349cae38dd0fe02b13dda453afc49088138e09f023f252316f18f91352c3a"
+  },
+  {
+   "id": "apollo11-00806",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 806.3,
+   "seconds": 10.9,
+   "voice_share": 0.984,
+   "sha256": "60e4c7a0dc063bc23d2075a94f95a3d99828f75930e447bdaa5a71a3724df6c2"
+  },
+  {
+   "id": "apollo11-00831",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 831.8,
+   "seconds": 12.5,
+   "voice_share": 0.99,
+   "sha256": "b3b19a358d6851178a80c2b76bc2398b4f2ee1cf5eeb43e2bba12cb99b3db589"
+  },
+  {
+   "id": "apollo11-00845",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 845.55,
+   "seconds": 11.45,
+   "voice_share": 0.99,
+   "sha256": "93300eaed3b7b94b6828c80a5f2f40bd4eda98d3f857b30e9a74c6ecde56975b"
+  },
+  {
+   "id": "apollo11-00857",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 857.6,
+   "seconds": 11.2,
+   "voice_share": 0.988,
+   "sha256": "45d0ead6cc1dc716a51efcb06b0eb18b8050665ad8cc25902e90bb95780870b9"
+  },
+  {
+   "id": "apollo11-00869",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 869.45,
+   "seconds": 11.75,
+   "voice_share": 0.993,
+   "sha256": "c43d390c99ca972aa0e7ac95fca593a0c4b50d8901ff22fe3c708b8cad5ab5cf"
+  },
+  {
+   "id": "apollo11-00901",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 901.95,
+   "seconds": 12.35,
+   "voice_share": 0.99,
+   "sha256": "02fb7f28e8faa7d85deba3137d0cd690c1f7d6d097c5ffa0838ea657ba4bb23b"
+  },
+  {
+   "id": "apollo11-00970",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 970.6,
+   "seconds": 11.65,
+   "voice_share": 0.994,
+   "sha256": "2404e5e7110715e56c1d676e8a2d289e1f57d40b1f1918f28ed76b34902ab910"
+  },
+  {
+   "id": "apollo11-00988",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 988.35,
+   "seconds": 10.95,
+   "voice_share": 0.989,
+   "sha256": "bf18c5ac030d36f3d99fe284e17b52d03b687669bd62df9f8c5b070d0ae5772e"
+  },
+  {
+   "id": "apollo11-01097",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1097.75,
+   "seconds": 13.45,
+   "voice_share": 0.993,
+   "sha256": "7c004d79258f12ec10254ea000c22cf49acbcde1a99a4bdf603c65361cd191be"
+  },
+  {
+   "id": "apollo11-01147",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1147.95,
+   "seconds": 12.2,
+   "voice_share": 0.991,
+   "sha256": "13d9d1b0831f00602d1c917cae211e3000f45d1370502cffd55d9c8f73bfd092"
+  },
+  {
+   "id": "apollo11-01190",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1190.2,
+   "seconds": 10.85,
+   "voice_share": 0.99,
+   "sha256": "51f2a6f9d26b81927f860b5f1b562f2d469958341396294f83feaf8edc7f25a3"
+  },
+  {
+   "id": "apollo11-01286",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1286.85,
+   "seconds": 10.7,
+   "voice_share": 0.975,
+   "sha256": "b5e5e8905b2045e7c3ff8bdb1d4a83df5123bba7e0bbc06f56eef482bd09f3d7"
+  },
+  {
+   "id": "apollo11-01315",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1315.1,
+   "seconds": 10.6,
+   "voice_share": 0.99,
+   "sha256": "346738c83a324c937ac3009dc0c1c9cfcd8e9b2c595e3d4d9148a1e5a9e1051a"
+  },
+  {
+   "id": "apollo11-01335",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1335.0,
+   "seconds": 10.6,
+   "voice_share": 0.992,
+   "sha256": "7f1416b5764c2f215c00f987293fa1b30666130bb7028df030047409627fdcda"
+  },
+  {
+   "id": "apollo11-01389",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1389.5,
+   "seconds": 12.0,
+   "voice_share": 0.988,
+   "sha256": "c9ef70fb6df4f68eedbc27671cbd1c05c3e4c85374b2e1a96bf3b534657da31b"
+  },
+  {
+   "id": "apollo11-01402",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1402.0,
+   "seconds": 11.4,
+   "voice_share": 0.992,
+   "sha256": "42e1ab6b6f9b4f82aab1a320977eed29ee3ea34394d8221b08365278e933d303"
+  },
+  {
+   "id": "apollo11-01413",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1413.8,
+   "seconds": 11.1,
+   "voice_share": 0.99,
+   "sha256": "20e7284b0e8adeb694b148d60ffc32d08b80d7f7c6dce3e598f89759a7266093"
+  },
+  {
+   "id": "apollo11-01435",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1435.7,
+   "seconds": 12.2,
+   "voice_share": 0.992,
+   "sha256": "163b0a83a6699248af42ff14653a1d8ad0f2e70a321cf595b16cdcb2ce1657ca"
+  },
+  {
+   "id": "apollo11-01481",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1481.15,
+   "seconds": 10.65,
+   "voice_share": 0.993,
+   "sha256": "f8550cf432b90747b23a8a006c2653017f639fddf9d762939c4f496baf437e75"
+  },
+  {
+   "id": "apollo11-01505",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1505.1,
+   "seconds": 15.3,
+   "voice_share": 0.993,
+   "sha256": "8bbfcf573269586dfefe61ba24d1d6ce886b2bba61dddd4a4d1f241263aaf7c7"
+  },
+  {
+   "id": "apollo11-01528",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1528.1,
+   "seconds": 10.3,
+   "voice_share": 0.992,
+   "sha256": "becd2605992f8999a75b3195b92caafc26dcb39d230a83556131318e2edb7ee7"
+  },
+  {
+   "id": "apollo11-01559",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1559.75,
+   "seconds": 11.4,
+   "voice_share": 0.992,
+   "sha256": "03fd645bd21c636d151cf112420aaee3d342581491a1732b7c73cccd19a072de"
+  },
+  {
+   "id": "apollo11-01579",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1579.8,
+   "seconds": 10.45,
+   "voice_share": 0.983,
+   "sha256": "8995efbb8b7db4322ad1e602dd15d776049892e24a709de41575b840f29bf425"
+  },
+  {
+   "id": "apollo11-01592",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1592.85,
+   "seconds": 11.75,
+   "voice_share": 0.992,
+   "sha256": "79419f23a9e722347f625306a5b0da669c590edf1ed3af3dd9e027ef35f99e8f"
+  },
+  {
+   "id": "apollo11-01604",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1604.85,
+   "seconds": 11.15,
+   "voice_share": 0.994,
+   "sha256": "b43d40f9a78d69e9fb32135b2f64610e6cdeda71a8e8bd588991770c9da92955"
+  },
+  {
+   "id": "apollo11-01659",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1659.3,
+   "seconds": 11.4,
+   "voice_share": 0.994,
+   "sha256": "ac2a7a8078c04c967563a8ebe9dce576a51537983ff8afb8c25bc7e9457a7f5c"
+  },
+  {
+   "id": "apollo11-01787",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1787.95,
+   "seconds": 11.0,
+   "voice_share": 0.917,
+   "sha256": "8de5b7870eabea8fd51afd903b1ad18297a2fdb8a8057a71f078b6a5676feccf"
+  },
+  {
+   "id": "apollo11-01804",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1804.65,
+   "seconds": 10.5,
+   "voice_share": 0.899,
+   "sha256": "d7946126c325e111435f0a7dc6741bc0c7b9d70ab419e4feb379fa6fa430ccae"
+  },
+  {
+   "id": "apollo11-01816",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1816.0,
+   "seconds": 11.0,
+   "voice_share": 0.881,
+   "sha256": "1a2374f7e1de3d9ddf3f896f8709971917697427c4117a541db58339cbc13ab7"
+  },
+  {
+   "id": "apollo11-01840",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1840.0,
+   "seconds": 12.85,
+   "voice_share": 0.983,
+   "sha256": "94a07c7b5e9e66bc282bf5b23fdc9b261ad348ef7ef90f05a84bc90c0b5368a2"
+  },
+  {
+   "id": "apollo11-01866",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1866.45,
+   "seconds": 22.55,
+   "voice_share": 0.989,
+   "sha256": "dcc3620f7230a12de657f7dccddd62e8270744e3a0e9a8526d4f95bac3b5b886"
+  },
+  {
+   "id": "apollo11-01889",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1889.5,
+   "seconds": 14.1,
+   "voice_share": 0.993,
+   "sha256": "5675bee68c54a4091f102636cec25bfd2860967386f50742eebee40b1fe963d8"
+  },
+  {
+   "id": "apollo11-01904",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1904.35,
+   "seconds": 11.05,
+   "voice_share": 0.991,
+   "sha256": "9a5da22d6be569787a44c87a31034fd0a6f1ea09b7742617f401d81944f0a97c"
+  },
+  {
+   "id": "apollo11-01924",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1924.3,
+   "seconds": 11.45,
+   "voice_share": 0.991,
+   "sha256": "36a2b601481805f60c99884d41d9b9e655ab8fdfa250a780511cc55df84e466d"
+  },
+  {
+   "id": "apollo11-01946",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 1946.7,
+   "seconds": 10.5,
+   "voice_share": 0.991,
+   "sha256": "17f13aa25ac644b8c7bb5570259c24e2da75c590f19f2607e18e3d0fcec846a8"
+  },
+  {
+   "id": "apollo11-02087",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2087.6,
+   "seconds": 10.55,
+   "voice_share": 0.992,
+   "sha256": "f6db77ed6275a5da2ecfd9ed56b86d1eec518b4334db1d4617deb956c0fbbecf"
+  },
+  {
+   "id": "apollo11-02139",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2139.8,
+   "seconds": 10.7,
+   "voice_share": 0.985,
+   "sha256": "7dca5b2b99602af5df050b89e6f8fcec89f010c056477d54cbb61c85dbb6e2ee"
+  },
+  {
+   "id": "apollo11-02150",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2150.75,
+   "seconds": 15.3,
+   "voice_share": 0.994,
+   "sha256": "c63ae50d038b6568d30580e8de78b223c75ef1865c215fb4a8ae5f67ccb89b87"
+  },
+  {
+   "id": "apollo11-02167",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2167.25,
+   "seconds": 11.05,
+   "voice_share": 0.992,
+   "sha256": "adc00d0f1aaaafbf30e3fb95c3e3bc8744539169f42b0f9344997d87babbe435"
+  },
+  {
+   "id": "apollo11-02181",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2181.75,
+   "seconds": 30.8,
+   "voice_share": 0.98,
+   "sha256": "db09524c127726c31f35c3a80cca38e0840a384809a9261748b0315e6f8b4ba9"
+  },
+  {
+   "id": "apollo11-02212",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2212.9,
+   "seconds": 10.9,
+   "voice_share": 0.992,
+   "sha256": "8cc5ea55e8c5c29e47ba52954b32a2f676fef245b493ef9512ff2009f92a5b37"
+  },
+  {
+   "id": "apollo11-02308",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2308.05,
+   "seconds": 25.2,
+   "voice_share": 0.677,
+   "sha256": "53eca45f7c38d3542fd7514d0ef20dda8943ab99338ccc88f5663c0dd00d0aaa"
+  },
+  {
+   "id": "apollo11-02408",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2408.35,
+   "seconds": 10.3,
+   "voice_share": 0.929,
+   "sha256": "d42e8594147c441e1b44a890c7e9fd0d561f6cec085d26b50b281adf95149290"
+  },
+  {
+   "id": "apollo11-02457",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2457.65,
+   "seconds": 13.4,
+   "voice_share": 0.929,
+   "sha256": "d4cfe381d77174b904e11115fc3273c2fd2eb0dbe8a5423c1aa7a3c99bb330e2"
+  },
+  {
+   "id": "apollo11-02471",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2471.95,
+   "seconds": 10.65,
+   "voice_share": 0.963,
+   "sha256": "54e8e4723112e6a8b7c740fe104a32a41f3797646928930c161c2bf57304d94a"
+  },
+  {
+   "id": "apollo11-02503",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2503.65,
+   "seconds": 10.95,
+   "voice_share": 0.975,
+   "sha256": "5cb330bb6ac00792784ec9cf654583db37d7bba9100b739bd84e30ef4ae3e449"
+  },
+  {
+   "id": "apollo11-02514",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2514.75,
+   "seconds": 14.0,
+   "voice_share": 0.971,
+   "sha256": "2d3005e1be6cf9c5cb73a09705655d733eb51faa4d9365b9ad75062962d2ae18"
+  },
+  {
+   "id": "apollo11-02529",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2529.65,
+   "seconds": 11.05,
+   "voice_share": 0.943,
+   "sha256": "039694eea4104d729dddd039e00a6ccfc254ace223db114a8a09808a33197d59"
+  },
+  {
+   "id": "apollo11-02561",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2561.9,
+   "seconds": 11.7,
+   "voice_share": 0.97,
+   "sha256": "c7dbe3206cf1b9be9d81bc426aa7f0a9ec8c382b8287c43fe65ac80266b11ddf"
+  },
+  {
+   "id": "apollo11-02609",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2609.8,
+   "seconds": 11.1,
+   "voice_share": 0.931,
+   "sha256": "1a1f519906cdb3f4dbd77cdae7e2ff067281ba8d064cd594b111c63b3d36f05c"
+  },
+  {
+   "id": "apollo11-02621",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2621.45,
+   "seconds": 10.85,
+   "voice_share": 0.917,
+   "sha256": "ebde7deb200e17f01d88613b186422953b92570d8d211078da1664b64e2762b7"
+  },
+  {
+   "id": "apollo11-02633",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2633.5,
+   "seconds": 11.25,
+   "voice_share": 0.913,
+   "sha256": "b52821545d21a5b99ff605c4e3c26d44c58a2bf727421b39dd2f3d042877695a"
+  },
+  {
+   "id": "apollo11-02645",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2645.4,
+   "seconds": 11.1,
+   "voice_share": 0.933,
+   "sha256": "776fdf40e583325b84bc6a2982082f9097bb8174e07dea871bedeb2399766c7f"
+  },
+  {
+   "id": "apollo11-02669",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2669.25,
+   "seconds": 11.5,
+   "voice_share": 0.911,
+   "sha256": "2134281ea2fa2e270966ee766f94af890d2c897e29afdfd65da93a3d08943e21"
+  },
+  {
+   "id": "apollo11-02681",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2681.0,
+   "seconds": 11.15,
+   "voice_share": 0.948,
+   "sha256": "d6b0a520df6fc62ffd353a0784d41879780faedc0c5bedcabff0a677defe721f"
+  },
+  {
+   "id": "apollo11-02692",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2692.35,
+   "seconds": 11.15,
+   "voice_share": 0.927,
+   "sha256": "f0fa91dfdbe2660555d04a52fbd7eb36d16cae616bf52d8c73f3ae126d5da406"
+  },
+  {
+   "id": "apollo11-02714",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2714.6,
+   "seconds": 10.2,
+   "voice_share": 0.907,
+   "sha256": "3fcaf48675203faf48eb0629d971c667bd67b86922ab5c2e79657a4ac73b07e2"
+  },
+  {
+   "id": "apollo11-02725",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2725.25,
+   "seconds": 10.6,
+   "voice_share": 0.91,
+   "sha256": "936ad4eee5a0d032052826780366f764c9d9e912f80b8fb002deca3d82c0c65f"
+  },
+  {
+   "id": "apollo11-02775",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2775.2,
+   "seconds": 10.5,
+   "voice_share": 0.855,
+   "sha256": "3433239cd9dae86e2346b0c4e5c28179dd533a86e068fcc7f8510c0f04894ee2"
+  },
+  {
+   "id": "apollo11-02787",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2787.35,
+   "seconds": 10.25,
+   "voice_share": 0.824,
+   "sha256": "09342fce95cec8d4e9091fc73447ac5d97020e365d2e3c1a469cf8441d245376"
+  },
+  {
+   "id": "apollo11-02798",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2798.55,
+   "seconds": 10.55,
+   "voice_share": 0.806,
+   "sha256": "bbf6b8a2277f586266f09b085e633dd78531bff2149257716462b3741dba56e4"
+  },
+  {
+   "id": "apollo11-02810",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2810.05,
+   "seconds": 11.5,
+   "voice_share": 0.785,
+   "sha256": "0a8a68efb5b9b71674c700afe2ec0725c0aea8f762cd5c9b8e42530ccd53a34a"
+  },
+  {
+   "id": "apollo11-02830",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2830.15,
+   "seconds": 11.6,
+   "voice_share": 0.919,
+   "sha256": "3ef289d7a5279e92bfef84237f68d87797b664ee18a1da3e82d70151e43afa08"
+  },
+  {
+   "id": "apollo11-02846",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 2846.9,
+   "seconds": 11.15,
+   "voice_share": 0.899,
+   "sha256": "244ec7180236f5e90ecb40cea215573d402b7c7c9305effd27e0741b4ad4bb4a"
+  },
+  {
+   "id": "apollo11-03090",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3090.4,
+   "seconds": 10.75,
+   "voice_share": 0.73,
+   "sha256": "0435a06ae6fdbb1631c7e80b71e1061cafd59dbb281389c16834513d15eda865"
+  },
+  {
+   "id": "apollo11-03122",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3122.4,
+   "seconds": 10.45,
+   "voice_share": 0.716,
+   "sha256": "182afe4c1ad9dea43a39ee1b0c2ea7587f4893f385920884d2b8cb25b4707d68"
+  },
+  {
+   "id": "apollo11-03133",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3133.1,
+   "seconds": 12.25,
+   "voice_share": 0.657,
+   "sha256": "f203731a0e79a1e4467e973192f2c79ab1646f25f5c8da65832853d40e9a0b05"
+  },
+  {
+   "id": "apollo11-03164",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3164.45,
+   "seconds": 10.2,
+   "voice_share": 0.728,
+   "sha256": "f3403b55e4c2e34fad84b502d6f9dea1c05da4200fb799cd932245f10158257b"
+  },
+  {
+   "id": "apollo11-03175",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3175.0,
+   "seconds": 11.9,
+   "voice_share": 0.76,
+   "sha256": "112695ab178cef569dbac6c11fc6fe51089297c5798ef9d3b75bc03ebd974eb8"
+  },
+  {
+   "id": "apollo11-03187",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3187.1,
+   "seconds": 11.0,
+   "voice_share": 0.814,
+   "sha256": "60bdb218cf4dcb204c9ef5c82232574be8d78a0f421b6059f270f1a03d89430c"
+  },
+  {
+   "id": "apollo11-03198",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3198.7,
+   "seconds": 10.6,
+   "voice_share": 0.758,
+   "sha256": "5dc8cdd3eb2d5ffa2224203ce253a159ff00509561c2fb14e767a3e34bc6b096"
+  },
+  {
+   "id": "apollo11-03210",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3210.85,
+   "seconds": 14.45,
+   "voice_share": 0.694,
+   "sha256": "e798e0bed3484d7a00cf30e1bafc8482c73a5364bbd39f572111c9b6e159af91"
+  },
+  {
+   "id": "apollo11-03246",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3246.25,
+   "seconds": 11.1,
+   "voice_share": 0.712,
+   "sha256": "9f39f42146cf7d7b6cac6f91d36faa981d02d9d50e3345793aa78f0efc7b04ce"
+  },
+  {
+   "id": "apollo11-03257",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3257.5,
+   "seconds": 14.8,
+   "voice_share": 0.696,
+   "sha256": "b2b06cbd15ecc43f894aafc1a1856b1a3b7f885d5fbc0259dd1f3c628f2de464"
+  },
+  {
+   "id": "apollo11-03273",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3273.25,
+   "seconds": 17.85,
+   "voice_share": 0.754,
+   "sha256": "b804b5fea8dc8354c025ff66c2fe0a1fc503b6d9ebb784a3daa8a8376d2345b4"
+  },
+  {
+   "id": "apollo11-03297",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3297.65,
+   "seconds": 10.7,
+   "voice_share": 0.553,
+   "sha256": "d9fa4a9637395b684aba5cfe55ae2697125d38f1095a518eb8a3a8319895e406"
+  },
+  {
+   "id": "apollo11-03308",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3308.8,
+   "seconds": 10.55,
+   "voice_share": 0.641,
+   "sha256": "16cd4975aebc1bbafefd5b30d35a275b9f2f2fcda1f71bd9966474eb2dd11613"
+  },
+  {
+   "id": "apollo11-03330",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3330.3,
+   "seconds": 10.85,
+   "voice_share": 0.677,
+   "sha256": "c48b626e5d78e6c880502c6be109452c51d96e1425b0bea220cf5482721a9890"
+  },
+  {
+   "id": "apollo11-03342",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3342.55,
+   "seconds": 10.35,
+   "voice_share": 0.742,
+   "sha256": "a58f34cee347e0af36a1053e7e1f1fcac60d38ba84cefae8e828090b3926b7db"
+  },
+  {
+   "id": "apollo11-03353",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3353.1,
+   "seconds": 11.35,
+   "voice_share": 0.711,
+   "sha256": "b83af573730a64a78821daef51234200b3b3900bfa55050003f820ac101d21de"
+  },
+  {
+   "id": "apollo11-03365",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3365.15,
+   "seconds": 12.4,
+   "voice_share": 0.694,
+   "sha256": "4e8fb3e3dbbfc489d3cc171b6a3f430f23d2f7228540822a4559c2f9454a3741"
+  },
+  {
+   "id": "apollo11-03377",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3377.85,
+   "seconds": 12.05,
+   "voice_share": 0.74,
+   "sha256": "612d2d8708d24b160e29122a0d68016c7ce90f55d2f62b63bc87cc8ebb22fa58"
+  },
+  {
+   "id": "apollo11-03391",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3391.0,
+   "seconds": 12.85,
+   "voice_share": 0.57,
+   "sha256": "133db9a7bea113bbd4a1c29173b9da661594bf08e561eabf9e7c881f869004fd"
+  },
+  {
+   "id": "apollo11-03404",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3404.0,
+   "seconds": 10.9,
+   "voice_share": 0.704,
+   "sha256": "29367f53fa156c64c07d297e61bce3e2f1d26e1d4abfa780486ef639d0a66cd3"
+  },
+  {
+   "id": "apollo11-03415",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3415.3,
+   "seconds": 11.9,
+   "voice_share": 0.79,
+   "sha256": "66437f806b2a727d1b856d18a45f0951c876cf416c5cebfbf886878aec23bff8"
+  },
+  {
+   "id": "apollo11-03427",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3427.8,
+   "seconds": 11.7,
+   "voice_share": 0.758,
+   "sha256": "e00844e3fac7bbf1d39691962f951148db0a017e687c07d58641817b46c2e66b"
+  },
+  {
+   "id": "apollo11-03460",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3460.6,
+   "seconds": 13.25,
+   "voice_share": 0.752,
+   "sha256": "c8915e28f6d2d5de2387442bf6f514a6f50d4f0dbce5168b2a15218ba2a8c5a8"
+  },
+  {
+   "id": "apollo11-03474",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3474.15,
+   "seconds": 11.2,
+   "voice_share": 0.727,
+   "sha256": "6c6e24dd24f0595f127bd077f7b57ae913e77e925d918b837a2943df08c76dfa"
+  },
+  {
+   "id": "apollo11-03486",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3486.25,
+   "seconds": 12.1,
+   "voice_share": 0.714,
+   "sha256": "bc3c6b2fe1c952a1ad89c69ac1bd13f6d02409691acbe329b33ecfe5a2c21443"
+  },
+  {
+   "id": "apollo11-03498",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3498.7,
+   "seconds": 12.0,
+   "voice_share": 0.745,
+   "sha256": "3b5729922c25972deadd4328e47431297feb6198a8eeaf89026e48686f4e4b3e"
+  },
+  {
+   "id": "apollo11-03521",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3521.3,
+   "seconds": 10.55,
+   "voice_share": 0.753,
+   "sha256": "9e72cac22562615ada4c7b1011f3b92bb5748bd78cda48684093f686e48a3c15"
+  },
+  {
+   "id": "apollo11-03532",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3532.05,
+   "seconds": 11.7,
+   "voice_share": 0.747,
+   "sha256": "19801d9f2eb2f02bdf8ee66163af128d61c1adb3ffe3223b47a9202d4eb22c0d"
+  },
+  {
+   "id": "apollo11-03544",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3544.05,
+   "seconds": 13.65,
+   "voice_share": 0.74,
+   "sha256": "4a3b44daf19e0f738d845d90e8a0c59620b2244fec981f7648d2d0343836ab67"
+  },
+  {
+   "id": "apollo11-03558",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3558.9,
+   "seconds": 10.95,
+   "voice_share": 0.737,
+   "sha256": "24b3cdb74a15ccd5ef833f6751c69c0dc976427886cc69e838049c21c58ab712"
+  },
+  {
+   "id": "apollo11-03570",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3570.05,
+   "seconds": 10.4,
+   "voice_share": 0.702,
+   "sha256": "4bd52718e96f1525971321ec8fba5ff8d7f0bce3e8ec346c36cd1a5d62c1d7cc"
+  },
+  {
+   "id": "apollo11-03580",
+   "mission": "Apollo 11",
+   "file": "Apollo11Highlights.mp3",
+   "offset_s": 3580.6,
+   "seconds": 10.2,
+   "voice_share": 0.801,
+   "sha256": "11c4b9a089a2f1ac7f4fff5d1fc99518cd2c6e8a4df9b86fdc3c10fa01498828"
+  },
+  {
+   "id": "apollo12-00022",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 22.6,
+   "seconds": 49.35,
+   "voice_share": 0.737,
+   "sha256": "0208e8a20dda7f4de8cba6062c4d1bcdb5f47684fafc6dff03ef027b1e9b5317"
+  },
+  {
+   "id": "apollo12-00071",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 71.65,
+   "seconds": 15.9,
+   "voice_share": 0.958,
+   "sha256": "e64bfd91f2b5f32a005dc7502cdbf3bd788da92e44f155e882b14bf5adb72e09"
+  },
+  {
+   "id": "apollo12-00127",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 127.8,
+   "seconds": 14.9,
+   "voice_share": 0.98,
+   "sha256": "c68fa30592bdb852d43ec5ffb20283d053963739b188de1290d6c1123b6415fa"
+  },
+  {
+   "id": "apollo12-00179",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 179.15,
+   "seconds": 11.4,
+   "voice_share": 0.965,
+   "sha256": "1d47e941be3f841f5a7bb226edae6a84cf845e9e149007761f0194226cd0f886"
+  },
+  {
+   "id": "apollo12-00192",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 192.9,
+   "seconds": 11.95,
+   "voice_share": 0.985,
+   "sha256": "7820c19c6e72595eee283f0dec8e0c2edee44cc9ce40b5ecce3e6e30a2053e98"
+  },
+  {
+   "id": "apollo12-00231",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 231.65,
+   "seconds": 23.0,
+   "voice_share": 0.94,
+   "sha256": "cf183c3679c8f1f28e39ebeaf58bc4604a293bb2bc4b0f2c1b351089e9bde97a"
+  },
+  {
+   "id": "apollo12-00276",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 276.85,
+   "seconds": 10.45,
+   "voice_share": 0.958,
+   "sha256": "7132bc7b973e652c7a4d2e05176ee0d804d81da1bc4fd9eaaaace17e6a24bc31"
+  },
+  {
+   "id": "apollo12-00295",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 295.6,
+   "seconds": 11.35,
+   "voice_share": 0.954,
+   "sha256": "7a8534b2e16c0fe677b52e79a3bde21b89a368752117ac668d0039b484c89cf2"
+  },
+  {
+   "id": "apollo12-00314",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 314.75,
+   "seconds": 17.65,
+   "voice_share": 0.625,
+   "sha256": "6bdbf13c2f95415a6636289622f1208f6d8822ed40afaed663f47da4c19a3f37"
+  },
+  {
+   "id": "apollo12-00332",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 332.55,
+   "seconds": 10.55,
+   "voice_share": 0.781,
+   "sha256": "28cbfd6be1037c1a4ae95deaf821973e1ad370d353c01b68e8139dd7a49b404e"
+  },
+  {
+   "id": "apollo12-00343",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 343.4,
+   "seconds": 17.6,
+   "voice_share": 0.807,
+   "sha256": "0966da99c459263e89572f0ee725810595fa2ff3e05a7063598f7a1c01d5c6af"
+  },
+  {
+   "id": "apollo12-00369",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 369.5,
+   "seconds": 27.3,
+   "voice_share": 0.956,
+   "sha256": "c2f5a2d265abbae7806f8420eba0c8bb4a64e0350a6ee335cfbc624e88d1bfe0"
+  },
+  {
+   "id": "apollo12-00445",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 445.9,
+   "seconds": 13.5,
+   "voice_share": 0.995,
+   "sha256": "dbc06901c4321e71dc9a6f4e4a798f13a4fa8e413a85faeaccbbd0b64b88e286"
+  },
+  {
+   "id": "apollo12-00465",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 465.25,
+   "seconds": 10.65,
+   "voice_share": 0.979,
+   "sha256": "5aaa029e7e0f190819527564dc94e29f94b291a4528d3a3b7b777fdd26a2f249"
+  },
+  {
+   "id": "apollo12-00508",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 508.6,
+   "seconds": 12.75,
+   "voice_share": 0.994,
+   "sha256": "747cced5c43df84fd17d899e6751c23657e9d79a7407c2a5b9fdb1b518da5297"
+  },
+  {
+   "id": "apollo12-00522",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 522.1,
+   "seconds": 11.9,
+   "voice_share": 0.991,
+   "sha256": "2edddb93397d4bc05ec27720ca59c29345c9525ed5d1f41ad8fa247343f63cac"
+  },
+  {
+   "id": "apollo12-00601",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 601.95,
+   "seconds": 12.5,
+   "voice_share": 0.955,
+   "sha256": "f3f73233881a444dc2565907798bd5d8b1fd28863fb78afb332ae8fa630d2f7d"
+  },
+  {
+   "id": "apollo12-00629",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 629.25,
+   "seconds": 11.4,
+   "voice_share": 0.952,
+   "sha256": "008a4488024c075523ba71a868a8d31aa53c82627fb6c20d60d0424c73d85c3f"
+  },
+  {
+   "id": "apollo12-00684",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 684.5,
+   "seconds": 10.2,
+   "voice_share": 0.977,
+   "sha256": "001745be310684cb52d6faec6a96522354caee488d6cfe245d611cb84113116f"
+  },
+  {
+   "id": "apollo12-00732",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 732.5,
+   "seconds": 11.35,
+   "voice_share": 0.975,
+   "sha256": "29c83efb8641cbc22c548390f306bfc3e97e2fc149cd166976c81b9b043a0db1"
+  },
+  {
+   "id": "apollo12-00765",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 765.3,
+   "seconds": 11.0,
+   "voice_share": 0.958,
+   "sha256": "6db31ba05fc3289bb04ce311d8ec278320eaffc2f37bcb45968cb0ca42c127dc"
+  },
+  {
+   "id": "apollo12-00786",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 786.7,
+   "seconds": 11.15,
+   "voice_share": 0.969,
+   "sha256": "161df43b3907a9f3c06ff33fe834fa20fe107062418779bf7574e769e6922003"
+  },
+  {
+   "id": "apollo12-00818",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 818.0,
+   "seconds": 15.35,
+   "voice_share": 0.978,
+   "sha256": "6f718b546f37d07451c6450a9473bb93bd511c012ca5ae89d98bf654a12c8c61"
+  },
+  {
+   "id": "apollo12-00833",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 833.65,
+   "seconds": 14.0,
+   "voice_share": 0.981,
+   "sha256": "d4a8fe722a8a121c156941e488e3704fde023215973ba00c4dc5f1ec01806e12"
+  },
+  {
+   "id": "apollo12-00855",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 855.25,
+   "seconds": 14.6,
+   "voice_share": 0.977,
+   "sha256": "a2f675d0df4860f22774ee58a8c146fee26135da3e9ccd0259f1111dd6b895ca"
+  },
+  {
+   "id": "apollo12-00870",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 870.45,
+   "seconds": 10.25,
+   "voice_share": 0.973,
+   "sha256": "a91960c36ecd2f32cfcfe6230b6bd673968e2b26d2e7ac57f48cd33ee0dcf13e"
+  },
+  {
+   "id": "apollo12-00880",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 880.95,
+   "seconds": 10.45,
+   "voice_share": 0.989,
+   "sha256": "b12b6f47f20ca60560bef724811316b4088408c9abb5df8b956fea835ee68552"
+  },
+  {
+   "id": "apollo12-00891",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 891.65,
+   "seconds": 10.2,
+   "voice_share": 0.979,
+   "sha256": "cd187aa3eb9cf5021f012fe6269159b67dd470868a1a302c3e514d4d1ce5c51f"
+  },
+  {
+   "id": "apollo12-00912",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 912.25,
+   "seconds": 12.7,
+   "voice_share": 0.98,
+   "sha256": "1f1125d2c3f017c42448b1cc0fea38631b70270f270079310f5ca110638c7081"
+  },
+  {
+   "id": "apollo12-00925",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 925.4,
+   "seconds": 12.6,
+   "voice_share": 0.986,
+   "sha256": "c133944fdb05db976139658cf27bc27582e5f9a23232eae504e4c9056ea6c38f"
+  },
+  {
+   "id": "apollo12-00985",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 985.95,
+   "seconds": 10.4,
+   "voice_share": 0.945,
+   "sha256": "39ba200dbe4e5b0790a132d72d8974a345993c0c36ce5add9e0a74d801d341ae"
+  },
+  {
+   "id": "apollo12-00996",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 996.55,
+   "seconds": 14.5,
+   "voice_share": 0.985,
+   "sha256": "714b9690dd5db89e399af83f4af034ca01eb9cb847ac53eb357c5a16deb4ece3"
+  },
+  {
+   "id": "apollo12-01037",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1037.45,
+   "seconds": 10.7,
+   "voice_share": 0.988,
+   "sha256": "89d2d89ec492245203389432f20947baf16456ac8bf9decb25bfa7becd2ef75b"
+  },
+  {
+   "id": "apollo12-01068",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1068.45,
+   "seconds": 16.2,
+   "voice_share": 0.969,
+   "sha256": "11c912eb7306575d9f59c2b4d43304d1c6aaee5bc6614a7f543a9a855c5d3d0d"
+  },
+  {
+   "id": "apollo12-01084",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1084.8,
+   "seconds": 13.65,
+   "voice_share": 0.98,
+   "sha256": "31f5b91e59541044531bd9f18339aedcba5efb052f74a90f9a4fe2832a740cf6"
+  },
+  {
+   "id": "apollo12-01108",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1108.7,
+   "seconds": 16.35,
+   "voice_share": 0.948,
+   "sha256": "9748f80ac6f4b26633f9263c3f1d9d3751e52949c78f90fb36bc8597209dc8e8"
+  },
+  {
+   "id": "apollo12-01125",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1125.25,
+   "seconds": 13.95,
+   "voice_share": 0.922,
+   "sha256": "fdec3e5e60c5f67173d808d76a92453936eac493f38c2285c42a56a2f46e16bb"
+  },
+  {
+   "id": "apollo12-01139",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1139.75,
+   "seconds": 11.55,
+   "voice_share": 0.971,
+   "sha256": "a3c65193d8350511ea3cb4675796aec270943899be953f1f268220526bc628ec"
+  },
+  {
+   "id": "apollo12-01151",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1151.65,
+   "seconds": 12.4,
+   "voice_share": 0.982,
+   "sha256": "bf6ebf866a3b30f6b0a4c768fba5e9b1214a99755d38a346ee7aba6915e824be"
+  },
+  {
+   "id": "apollo12-01164",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1164.35,
+   "seconds": 11.55,
+   "voice_share": 0.974,
+   "sha256": "70f319663e706fe23405aa5d6b213ce2fce9be98fe0e62c7ed15c8fdf35343f2"
+  },
+  {
+   "id": "apollo12-01291",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1291.15,
+   "seconds": 11.7,
+   "voice_share": 0.989,
+   "sha256": "9d0d5b20615eec6fa4eba71ae235120d8969c95b55d8a308b143be1fd6c5df43"
+  },
+  {
+   "id": "apollo12-01303",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1303.2,
+   "seconds": 15.2,
+   "voice_share": 0.987,
+   "sha256": "da687df71205ee3a27228e1388639db599f70abbc8af7460eb98928f2cf1b7c7"
+  },
+  {
+   "id": "apollo12-01319",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1319.05,
+   "seconds": 13.45,
+   "voice_share": 0.979,
+   "sha256": "5c29dd6a16bc3d2bc5647402bf31a6e5c999d9540c6f71a2b3bbcf5baafb7c62"
+  },
+  {
+   "id": "apollo12-01333",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1333.65,
+   "seconds": 13.55,
+   "voice_share": 0.985,
+   "sha256": "06a363d83d2040a81972b1fb9a5149533c05641a56870a65e23ae08753c94934"
+  },
+  {
+   "id": "apollo12-01350",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1350.1,
+   "seconds": 10.85,
+   "voice_share": 0.97,
+   "sha256": "077f108461d6d7e9c18b88a4f58e4988edfd0aacff20c6ac8c91e35cf91140ba"
+  },
+  {
+   "id": "apollo12-01389",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1389.2,
+   "seconds": 13.0,
+   "voice_share": 0.953,
+   "sha256": "6438cadabe2aa18c9b4b2d52e6e12e90e6bd7b85dbbaf2a2f586122e9dfb05ea"
+  },
+  {
+   "id": "apollo12-01421",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1421.8,
+   "seconds": 10.45,
+   "voice_share": 0.974,
+   "sha256": "f0cd48a9158cd2cdbfa2405b70c9dfd17c626b2d7dc5d90d3304b2eadb63c3ee"
+  },
+  {
+   "id": "apollo12-01438",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1438.15,
+   "seconds": 11.7,
+   "voice_share": 0.989,
+   "sha256": "4aa8fe9060e1e0575df32c9bc5103b19f787502c574e3085f32ddb40510963f2"
+  },
+  {
+   "id": "apollo12-01469",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1469.85,
+   "seconds": 10.55,
+   "voice_share": 0.991,
+   "sha256": "60af38da8dd384ae27618425df4a7276dbeafd0c6adb745ab7a4b8820a3586d2"
+  },
+  {
+   "id": "apollo12-01518",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1518.3,
+   "seconds": 13.4,
+   "voice_share": 0.982,
+   "sha256": "bc81539c9bafd9b77fac57fa44bd44eb87dea7bfb58cf96d68fa054aac2495e9"
+  },
+  {
+   "id": "apollo12-01551",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1551.2,
+   "seconds": 13.9,
+   "voice_share": 0.98,
+   "sha256": "cd8947f80787ceacd39402532c8885f5c7d2277f2290d0e8d86c03d2c5d337af"
+  },
+  {
+   "id": "apollo12-01576",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1576.15,
+   "seconds": 11.45,
+   "voice_share": 0.97,
+   "sha256": "f7083d43d73e06262b0a0a4dad4462c148adfe897436ece35a684559c640505b"
+  },
+  {
+   "id": "apollo12-01594",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1594.3,
+   "seconds": 11.8,
+   "voice_share": 0.956,
+   "sha256": "442db79a93cb0af8596507a8742c2aa3c4079857661b8ae97e145defcbbfcd17"
+  },
+  {
+   "id": "apollo12-01606",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1606.4,
+   "seconds": 13.5,
+   "voice_share": 0.989,
+   "sha256": "e759ed1eb60d7ab1f0465786804032bcb7171ceabfdb8be646329b29d7369386"
+  },
+  {
+   "id": "apollo12-01620",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1620.25,
+   "seconds": 12.05,
+   "voice_share": 0.98,
+   "sha256": "56c60b6596499ab401d24edd6481cc40c762fb6036d97c3611326fd5358be667"
+  },
+  {
+   "id": "apollo12-01638",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1638.15,
+   "seconds": 10.35,
+   "voice_share": 0.979,
+   "sha256": "0851bed5041d7f6d5b668a02168934ef4851c56d9c99bbe4c54963a4c23f7d42"
+  },
+  {
+   "id": "apollo12-01678",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1678.9,
+   "seconds": 15.0,
+   "voice_share": 0.963,
+   "sha256": "db9feb133e8acaa11b7a43f0d3249f9fbfe792eaaced002375e6a1a190bbec69"
+  },
+  {
+   "id": "apollo12-01704",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1704.6,
+   "seconds": 11.6,
+   "voice_share": 0.975,
+   "sha256": "31cce56b222fd5a5fa1ad9331c3eb4120a861ea5f2d152dbdd0882274d81d0d3"
+  },
+  {
+   "id": "apollo12-01746",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1746.65,
+   "seconds": 17.15,
+   "voice_share": 0.921,
+   "sha256": "458a31051aabc8407d6f251404dd7babe6c8092d17338a1ebe6b2f5668aa9af2"
+  },
+  {
+   "id": "apollo12-01765",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1765.75,
+   "seconds": 10.2,
+   "voice_share": 0.98,
+   "sha256": "459e21a1340c61d877b4204f4ac4b7ae9cc2a534510d81c96eb2dd9070c60cff"
+  },
+  {
+   "id": "apollo12-01828",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1828.45,
+   "seconds": 12.1,
+   "voice_share": 0.978,
+   "sha256": "21816bb17ced3d75073c58b7a3c77addc3d0d7fa189d041f855060051dd761a3"
+  },
+  {
+   "id": "apollo12-01841",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1841.3,
+   "seconds": 13.15,
+   "voice_share": 0.954,
+   "sha256": "b0c32eeceb864902e7f23feba7f196784bbd199b67a6596d05e2ffe3b5d009b4"
+  },
+  {
+   "id": "apollo12-01854",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1854.7,
+   "seconds": 11.1,
+   "voice_share": 0.98,
+   "sha256": "cc63b0fbb81849f7b18d42db0477a39a304b2730c1fc163ce72b980dc2fdcdab"
+  },
+  {
+   "id": "apollo12-01889",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1889.8,
+   "seconds": 12.05,
+   "voice_share": 0.979,
+   "sha256": "867392bfd1cbdaa0600abbc71d0175cb92ca70a00eb19b17a5266fd6f21342ca"
+  },
+  {
+   "id": "apollo12-01902",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1902.9,
+   "seconds": 20.7,
+   "voice_share": 0.959,
+   "sha256": "be621157ec25ff90524eca59439744dc52278af0c65e17658d271ee5fe5f156a"
+  },
+  {
+   "id": "apollo12-01929",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1929.25,
+   "seconds": 12.5,
+   "voice_share": 0.94,
+   "sha256": "91f24483378e8fe25183330d237b7f9b642594472fd667436e3ff154f5a82fcc"
+  },
+  {
+   "id": "apollo12-01945",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1945.9,
+   "seconds": 12.05,
+   "voice_share": 0.957,
+   "sha256": "d5783f7544b18ec5e4b82eec25cf8d4fe3f88452f147558e63494b4f4c2ebd1f"
+  },
+  {
+   "id": "apollo12-01965",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1965.85,
+   "seconds": 11.0,
+   "voice_share": 0.975,
+   "sha256": "8b81dd06c0cc4b1558bfe82408238ded8826d50e002b4c74130e75304024b0ff"
+  },
+  {
+   "id": "apollo12-01977",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1977.0,
+   "seconds": 11.35,
+   "voice_share": 0.983,
+   "sha256": "4df0ca90214bf398bd353dc6e3455ba641b7942d510bf38d91949e85d42c9ba8"
+  },
+  {
+   "id": "apollo12-01999",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 1999.0,
+   "seconds": 10.7,
+   "voice_share": 0.96,
+   "sha256": "dc86cb9d3d64878c04e9639e7674047190da6e5bbb9254f9746f80efd7cb4ded"
+  },
+  {
+   "id": "apollo12-02023",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2023.25,
+   "seconds": 10.4,
+   "voice_share": 0.937,
+   "sha256": "3b2497a961fb0ce800fb3a3b680bfaf75f35f9dc8e322cc9be655854313fa7d9"
+  },
+  {
+   "id": "apollo12-02039",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2039.3,
+   "seconds": 11.55,
+   "voice_share": 0.9,
+   "sha256": "b0a8d5336f6b8f6574d4e305570ef7614f3879de2484a8eb36732f59ad541f63"
+  },
+  {
+   "id": "apollo12-02082",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2082.0,
+   "seconds": 15.8,
+   "voice_share": 0.934,
+   "sha256": "6b6e979c92d4c46ae7c0e53ec4f54303208b359b72ead7b8cf00cb9e1a93d544"
+  },
+  {
+   "id": "apollo12-02103",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2103.55,
+   "seconds": 11.55,
+   "voice_share": 0.985,
+   "sha256": "d3ef1c6cad7cf79c8ba49cf3383e332993bec317b7d5dfda1aaa306190779486"
+  },
+  {
+   "id": "apollo12-02116",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2116.75,
+   "seconds": 10.3,
+   "voice_share": 0.959,
+   "sha256": "03b74d3b4c5cc70d06eaa2c585e12093c0bbdfb384b288327bd356540fe40e16"
+  },
+  {
+   "id": "apollo12-02152",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2152.0,
+   "seconds": 40.3,
+   "voice_share": 0.969,
+   "sha256": "295212740e6563de7dfcd29499ea46a483c812bc5577aca5ab6750e38e30c06e"
+  },
+  {
+   "id": "apollo12-02192",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2192.2,
+   "seconds": 40.8,
+   "voice_share": 0.985,
+   "sha256": "064e4595ef2cdf9b5947b98bb18cdb3af0ac5009a9f5c09a177b664d6a643d93"
+  },
+  {
+   "id": "apollo12-02232",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2232.7,
+   "seconds": 12.55,
+   "voice_share": 0.99,
+   "sha256": "ae6e21ee1b36dd9a6b1559c5bff7208add9eab413c9e9f5edf1297e3a77bbf28"
+  },
+  {
+   "id": "apollo12-02270",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2270.5,
+   "seconds": 11.0,
+   "voice_share": 0.979,
+   "sha256": "006fd92392a82d2e20d3a9410258c9fd799c6c1c64f4ed7fbcfa656966b4e2db"
+  },
+  {
+   "id": "apollo12-02287",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2287.85,
+   "seconds": 14.55,
+   "voice_share": 0.979,
+   "sha256": "0a4d3171a9bb5afc2bd69cfc4a9a4a7e9f87ac0c5521dd437471f004db2c3b9e"
+  },
+  {
+   "id": "apollo12-02302",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2302.55,
+   "seconds": 10.2,
+   "voice_share": 0.979,
+   "sha256": "243967efa56167f47a782388430a3ac57044238e3eb02d8f76134230eaa11b87"
+  },
+  {
+   "id": "apollo12-02313",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2313.05,
+   "seconds": 11.65,
+   "voice_share": 0.97,
+   "sha256": "dbca922c944c601652729c9fefd4f4839a3d54af948143c562a7433fdf2fdb51"
+  },
+  {
+   "id": "apollo12-02324",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2324.9,
+   "seconds": 12.2,
+   "voice_share": 0.986,
+   "sha256": "67eeef2afe35ff56b16d2d09afa3cbc3a2dbe7b7462ac4401a40d02d78f3536e"
+  },
+  {
+   "id": "apollo12-02337",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2337.25,
+   "seconds": 10.5,
+   "voice_share": 0.988,
+   "sha256": "c9f0f77d20fe8a4ce70130b6bb04ed637c30688ab4b3cb24fddb2392d2c3a752"
+  },
+  {
+   "id": "apollo12-02348",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2348.1,
+   "seconds": 13.4,
+   "voice_share": 0.977,
+   "sha256": "8f11595c230ad2cccf85dae5106a4988d2b8627eae7bf1e49bf006950e738b90"
+  },
+  {
+   "id": "apollo12-02361",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2361.9,
+   "seconds": 12.7,
+   "voice_share": 0.979,
+   "sha256": "35de62859d0cf07ca670826b9a7545675d0a586f0000d67590b37272178d123c"
+  },
+  {
+   "id": "apollo12-02374",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2374.95,
+   "seconds": 12.75,
+   "voice_share": 0.959,
+   "sha256": "45ca38cf23ddba00e7cb4b7cf4589704b016705dec701afbd25f9efe81352816"
+  },
+  {
+   "id": "apollo12-02388",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2388.3,
+   "seconds": 23.15,
+   "voice_share": 0.977,
+   "sha256": "89845d71fbafcaec7f93e56b57c87291bf0026f94ea7a066c4d0caa6ebd4a7f7"
+  },
+  {
+   "id": "apollo12-02411",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2411.75,
+   "seconds": 10.2,
+   "voice_share": 0.988,
+   "sha256": "307d4838f9343e46ba318ed24c9bb7ca0701cab659254eb607c39962cceb2343"
+  },
+  {
+   "id": "apollo12-02422",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2422.15,
+   "seconds": 12.5,
+   "voice_share": 0.983,
+   "sha256": "8e97af40f2d9f73d918987d97268b26955c31f1cd878bcfbbff1f50af83dcee8"
+  },
+  {
+   "id": "apollo12-02435",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2435.0,
+   "seconds": 15.7,
+   "voice_share": 0.984,
+   "sha256": "4f50b76bce41767d972afe61ebce60a9fe7c08a6d1cfeb1792ab4c95e34dbc21"
+  },
+  {
+   "id": "apollo12-02476",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2476.75,
+   "seconds": 19.25,
+   "voice_share": 0.976,
+   "sha256": "425209b9f68573e6dce4085baf76a91d021c33b3d451e803fdeafc349e0b5671"
+  },
+  {
+   "id": "apollo12-02496",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2496.8,
+   "seconds": 16.45,
+   "voice_share": 0.958,
+   "sha256": "7f885e2e9f38b6cd3d81e37b29c68ca5ed8a53470ea5501f620def2e372d297a"
+  },
+  {
+   "id": "apollo12-02519",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2519.0,
+   "seconds": 16.8,
+   "voice_share": 0.989,
+   "sha256": "9ca2097c1970d7543ad2ae975ddd594d491aaddda1e0c4d7c33c0a915127eb43"
+  },
+  {
+   "id": "apollo12-02541",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2541.4,
+   "seconds": 13.15,
+   "voice_share": 0.992,
+   "sha256": "6ec2c215c83657ee1cc5498b816914edec659ab2a63e3a03869a0a6032b1be98"
+  },
+  {
+   "id": "apollo12-02555",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2555.1,
+   "seconds": 11.1,
+   "voice_share": 0.991,
+   "sha256": "57ea112c2b40e2590a723edeeaa1c29e7a3cf027e33dca27f814c2ee82708ded"
+  },
+  {
+   "id": "apollo12-02567",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2567.05,
+   "seconds": 13.1,
+   "voice_share": 0.993,
+   "sha256": "9737d831d28e0e7c63664e4bc86ae26b70cea4b9743a904bfdbf64d4bf315655"
+  },
+  {
+   "id": "apollo12-02580",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2580.4,
+   "seconds": 11.85,
+   "voice_share": 0.99,
+   "sha256": "a1cd6be198ac5d5ded856a229a1083b082b0c9dd2c6364d524674a00824e7e19"
+  },
+  {
+   "id": "apollo12-02592",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2592.4,
+   "seconds": 15.85,
+   "voice_share": 0.992,
+   "sha256": "74aa01bec58d28a7dd3ace8e18f24ce359f72ade88f19a55b31c87af00c8058b"
+  },
+  {
+   "id": "apollo12-02608",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2608.5,
+   "seconds": 10.8,
+   "voice_share": 0.991,
+   "sha256": "efb0c2431ad35ed1f199bf81133ea97bce1fc5e88b3b13868b0fbc9ba02864f4"
+  },
+  {
+   "id": "apollo12-02619",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2619.8,
+   "seconds": 11.8,
+   "voice_share": 0.989,
+   "sha256": "b9b3708ff638cd7bbf78c3c39b6888d343f174d6d9a64132b9b07fe7ce4d9e45"
+  },
+  {
+   "id": "apollo12-02637",
+   "mission": "Apollo 12",
+   "file": "Apollo12Highlights.mp3",
+   "offset_s": 2637.85,
+   "seconds": 10.7,
+   "voice_share": 0.977,
+   "sha256": "4fd5a01b024bd945f336b98b7784a63f0e3aa1372a45490d56dd88e432d9820b"
+  },
+  {
+   "id": "apollo13-00069",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 69.15,
+   "seconds": 10.4,
+   "voice_share": 0.672,
+   "sha256": "815843a193638faf96d849e8bba02b73c0feec22328869a3f078d353f6de9c36"
+  },
+  {
+   "id": "apollo13-00209",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 209.3,
+   "seconds": 10.95,
+   "voice_share": 0.913,
+   "sha256": "2566fb14ca895dfd98b7f6aa7c5a8eaa98f2fc917c86e9d2a6f68273c6e865ec"
+  },
+  {
+   "id": "apollo13-00243",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 243.95,
+   "seconds": 13.3,
+   "voice_share": 0.922,
+   "sha256": "206ccf5dcd1329c2a7d3218ee1dfcba50ae0c67f11c655ff7925680afc28b7c5"
+  },
+  {
+   "id": "apollo13-00334",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 334.2,
+   "seconds": 14.3,
+   "voice_share": 0.905,
+   "sha256": "d58fce5f27d3e5a70ec1e95f53977489e9e425dfc47127337d6ecd28f4e66a1c"
+  },
+  {
+   "id": "apollo13-00368",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 368.7,
+   "seconds": 13.4,
+   "voice_share": 0.921,
+   "sha256": "ac702fd6bbd150d8892f8c9d89dad70c08a8df5f2db693281d686d70173d3c98"
+  },
+  {
+   "id": "apollo13-00383",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 383.0,
+   "seconds": 11.55,
+   "voice_share": 0.94,
+   "sha256": "9743a9d7f8c68328099553bee7c52255bd1aea957f5b12c3ebfdeba0d8ce7fa7"
+  },
+  {
+   "id": "apollo13-00465",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 465.7,
+   "seconds": 10.25,
+   "voice_share": 0.807,
+   "sha256": "626bcfc538fbb61afda7d3e3c872dad7c5b9dfc7c17ecce175c7a2e9788df46b"
+  },
+  {
+   "id": "apollo13-00477",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 477.15,
+   "seconds": 13.5,
+   "voice_share": 0.848,
+   "sha256": "243a161b1e89b584bd9616c7a40eefa1046de803fa97716f613305f888768f1f"
+  },
+  {
+   "id": "apollo13-00499",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 499.45,
+   "seconds": 11.05,
+   "voice_share": 0.862,
+   "sha256": "d900cc49fc16854045a8dc660de4b195a7d6b9fbe0ab81e7b7d0ea2525bb8ae4"
+  },
+  {
+   "id": "apollo13-00510",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 510.65,
+   "seconds": 10.9,
+   "voice_share": 0.844,
+   "sha256": "d0db37380d292a3a5103a203461c1095d80692eb0e6bb6e8df4499c6514b7ad7"
+  },
+  {
+   "id": "apollo13-00534",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 534.95,
+   "seconds": 11.25,
+   "voice_share": 0.874,
+   "sha256": "d15b9ef57c5adb850f577def6f99c965e6f5e4d3be9ac303c3aa779468e09dc4"
+  },
+  {
+   "id": "apollo13-00561",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 561.95,
+   "seconds": 11.1,
+   "voice_share": 0.897,
+   "sha256": "c64dff418cbf6833e93c44d49bad0271a0678fccfd11ebdb4814aa747b0da88c"
+  },
+  {
+   "id": "apollo13-00597",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 597.85,
+   "seconds": 10.85,
+   "voice_share": 0.917,
+   "sha256": "15ceada624f4057ab40b827982c5023b4a8fe9e5ca7ea4baaada9f388a89074e"
+  },
+  {
+   "id": "apollo13-00609",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 609.25,
+   "seconds": 10.65,
+   "voice_share": 0.771,
+   "sha256": "70c9e736b98a420c5b1cb8c3a2c5ea993b430679b123325574edb9ade255ba39"
+  },
+  {
+   "id": "apollo13-00652",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 652.75,
+   "seconds": 10.3,
+   "voice_share": 0.848,
+   "sha256": "cd1e041804c3421c5d69b84d9535ff9f73eca4a2f83d10cfbdfba3c7135f484d"
+  },
+  {
+   "id": "apollo13-00691",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 691.35,
+   "seconds": 12.75,
+   "voice_share": 0.95,
+   "sha256": "3d8c0776434345513c0fe3d5bc7d62829a864f7b28aa426f888b7a74bbe8f7b9"
+  },
+  {
+   "id": "apollo13-00721",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 721.4,
+   "seconds": 10.4,
+   "voice_share": 0.834,
+   "sha256": "f6024a087fb454ba009beeeeda242283aed6d34284e2052b3664706ecb7d146f"
+  },
+  {
+   "id": "apollo13-00777",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 777.0,
+   "seconds": 10.6,
+   "voice_share": 0.922,
+   "sha256": "25342ac7d1e47a1a57300174b0923710345c2adf2d562a6b2dc4aaaec1f99f78"
+  },
+  {
+   "id": "apollo13-00804",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 804.1,
+   "seconds": 11.6,
+   "voice_share": 0.862,
+   "sha256": "a1ac5a31ebbcdca9a5b4c36cc71dfb76f6cc75c2fe6f3b08e587606268fa8b75"
+  },
+  {
+   "id": "apollo13-00826",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 826.05,
+   "seconds": 11.3,
+   "voice_share": 0.907,
+   "sha256": "0e389aac84933e03e1b694e1eb35e5d0f27cf8b2d2ac1b5067cd35dcf4ecb86e"
+  },
+  {
+   "id": "apollo13-00838",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 838.55,
+   "seconds": 10.6,
+   "voice_share": 0.968,
+   "sha256": "4cf5f0bd1d3cecfc84065f4d3a1fdfaee0494b6d616e1df804493f9d4ff697dc"
+  },
+  {
+   "id": "apollo13-00893",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 893.9,
+   "seconds": 10.4,
+   "voice_share": 0.865,
+   "sha256": "431dd2a52dcf64ae1c4f1d14437b5403e22627a91a16763ec5cc1ce273935edf"
+  },
+  {
+   "id": "apollo13-00907",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 907.65,
+   "seconds": 11.45,
+   "voice_share": 0.914,
+   "sha256": "99cc34cbbcb3aa5d3485c668e559417735500e2fe1b8ab0566bb895332e7efc6"
+  },
+  {
+   "id": "apollo13-00925",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 925.05,
+   "seconds": 10.3,
+   "voice_share": 0.884,
+   "sha256": "08f2e48e71f0c0a1567e26e33f45fd1241881d6231194b2a1086c8122ab9d521"
+  },
+  {
+   "id": "apollo13-00969",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 969.6,
+   "seconds": 10.35,
+   "voice_share": 0.849,
+   "sha256": "addf5e0828caedafd5407b3003530a8c05847249e01285efcb7a21bd06a5f021"
+  },
+  {
+   "id": "apollo13-01033",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1033.6,
+   "seconds": 13.15,
+   "voice_share": 0.944,
+   "sha256": "78b18d215877eb733d4f0ca09d27f70a9754a57f0cfea3ace149f30a9445e855"
+  },
+  {
+   "id": "apollo13-01095",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1095.05,
+   "seconds": 11.45,
+   "voice_share": 0.904,
+   "sha256": "6d4db284d6486551021bf50f2ad9e8bd500c2417a6bdd4a6c80e7ff82f63f74d"
+  },
+  {
+   "id": "apollo13-01134",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1134.75,
+   "seconds": 10.2,
+   "voice_share": 0.907,
+   "sha256": "d641bc75ba047e81d9e20dd9524f215b5cd00deb8c0cb3056c2c363a89d287d3"
+  },
+  {
+   "id": "apollo13-01145",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1145.5,
+   "seconds": 12.2,
+   "voice_share": 0.955,
+   "sha256": "f3e2fa0fdaa5eb55fe9d64718c8be373a327316ea75e5465343cea77b8dde474"
+  },
+  {
+   "id": "apollo13-01186",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1186.25,
+   "seconds": 11.0,
+   "voice_share": 0.909,
+   "sha256": "7186c020337909bbcfa6abb685685d88fee74e352913fe0d952b9bf0f5d82888"
+  },
+  {
+   "id": "apollo13-01204",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1204.15,
+   "seconds": 11.3,
+   "voice_share": 0.86,
+   "sha256": "b60130c5c52ec5e7b70725b9aa5699049048ff780a184629b35879a759772222"
+  },
+  {
+   "id": "apollo13-01260",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1260.35,
+   "seconds": 12.65,
+   "voice_share": 0.896,
+   "sha256": "75fd4e1ab2c1efae18ff5cbdb5c6897235969b18eba70744aaac485444661eb1"
+  },
+  {
+   "id": "apollo13-01273",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1273.45,
+   "seconds": 11.45,
+   "voice_share": 0.939,
+   "sha256": "6b2634d5765c31d88f5ed656c81961fe6270ae53183a3f52cc8557d6cc0d11db"
+  },
+  {
+   "id": "apollo13-01297",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1297.15,
+   "seconds": 10.2,
+   "voice_share": 0.977,
+   "sha256": "159dfb532e6f776b4521a4c1f3587f615c10f88e57cdd8dc74dda3971c51d255"
+  },
+  {
+   "id": "apollo13-01319",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1319.15,
+   "seconds": 12.05,
+   "voice_share": 0.973,
+   "sha256": "c65ab1e9d660c4f74acb7cffd99f0f3bef1ab522b69f340f8f009363ea0b083f"
+  },
+  {
+   "id": "apollo13-01332",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1332.1,
+   "seconds": 10.2,
+   "voice_share": 0.976,
+   "sha256": "efda998cc5074c9a940519065d27fa341644b6500a94d49015d0b1ead672ddad"
+  },
+  {
+   "id": "apollo13-01342",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1342.5,
+   "seconds": 12.65,
+   "voice_share": 0.96,
+   "sha256": "40b29938558b23a20219a7fa8165873cd41c4266755b79ec8750a64e5ca7eb1f"
+  },
+  {
+   "id": "apollo13-01370",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1370.75,
+   "seconds": 11.05,
+   "voice_share": 0.978,
+   "sha256": "5087da369c377680fbe1b8b295530b0dfd4d675e258b32d616f3dc7c779a15e8"
+  },
+  {
+   "id": "apollo13-01382",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1382.8,
+   "seconds": 15.85,
+   "voice_share": 0.976,
+   "sha256": "f2000c5a08c8d2452186a3d67997da25c77580093ef24ad60a8298d44d095b93"
+  },
+  {
+   "id": "apollo13-01399",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1399.75,
+   "seconds": 14.75,
+   "voice_share": 0.978,
+   "sha256": "a692c553848ccd70fd5e34c014160f729ecf9e21dc414c247de855c4c7387278"
+  },
+  {
+   "id": "apollo13-01723",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1723.4,
+   "seconds": 40.7,
+   "voice_share": 0.604,
+   "sha256": "16c87ae4269f9ebf60c19ae9fe76e37d4c438dad33c9bdeaaef968e9f852592b"
+  },
+  {
+   "id": "apollo13-01855",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1855.2,
+   "seconds": 11.05,
+   "voice_share": 0.755,
+   "sha256": "d8b8b3043fbdb96df0f46b5d1c91390a190a4b2ac4029ffe1c77edc2f33dbf63"
+  },
+  {
+   "id": "apollo13-01868",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1868.4,
+   "seconds": 12.25,
+   "voice_share": 0.813,
+   "sha256": "9d08f4e75373022c98d50c44eebbe9a13ff1da65a2a568757279f33cbe241804"
+  },
+  {
+   "id": "apollo13-01987",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 1987.8,
+   "seconds": 12.5,
+   "voice_share": 0.887,
+   "sha256": "904707d98b75e8287e8037100e69c11df978d9d07eacb402eeea0d175417b7dd"
+  },
+  {
+   "id": "apollo13-02013",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 2013.5,
+   "seconds": 13.75,
+   "voice_share": 0.882,
+   "sha256": "18531e2155df2feed6dcaeec26a417bc85f37d64f9113e2f210b933867df7f1f"
+  },
+  {
+   "id": "apollo13-02050",
+   "mission": "Apollo 13",
+   "file": "Apollo13Highlights.mp3",
+   "offset_s": 2050.05,
+   "seconds": 19.85,
+   "voice_share": 0.847,
+   "sha256": "7633eb93445d9797e562868c601c350f5a0ab4a40db70a97f2ec01b6bfc081ee"
+  },
+  {
+   "id": "apollo14-00011",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 11.0,
+   "seconds": 13.95,
+   "voice_share": 0.774,
+   "sha256": "3bedaf7718c35b36e09d687cff62d9bd6a9df966d0cd4ea250383ac872f41ab8"
+  },
+  {
+   "id": "apollo14-00026",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 26.9,
+   "seconds": 69.3,
+   "voice_share": 0.725,
+   "sha256": "10ff1fa2cd527260713e778ff07d768d7ed2dd354cd51ca9f48e858a33f0dd4c"
+  },
+  {
+   "id": "apollo14-00095",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 95.9,
+   "seconds": 12.05,
+   "voice_share": 0.835,
+   "sha256": "ac721fe73cd03e6ff55648495a56125c5f5a10d4cb1a94d36954667e1f4f69a2"
+  },
+  {
+   "id": "apollo14-00156",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 156.2,
+   "seconds": 12.9,
+   "voice_share": 0.978,
+   "sha256": "61f69f890c7b53e3ef9f6a52521f2d323400125f12d44d26dc293ee5f80d4e10"
+  },
+  {
+   "id": "apollo14-00193",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 193.1,
+   "seconds": 10.65,
+   "voice_share": 0.971,
+   "sha256": "a65ccad81570c4240869a9f39e81f2ca539b0c308787388b8e44125662bb5c12"
+  },
+  {
+   "id": "apollo14-00215",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 215.15,
+   "seconds": 14.65,
+   "voice_share": 0.964,
+   "sha256": "83e0ced3eeeb5beda733e697d6357fd35c0466cbc6ccc5d1af8dd7d195198f23"
+  },
+  {
+   "id": "apollo14-00236",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 236.3,
+   "seconds": 10.95,
+   "voice_share": 0.958,
+   "sha256": "c887b4e1657f0f038f30dddaedf8c797ff0eb79aee67dfae90ed216d1667a2e8"
+  },
+  {
+   "id": "apollo14-00271",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 271.45,
+   "seconds": 11.35,
+   "voice_share": 0.946,
+   "sha256": "a4db14925a3010641ecf0f1d397da33b8889d183f7c5093a2b7aa874d9aef2e7"
+  },
+  {
+   "id": "apollo14-00300",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 300.4,
+   "seconds": 11.15,
+   "voice_share": 0.969,
+   "sha256": "1d33a9e1153b8cc47c58e15d9b7ad920a0472517e22aaa5030b09cbb1167b257"
+  },
+  {
+   "id": "apollo14-00341",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 341.35,
+   "seconds": 12.75,
+   "voice_share": 0.988,
+   "sha256": "a04ea225a7f6f99c5f05c45e2f5beb0b1a46c0ade1209eae46c4a1b461204be6"
+  },
+  {
+   "id": "apollo14-00373",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 373.35,
+   "seconds": 12.9,
+   "voice_share": 0.949,
+   "sha256": "6b209b62de7d17058eb684569c9e38692de8927aaaed783e7d353335e5952931"
+  },
+  {
+   "id": "apollo14-00394",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 394.55,
+   "seconds": 13.55,
+   "voice_share": 0.97,
+   "sha256": "6a128be1aa427aa241abc8a0ba23995a1a97b9e003d01341f309ae55a0ea2998"
+  },
+  {
+   "id": "apollo14-00408",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 408.35,
+   "seconds": 10.85,
+   "voice_share": 0.98,
+   "sha256": "440373313c4f64649c44f28d5b2e476a549aadb277edd656eef0a3475d586486"
+  },
+  {
+   "id": "apollo14-00420",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 420.55,
+   "seconds": 10.65,
+   "voice_share": 0.914,
+   "sha256": "a840606e90e42576840b2defab949f583a4ed5cfe32480295db436f637f7fef0"
+  },
+  {
+   "id": "apollo14-00443",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 443.9,
+   "seconds": 12.1,
+   "voice_share": 0.947,
+   "sha256": "16269a963a1543868101e239ede1f18a1323a3eb43c11e73b372748d01b632fb"
+  },
+  {
+   "id": "apollo14-00539",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 539.25,
+   "seconds": 10.8,
+   "voice_share": 0.882,
+   "sha256": "ababe07aa2317c51103f8f19fd193bd400ab40ee76b062d4b930b78c904f1ab0"
+  },
+  {
+   "id": "apollo14-00550",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 550.3,
+   "seconds": 10.25,
+   "voice_share": 0.927,
+   "sha256": "c28105bd52dac350c949cbe025dd3b47e5b941695e1fc4d7a8962b6b8aa61134"
+  },
+  {
+   "id": "apollo14-00561",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 561.2,
+   "seconds": 11.0,
+   "voice_share": 0.985,
+   "sha256": "fe9e01fa836810078fc119ad1f2c81e321e6a62d974bba21866de3c44d8b4356"
+  },
+  {
+   "id": "apollo14-00572",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 572.6,
+   "seconds": 10.25,
+   "voice_share": 0.949,
+   "sha256": "38d3b7e64ec18a1ca5440b99dae27f372387f66d1112ebfdf4c2cd3de2e2cf47"
+  },
+  {
+   "id": "apollo14-00607",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 607.8,
+   "seconds": 10.8,
+   "voice_share": 0.89,
+   "sha256": "d09625d87eb5954fd4cd2daca1dbb55047cfb1d2a1e99bb24141a9614adb2e64"
+  },
+  {
+   "id": "apollo14-00630",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 630.2,
+   "seconds": 10.85,
+   "voice_share": 0.962,
+   "sha256": "0d7addeffa516404f2f79b102da2444eb9ab7d61a1fb2e457308192bcba200d6"
+  },
+  {
+   "id": "apollo14-00677",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 677.15,
+   "seconds": 39.4,
+   "voice_share": 0.981,
+   "sha256": "14b76c8e7a22b92e0c27e2da758904e95eec6f58a3099c33392f317932e381dd"
+  },
+  {
+   "id": "apollo14-00717",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 717.1,
+   "seconds": 13.25,
+   "voice_share": 0.951,
+   "sha256": "276272772baf5ff0ee62240f48663ef06ea50818f2437f729df8d48c92cab69e"
+  },
+  {
+   "id": "apollo14-00733",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 733.1,
+   "seconds": 10.35,
+   "voice_share": 0.913,
+   "sha256": "81866086d86a08fdc00a8feaf1c143d450de0160a27b205ee1276745d0938830"
+  },
+  {
+   "id": "apollo14-00759",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 759.2,
+   "seconds": 11.7,
+   "voice_share": 0.986,
+   "sha256": "dc4804aa97f039a8e5710204560c4ba2c37323e961af84ce8c3189664c737ee0"
+  },
+  {
+   "id": "apollo14-00771",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 771.6,
+   "seconds": 10.85,
+   "voice_share": 0.954,
+   "sha256": "a3a8dee8f9f8600f9f77ada990e30ea3924cc76dc657e43f5e2e9d9c95d73b22"
+  },
+  {
+   "id": "apollo14-00817",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 817.85,
+   "seconds": 13.3,
+   "voice_share": 0.968,
+   "sha256": "100da4fc16968ddb476853f829cd3996e1a6ff7883af1aa606e727cd65c0fdae"
+  },
+  {
+   "id": "apollo14-00831",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 831.35,
+   "seconds": 10.65,
+   "voice_share": 0.97,
+   "sha256": "fcc9422a68f449dd99f28fc48741f8ccbb7e7048aaf1450f90cc0001b1638036"
+  },
+  {
+   "id": "apollo14-00842",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 842.35,
+   "seconds": 12.65,
+   "voice_share": 0.979,
+   "sha256": "193f4001946cd1003f62cc322adb052788ebef270dbf170777551e343ebba44f"
+  },
+  {
+   "id": "apollo14-00888",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 888.7,
+   "seconds": 10.3,
+   "voice_share": 0.93,
+   "sha256": "b933c299966dbf54a45aa4bcc7039d7e0cc17fdae0e1e7720d39ae23ca9f7c9d"
+  },
+  {
+   "id": "apollo14-00900",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 900.2,
+   "seconds": 12.4,
+   "voice_share": 0.973,
+   "sha256": "73ab24b59ba01a27fa9d06a354af35ce7701e73e8948c67264eb3c41d6e5e130"
+  },
+  {
+   "id": "apollo14-00913",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 913.1,
+   "seconds": 13.3,
+   "voice_share": 0.975,
+   "sha256": "1c1c532e42447b5bfb33a3a5906f24fa545d05fe066bb42fd14165da8f4b1afd"
+  },
+  {
+   "id": "apollo14-01040",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1040.45,
+   "seconds": 11.0,
+   "voice_share": 0.983,
+   "sha256": "f5828d72c4db39d32a5bd05b4cf0f451052b350ffe9eb0feb52b36c2b927222b"
+  },
+  {
+   "id": "apollo14-01083",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1083.05,
+   "seconds": 13.95,
+   "voice_share": 0.978,
+   "sha256": "b189e5877619e8b24b82754f813b8330a1806ecca69c16d90629308e1387bec5"
+  },
+  {
+   "id": "apollo14-01113",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1113.45,
+   "seconds": 18.55,
+   "voice_share": 0.985,
+   "sha256": "6fcaebf29e8a51c721c575c7eb83c8cd13a06980703b75468b65953dcd965244"
+  },
+  {
+   "id": "apollo14-01139",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1139.0,
+   "seconds": 12.5,
+   "voice_share": 0.97,
+   "sha256": "c384fe3fdbeb15797fd3d8e32b498b7dbc571d37e954743538b0ad1a1fe6b93c"
+  },
+  {
+   "id": "apollo14-01152",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1152.6,
+   "seconds": 13.05,
+   "voice_share": 0.977,
+   "sha256": "95459e1796c43b74135a40cdd10d25eea5c1f9bcfd700cbb9d3b50b5edd4bf8a"
+  },
+  {
+   "id": "apollo14-01166",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1166.35,
+   "seconds": 11.55,
+   "voice_share": 0.982,
+   "sha256": "da4945b63cca63803ba692e26134ba365ea0815450a36f9c58d0eac651c4271b"
+  },
+  {
+   "id": "apollo14-01180",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1180.95,
+   "seconds": 10.35,
+   "voice_share": 0.964,
+   "sha256": "8d61dace97b0dbfab7290a948ee07414e11b415b4512cbe5bad26afb4b7c70d4"
+  },
+  {
+   "id": "apollo14-01192",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1192.05,
+   "seconds": 11.15,
+   "voice_share": 0.981,
+   "sha256": "8ca33b9e3533271cbe125d341d1724ae3cbd7d23d0da16513360fc732937c4b3"
+  },
+  {
+   "id": "apollo14-01204",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1204.7,
+   "seconds": 14.7,
+   "voice_share": 0.98,
+   "sha256": "f92e4f09d6e11e413be64021866721606a2f291f240f99d024412aedc61f931f"
+  },
+  {
+   "id": "apollo14-01245",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1245.5,
+   "seconds": 10.5,
+   "voice_share": 0.975,
+   "sha256": "17d532fb1c4cb4d26ddae902453c1b3e89a1eda1d3c44b49b83f187b07bcdb58"
+  },
+  {
+   "id": "apollo14-01256",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1256.2,
+   "seconds": 10.35,
+   "voice_share": 0.98,
+   "sha256": "82cbf152117c2a7e635e93e59143cbf92e037bdf35fdcd7e8132cd45025a0a6a"
+  },
+  {
+   "id": "apollo14-01266",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1266.7,
+   "seconds": 11.2,
+   "voice_share": 0.991,
+   "sha256": "1839b03ee0be9475742f34b2ecc1ed8d69cff1b9911cc803a276dda4b8056982"
+  },
+  {
+   "id": "apollo14-01324",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1324.35,
+   "seconds": 13.15,
+   "voice_share": 0.98,
+   "sha256": "2a96ee09fc2ebfb26c57908029f7337b46aae9a0bd256aaf8a52798695459f35"
+  },
+  {
+   "id": "apollo14-01386",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1386.9,
+   "seconds": 14.0,
+   "voice_share": 0.987,
+   "sha256": "b941d30cff3624140d90b13cf1c12d99541386b23bfeea86075e2c8a49c251e5"
+  },
+  {
+   "id": "apollo14-01403",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1403.95,
+   "seconds": 10.7,
+   "voice_share": 0.985,
+   "sha256": "037ede07872b91893db6cd6ccc2dd27a19e6c47f672413906a3526ef75f80b75"
+  },
+  {
+   "id": "apollo14-01425",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1425.15,
+   "seconds": 12.25,
+   "voice_share": 0.985,
+   "sha256": "a834d2c8f3561a076cc56fd5d8d400d5c224c8726285db2e6fe58a2400e29bd7"
+  },
+  {
+   "id": "apollo14-01437",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1437.65,
+   "seconds": 11.7,
+   "voice_share": 0.983,
+   "sha256": "bf1e064795de3076b083897c1771a095093fec6dfc21cf16dc61cf05c4fcc9b2"
+  },
+  {
+   "id": "apollo14-01462",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1462.8,
+   "seconds": 11.05,
+   "voice_share": 0.988,
+   "sha256": "87679ee853efcac0e1220d7a1929df8e324d2572ca2127438ea4a69aa7b7372e"
+  },
+  {
+   "id": "apollo14-01478",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1478.75,
+   "seconds": 16.6,
+   "voice_share": 0.983,
+   "sha256": "a6110c5bfee602a23650bfa3e3cc4a1671fdc836d724fb032451b5f32435dda7"
+  },
+  {
+   "id": "apollo14-01506",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1506.2,
+   "seconds": 14.5,
+   "voice_share": 0.99,
+   "sha256": "f77105e6b8e5096d662595845b0284b52060afed455a390195586e82845bd8be"
+  },
+  {
+   "id": "apollo14-01523",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1523.8,
+   "seconds": 10.85,
+   "voice_share": 0.982,
+   "sha256": "9d5ada185d6513fbf69c9483e74836f7f93b685786bebb9bc20ababcaf713b91"
+  },
+  {
+   "id": "apollo14-01556",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1556.45,
+   "seconds": 10.2,
+   "voice_share": 0.973,
+   "sha256": "e0beb7cbce77b924ec6f7f9c625072ad311d1272adfddbf95c38e5cda13f761a"
+  },
+  {
+   "id": "apollo14-01576",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1576.95,
+   "seconds": 11.15,
+   "voice_share": 0.975,
+   "sha256": "73044d889a9eb3a843b934b5dd5f9ff3ed7c8f69d6d4ac690a1934755f224c1f"
+  },
+  {
+   "id": "apollo14-01588",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1588.95,
+   "seconds": 12.35,
+   "voice_share": 0.982,
+   "sha256": "45f9a47ccdbb095f71c8868f617fa450a083996630f4643ee82fe386437a0da5"
+  },
+  {
+   "id": "apollo14-01607",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1607.05,
+   "seconds": 11.9,
+   "voice_share": 0.98,
+   "sha256": "95621e8cd12460129022bc0e452eafbf3aea3775ead5c1bf0333f90a96839a91"
+  },
+  {
+   "id": "apollo14-01619",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1619.75,
+   "seconds": 11.35,
+   "voice_share": 0.987,
+   "sha256": "c7ecc2526d0ff811ff6fdeb96ae54e3cb678f62fb7ebe944a19014c86ae9bcab"
+  },
+  {
+   "id": "apollo14-01638",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1638.1,
+   "seconds": 12.25,
+   "voice_share": 0.987,
+   "sha256": "f5131c16845852863197d51f596f993c4d13dd77ac0e83641c88d3549fb4fde3"
+  },
+  {
+   "id": "apollo14-01683",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1683.25,
+   "seconds": 11.35,
+   "voice_share": 0.982,
+   "sha256": "a8af1940e8ef05993df97892ce219cfc31e06a58cc1252076c7ab5d43bb347ab"
+  },
+  {
+   "id": "apollo14-01695",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1695.35,
+   "seconds": 11.45,
+   "voice_share": 0.985,
+   "sha256": "54914b1af7875017cfa6cb4cdfeea1d1bfb6174fe666e73acae00600de3d8a97"
+  },
+  {
+   "id": "apollo14-01731",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1731.6,
+   "seconds": 11.45,
+   "voice_share": 0.984,
+   "sha256": "45c7ecb62f6a676684e5e66c120ab84806022398c4d511de7c2ab758922740ec"
+  },
+  {
+   "id": "apollo14-01758",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1758.45,
+   "seconds": 10.2,
+   "voice_share": 0.989,
+   "sha256": "68d987addfb46a83f5ee81bf8d53afc7c50c1e853d498dc0f36481681c512e1f"
+  },
+  {
+   "id": "apollo14-01779",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1779.45,
+   "seconds": 14.0,
+   "voice_share": 0.99,
+   "sha256": "ad6029dd07f743ace3085f3d51dffd3cd443938c4639b568e10e2feba33dafee"
+  },
+  {
+   "id": "apollo14-01813",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1813.85,
+   "seconds": 11.85,
+   "voice_share": 0.989,
+   "sha256": "d03bfda73f0db67d21691dd420173fbcf037310d4464f8049ba7e6ab76ba0e37"
+  },
+  {
+   "id": "apollo14-01828",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1828.25,
+   "seconds": 13.65,
+   "voice_share": 0.982,
+   "sha256": "85a1707da5b1e72f38c259f944712733fc42f706c8f6d6040a0ce779a089ee97"
+  },
+  {
+   "id": "apollo14-01854",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1854.0,
+   "seconds": 11.75,
+   "voice_share": 0.987,
+   "sha256": "66fffa92c4f0ed460f8beac28495f61d21b4c885d7c7e00aa8ab24cd434bb8b2"
+  },
+  {
+   "id": "apollo14-01907",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1907.6,
+   "seconds": 11.6,
+   "voice_share": 0.993,
+   "sha256": "e72f3eedbd08a6720a310042fb30f88839ca6242d280017cd6ebbb19e4359b80"
+  },
+  {
+   "id": "apollo14-01919",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1919.5,
+   "seconds": 11.1,
+   "voice_share": 0.992,
+   "sha256": "aa1d694e54300ba88d2eff55bf753fe29b297c5b96bd74d7ca55abe83f3364ee"
+  },
+  {
+   "id": "apollo14-01931",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1931.15,
+   "seconds": 12.15,
+   "voice_share": 0.99,
+   "sha256": "dbc879279774748f703eca16fe11fbfab26ed79954c0ffef74c338159428e894"
+  },
+  {
+   "id": "apollo14-01944",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1944.05,
+   "seconds": 18.6,
+   "voice_share": 0.992,
+   "sha256": "77cd81529e48ca62916ca5e5486247adf3034cbc37cdf55c3d632ffb2f3adb43"
+  },
+  {
+   "id": "apollo14-01968",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1968.25,
+   "seconds": 13.5,
+   "voice_share": 0.991,
+   "sha256": "93281e30a0a23653762ea2357285e418e3c537554f54a6346f48ae3130bacf4e"
+  },
+  {
+   "id": "apollo14-01981",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1981.9,
+   "seconds": 10.75,
+   "voice_share": 0.991,
+   "sha256": "601502727dbab9ff6cc05fd31b4ca2601a613ea18ed06b761aec2bb03f710e3a"
+  },
+  {
+   "id": "apollo14-01993",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 1993.5,
+   "seconds": 10.9,
+   "voice_share": 0.991,
+   "sha256": "033a6b4cca8a8f89dfe274e92b3799d747f7fcbef7826c4a02c4c81feafcb641"
+  },
+  {
+   "id": "apollo14-02010",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2010.25,
+   "seconds": 15.65,
+   "voice_share": 0.987,
+   "sha256": "9bf9ec35e17faa754793573e30858d5239ab4f1a1928a35b086dcd68fff908cf"
+  },
+  {
+   "id": "apollo14-02038",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2038.8,
+   "seconds": 12.1,
+   "voice_share": 0.862,
+   "sha256": "549049d9341afb56e6e878e7ef9adc8255846833aec935268171b6195842b578"
+  },
+  {
+   "id": "apollo14-02106",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2106.2,
+   "seconds": 11.0,
+   "voice_share": 0.975,
+   "sha256": "c7a9a9b4a2d1bf46e23951b7e390bd62cb812e14e5dccfca4cb56e2ed7d8ff60"
+  },
+  {
+   "id": "apollo14-02205",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2205.5,
+   "seconds": 13.4,
+   "voice_share": 0.991,
+   "sha256": "9c8be80379aacde61a6da35fb064d4e73c0ce43103f1688b4903a20acc23243c"
+  },
+  {
+   "id": "apollo14-02244",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2244.05,
+   "seconds": 13.9,
+   "voice_share": 0.985,
+   "sha256": "8e2949e4f65f693f9c4bf2d570bbe1dc974f775b87efba85c7ccbf3bfa657674"
+  },
+  {
+   "id": "apollo14-02259",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2259.0,
+   "seconds": 13.95,
+   "voice_share": 0.977,
+   "sha256": "e3fa426100a59771460737291e599505d50526e7024366238611f12f0e300fd4"
+  },
+  {
+   "id": "apollo14-02306",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2306.65,
+   "seconds": 17.65,
+   "voice_share": 0.995,
+   "sha256": "ce49d3ad906c10d207a7def4830107e1c2db6fc67e9a8b4193a8ab748748edbe"
+  },
+  {
+   "id": "apollo14-02324",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2324.55,
+   "seconds": 14.9,
+   "voice_share": 0.988,
+   "sha256": "c5a88ab738be940eada55f5de7e82d7d082249883ca5d61b703c41e0c1d47f37"
+  },
+  {
+   "id": "apollo14-02351",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2351.7,
+   "seconds": 40.55,
+   "voice_share": 0.982,
+   "sha256": "6f2c57ae9ee9a9aee242144f5a5f3bc64fc5db17611f59ecb8d53e0eac1346f1"
+  },
+  {
+   "id": "apollo14-02391",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2391.95,
+   "seconds": 41.25,
+   "voice_share": 0.989,
+   "sha256": "9b274544f7ea81982b6f7a3d70cd28cbc8e5546fd31b71b6a627f7d454a63bb1"
+  },
+  {
+   "id": "apollo14-02432",
+   "mission": "Apollo 14",
+   "file": "Apollo14Highlights.mp3",
+   "offset_s": 2432.95,
+   "seconds": 17.15,
+   "voice_share": 0.988,
+   "sha256": "0ea522646c86bd1c9075ad5a0fd2991c73198ca22c6678e597560f680f385cd5"
+  },
+  {
+   "id": "apollo15-00010",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 10.5,
+   "seconds": 100.85,
+   "voice_share": 0.834,
+   "sha256": "01e77bf7b98988470d0f0fb40b6b3a6f9462d030b276ba4b81bd1fe2ad3c63f6"
+  },
+  {
+   "id": "apollo15-00253",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 253.9,
+   "seconds": 11.05,
+   "voice_share": 0.957,
+   "sha256": "424176f97cb66793e1e2654d3772afc5fc1820e3cff68e3f8b86edb2763d8f9d"
+  },
+  {
+   "id": "apollo15-00272",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 272.75,
+   "seconds": 13.25,
+   "voice_share": 0.966,
+   "sha256": "11ee20f7b00ba50ce3306665f57a172006fe9c2790be0d2eebb258f83ae3cb54"
+  },
+  {
+   "id": "apollo15-00311",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 311.45,
+   "seconds": 12.35,
+   "voice_share": 0.97,
+   "sha256": "2eb4eb3fae0fdbfa6839809b7b42b7d7d3486bc2c540d8ae2badfdef79e1b81e"
+  },
+  {
+   "id": "apollo15-00380",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 380.7,
+   "seconds": 12.45,
+   "voice_share": 0.995,
+   "sha256": "87403e5e82122b6d9314d6a401cba255b8c25c4e8f5678bcfab30017ae78be25"
+  },
+  {
+   "id": "apollo15-00393",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 393.95,
+   "seconds": 12.85,
+   "voice_share": 0.995,
+   "sha256": "7007e8bd0ea9a33ff3d3acd4ed00aaa25e973756aa2bb0d9eea1c591050db202"
+  },
+  {
+   "id": "apollo15-00407",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 407.15,
+   "seconds": 10.35,
+   "voice_share": 0.995,
+   "sha256": "7d518feaaa7d4c6cf29591bbcabaf5d78bcc075dc096e3d63e7064f028cd34db"
+  },
+  {
+   "id": "apollo15-00418",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 418.9,
+   "seconds": 11.35,
+   "voice_share": 0.995,
+   "sha256": "36cef063ee588587dba6f3b80adf86d7c4dc276f238d779134f32af09178dc27"
+  },
+  {
+   "id": "apollo15-00464",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 464.45,
+   "seconds": 12.35,
+   "voice_share": 0.988,
+   "sha256": "e3c4d318d83c51117e995dc4044ae270a8bc3e039f7725e1d88e4508035c4458"
+  },
+  {
+   "id": "apollo15-00586",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 586.15,
+   "seconds": 11.6,
+   "voice_share": 0.947,
+   "sha256": "c586e97055b811cde730063571b1fb53afd304151a0d36628df94f4246029b21"
+  },
+  {
+   "id": "apollo15-00604",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 604.95,
+   "seconds": 10.85,
+   "voice_share": 0.942,
+   "sha256": "ef3498377ba1810045e4fd0a3271fd2ec81746f89cfdbc37962d909debf3ecb6"
+  },
+  {
+   "id": "apollo15-00692",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 692.65,
+   "seconds": 12.2,
+   "voice_share": 0.946,
+   "sha256": "cc76a4d43a0b53f8b8b1e4bdcec268786f38f200dc29bfd4158525949db90ab1"
+  },
+  {
+   "id": "apollo15-00716",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 716.7,
+   "seconds": 12.05,
+   "voice_share": 0.953,
+   "sha256": "7aaa5a7c44bca9c6a024fe25c06f678bc84fbf673412b567488d3eb1e4f661ea"
+  },
+  {
+   "id": "apollo15-00728",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 728.95,
+   "seconds": 14.5,
+   "voice_share": 0.941,
+   "sha256": "17c1a99aab2fc3b4cda98e5a9af45c0a9c07e7434bfbe1eefd075df6ad82179c"
+  },
+  {
+   "id": "apollo15-00743",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 743.75,
+   "seconds": 10.75,
+   "voice_share": 0.948,
+   "sha256": "c7b4400056f091b7869d17b09eb7c159ca6d95b8c2dbaca757f0197620a6caaf"
+  },
+  {
+   "id": "apollo15-00764",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 764.5,
+   "seconds": 10.85,
+   "voice_share": 0.95,
+   "sha256": "4b6822641391c782bd81fa77f951cdf007fc7fa568f8633999c59ca0f2895314"
+  },
+  {
+   "id": "apollo15-00776",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 776.15,
+   "seconds": 14.15,
+   "voice_share": 0.945,
+   "sha256": "07ae16d7b1bee2dbabf53ab27b217db5c12a1befd0c94c79f05471d7e7c2f874"
+  },
+  {
+   "id": "apollo15-00801",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 801.5,
+   "seconds": 11.2,
+   "voice_share": 0.946,
+   "sha256": "c44f37f6a62127770060f224569321de3c8e5366c8af4b92df311e2361142c9b"
+  },
+  {
+   "id": "apollo15-00823",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 823.05,
+   "seconds": 12.35,
+   "voice_share": 0.924,
+   "sha256": "82915a4f95d4816a6fefffd8008645e898544d8a8186c8ae6272790e492548a8"
+  },
+  {
+   "id": "apollo15-00835",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 835.85,
+   "seconds": 10.45,
+   "voice_share": 0.942,
+   "sha256": "998c199d7b41d9b5f424470f26d9ff8be562c18ce03b59bad9d4fcc53a61d13b"
+  },
+  {
+   "id": "apollo15-00847",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 847.1,
+   "seconds": 13.15,
+   "voice_share": 0.944,
+   "sha256": "f975b15aafb639577834afcacc0060aca74e3cbfc3b2e69f6e773e032168fb78"
+  },
+  {
+   "id": "apollo15-00871",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 871.05,
+   "seconds": 11.95,
+   "voice_share": 0.942,
+   "sha256": "ee6433a7955f4da469aa1e002945b5971dec680fc1fd3d478f50e5cf88e12636"
+  },
+  {
+   "id": "apollo15-00883",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 883.55,
+   "seconds": 11.5,
+   "voice_share": 0.937,
+   "sha256": "778592e33a2f4660da3ca4a9268d83e4ca1a5aae510d76fc8fc6671c66ad85ac"
+  },
+  {
+   "id": "apollo15-00899",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 899.75,
+   "seconds": 10.85,
+   "voice_share": 0.94,
+   "sha256": "54ef2ef008a08cb3a6d5935ad5d3eb689d5b55a4b5487132b7fabf87c68ef1e4"
+  },
+  {
+   "id": "apollo15-00921",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 921.45,
+   "seconds": 10.8,
+   "voice_share": 0.919,
+   "sha256": "c82bd1e93fa4079d103f6ce4d512722c883c2aaa57e7cf91d0c1b5d8f1953ff8"
+  },
+  {
+   "id": "apollo15-00933",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 933.0,
+   "seconds": 10.35,
+   "voice_share": 0.943,
+   "sha256": "b85a24c6454f650162b35d3329f6af6f3c627ae18f8c8f1f26d8bc004406abc0"
+  },
+  {
+   "id": "apollo15-00943",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 943.5,
+   "seconds": 11.6,
+   "voice_share": 0.931,
+   "sha256": "df180714b3926ee7ef43bfa3b24ed56a1c7fff89358c880d8b259b7f98ba57b2"
+  },
+  {
+   "id": "apollo15-00955",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 955.35,
+   "seconds": 15.6,
+   "voice_share": 0.94,
+   "sha256": "4efd72e8697287d379d07dce440de4da9bf0ad453b34a8eb2bb84ad9034139f4"
+  },
+  {
+   "id": "apollo15-00981",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 981.3,
+   "seconds": 11.95,
+   "voice_share": 0.975,
+   "sha256": "bdaa3f62a3c1bfbff2ae86f548b864177f3b868bcc7c1c3e466d138098a8bd21"
+  },
+  {
+   "id": "apollo15-01012",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1012.4,
+   "seconds": 16.7,
+   "voice_share": 0.994,
+   "sha256": "2460b339fae36575be2987e4875defffe0708ad74f761b70024c0d0b333122c9"
+  },
+  {
+   "id": "apollo15-01029",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1029.4,
+   "seconds": 10.55,
+   "voice_share": 0.996,
+   "sha256": "8583201b99e45812100027cdabaa732cdcaecefdd1fa46e640d09387fda8ebec"
+  },
+  {
+   "id": "apollo15-01041",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1041.0,
+   "seconds": 12.4,
+   "voice_share": 0.995,
+   "sha256": "74077d09b25b5a2e191ceef0abceda43f9aa774223776f54e6e3e1583044e442"
+  },
+  {
+   "id": "apollo15-01055",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1055.65,
+   "seconds": 10.6,
+   "voice_share": 0.995,
+   "sha256": "737b9a7b01efa93459bfd70bc2910312a08afe65ce4b7c9bdf1d85bf67ace834"
+  },
+  {
+   "id": "apollo15-01094",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1094.5,
+   "seconds": 10.4,
+   "voice_share": 0.996,
+   "sha256": "ba475da1f9c62ce830fe403ae0ee84874d9fe24e8528eb64d981aa8e562e27bf"
+  },
+  {
+   "id": "apollo15-01116",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1116.9,
+   "seconds": 10.85,
+   "voice_share": 0.996,
+   "sha256": "4e3e3fa6a17e4a2d6eabe67ad876aef5236d8231418d0de6524ec67b1cddee8f"
+  },
+  {
+   "id": "apollo15-01129",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1129.2,
+   "seconds": 10.2,
+   "voice_share": 0.997,
+   "sha256": "c861ae2efc99092e227ff76b4d61e61f5146a561ecf8b12db717e50d7aae99d0"
+  },
+  {
+   "id": "apollo15-01146",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1146.1,
+   "seconds": 11.75,
+   "voice_share": 0.982,
+   "sha256": "21d4fe530972720590ada0852f37ae206a8a418415886a8c9a241a3091404501"
+  },
+  {
+   "id": "apollo15-01158",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1158.2,
+   "seconds": 10.4,
+   "voice_share": 0.982,
+   "sha256": "25530971ba7462ee93deb0ac295c0443d0ebf95827563e0b36c90301dd0f609a"
+  },
+  {
+   "id": "apollo15-01179",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1179.1,
+   "seconds": 12.1,
+   "voice_share": 0.981,
+   "sha256": "4f4b6c77cf55c3c2e06f4699daa74b6b90f4035c916e016b7dbbede709d06906"
+  },
+  {
+   "id": "apollo15-01191",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1191.7,
+   "seconds": 11.7,
+   "voice_share": 0.984,
+   "sha256": "29734f29bb0a3aced01455f88beadccbeb390e81602414f54c8fdb4b2eeb78d3"
+  },
+  {
+   "id": "apollo15-01203",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1203.8,
+   "seconds": 10.35,
+   "voice_share": 0.985,
+   "sha256": "1ef143047cce3a22bd8a4d06b2a0b43c7386b2c4ed2348d863cd9e3da2c811bc"
+  },
+  {
+   "id": "apollo15-01214",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1214.85,
+   "seconds": 11.5,
+   "voice_share": 0.983,
+   "sha256": "ba77d70f267eba4ce645d88441ad329066a64131e65df2c403d0fb08a13831a2"
+  },
+  {
+   "id": "apollo15-01226",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1226.75,
+   "seconds": 10.5,
+   "voice_share": 0.984,
+   "sha256": "cd3ffbabaa4a0745def77512890675f1d978d6e3917bccec59c726641b962d0f"
+  },
+  {
+   "id": "apollo15-01237",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1237.5,
+   "seconds": 10.8,
+   "voice_share": 0.985,
+   "sha256": "a8e76b790c01d5769b8aae76070530866b7dde3490f7227efd9028d6e9ed093b"
+  },
+  {
+   "id": "apollo15-01258",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1258.9,
+   "seconds": 10.7,
+   "voice_share": 0.983,
+   "sha256": "b4e4c6c623b4f70911b0176c1fb9b48c82825695d266dd45df3499bd25ed0a45"
+  },
+  {
+   "id": "apollo15-01270",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1270.05,
+   "seconds": 11.65,
+   "voice_share": 0.984,
+   "sha256": "b9871b825cd4f4e3169825d5bbcc17f55672b6854aca8b0c8902b6c4a6144eb6"
+  },
+  {
+   "id": "apollo15-01292",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1292.35,
+   "seconds": 12.25,
+   "voice_share": 0.984,
+   "sha256": "89b996ac829ece574eb308339fab4a919b1b8e73209c0b4ced8d4afa5f5bee7d"
+  },
+  {
+   "id": "apollo15-01305",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1305.05,
+   "seconds": 13.4,
+   "voice_share": 0.982,
+   "sha256": "42eb38f2fe4f519dd078c90a67221ac6c095b64fde05cbe61f527f3e17a1eb73"
+  },
+  {
+   "id": "apollo15-01318",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1318.85,
+   "seconds": 12.3,
+   "voice_share": 0.983,
+   "sha256": "4015c033d3b05f3dddd8c41c75fc0da50ebb326eb46585dd64d623c6798a80a1"
+  },
+  {
+   "id": "apollo15-01342",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1342.05,
+   "seconds": 14.05,
+   "voice_share": 0.987,
+   "sha256": "42533190985f22f71e9bc06c5aaab7b3d542e3a176e0cbf36fbd4d08aa6544b8"
+  },
+  {
+   "id": "apollo15-01366",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1366.95,
+   "seconds": 13.95,
+   "voice_share": 0.988,
+   "sha256": "2130ea45ee2f2e024b6e8d491d7cf5662fee57e5f9d9c9011f8b201d17c1a234"
+  },
+  {
+   "id": "apollo15-01394",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1394.15,
+   "seconds": 27.95,
+   "voice_share": 0.988,
+   "sha256": "e84c606965e41281914c6d4152139980a4b1754e451acb14e6977b3e9ad667dd"
+  },
+  {
+   "id": "apollo15-01422",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1422.4,
+   "seconds": 42.1,
+   "voice_share": 0.986,
+   "sha256": "f3df99b1be54737f3124c0450f9938d350eef1ed32ccf81b2831ac2ca20bafe5"
+  },
+  {
+   "id": "apollo15-01464",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1464.2,
+   "seconds": 43.05,
+   "voice_share": 0.985,
+   "sha256": "44ff151d64a154437563415c6f09c7d5df06a0c0c96a2ddbf3a691d760a932a3"
+  },
+  {
+   "id": "apollo15-01654",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1654.3,
+   "seconds": 12.85,
+   "voice_share": 0.985,
+   "sha256": "4347c745af73bd63ac111bc5bffd301f0dfabcb928bd246671b25b06dabcba9c"
+  },
+  {
+   "id": "apollo15-01667",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1667.95,
+   "seconds": 17.9,
+   "voice_share": 0.985,
+   "sha256": "d034553f7e10cfe6c27690426124870918e02ea8d6b52c58c60deca745001c3b"
+  },
+  {
+   "id": "apollo15-01686",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1686.1,
+   "seconds": 13.25,
+   "voice_share": 0.985,
+   "sha256": "164054f258fcb3d52ade481dde945ee3dc33d6b0e1b39231a5d0dc7323d9bfe3"
+  },
+  {
+   "id": "apollo15-01699",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1699.6,
+   "seconds": 14.0,
+   "voice_share": 0.986,
+   "sha256": "b6188e6c0c22023e776f71f40929b41c860aca9f75961ce0f70d2f06eca0e7ab"
+  },
+  {
+   "id": "apollo15-01714",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1714.2,
+   "seconds": 26.0,
+   "voice_share": 0.987,
+   "sha256": "d7c6d85a12d9a7c9da55098f574d2667d30dcaacb8374e5535c670df203a5ec2"
+  },
+  {
+   "id": "apollo15-01756",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1756.75,
+   "seconds": 12.9,
+   "voice_share": 0.987,
+   "sha256": "84f5dbc642f8904112287ea2550815ee926784f29f52c77b1d1fcab154ce4475"
+  },
+  {
+   "id": "apollo15-01769",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1769.8,
+   "seconds": 10.4,
+   "voice_share": 0.987,
+   "sha256": "83fe6551e043889ab4aba9adb00496c9502430d1042e30f52e28cf81fb200406"
+  },
+  {
+   "id": "apollo15-01780",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1780.9,
+   "seconds": 13.9,
+   "voice_share": 0.983,
+   "sha256": "6809c3e600209b60dbde165d242e228f4cf0d034ec79160018b08d4eacbefc53"
+  },
+  {
+   "id": "apollo15-01818",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1818.6,
+   "seconds": 11.3,
+   "voice_share": 0.987,
+   "sha256": "cdb67220f3e862fe35e9c68c87c08233085f0bbe21cfbe464b7fb247ad0f6d4e"
+  },
+  {
+   "id": "apollo15-01830",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1830.2,
+   "seconds": 10.25,
+   "voice_share": 0.985,
+   "sha256": "2de446b97997b858e8adc9a73fdd6e62605b05857ad4be09552d800b29b9e3d1"
+  },
+  {
+   "id": "apollo15-01852",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1852.65,
+   "seconds": 41.15,
+   "voice_share": 0.969,
+   "sha256": "7f92bf8a3322504939a1e112890922899ca4962eb0e366e3bdf1e8d60db67c16"
+  },
+  {
+   "id": "apollo15-01893",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1893.5,
+   "seconds": 41.45,
+   "voice_share": 0.988,
+   "sha256": "aa9683b60b454269af721694f43d8b02db5e4ab3a0161297c119f6c5991eaf50"
+  },
+  {
+   "id": "apollo15-01935",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 1935.4,
+   "seconds": 40.4,
+   "voice_share": 0.978,
+   "sha256": "676daae1a9341c56253c4d0fdbbcfd2d4c9611e65b5b06bca369fd71a2625bf3"
+  },
+  {
+   "id": "apollo15-02001",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2001.25,
+   "seconds": 10.6,
+   "voice_share": 0.994,
+   "sha256": "68024e366d1c22248d45cd602bfd8a3fab8782eda977b8e3c2402e86af5a498b"
+  },
+  {
+   "id": "apollo15-02022",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2022.3,
+   "seconds": 11.4,
+   "voice_share": 0.993,
+   "sha256": "5ea3c38aae46e8ff945657c94da3de25634a45599aa6e104ff63d50df9240871"
+  },
+  {
+   "id": "apollo15-02033",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2033.95,
+   "seconds": 11.7,
+   "voice_share": 0.995,
+   "sha256": "ce967d5297f2ea39e6a0131ccfd0cca489dd320f2e7bb1acd845cacbe4e1c1e7"
+  },
+  {
+   "id": "apollo15-02046",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2046.05,
+   "seconds": 11.05,
+   "voice_share": 0.996,
+   "sha256": "4f6c26378d7b9ccb0980e323cf13ce2fee06b526127234b8f9a2140bbd337522"
+  },
+  {
+   "id": "apollo15-02069",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2069.4,
+   "seconds": 10.85,
+   "voice_share": 0.997,
+   "sha256": "c57562f64c29d9795b2f9db406df6ca1bfb82510b293b09fd4f66db996310ce4"
+  },
+  {
+   "id": "apollo15-02080",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2080.6,
+   "seconds": 10.85,
+   "voice_share": 0.992,
+   "sha256": "381d687d8a54853897e53665e9e191b7d3b77d37dc9375132cdc015be18eb1b7"
+  },
+  {
+   "id": "apollo15-02092",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2092.0,
+   "seconds": 20.9,
+   "voice_share": 0.995,
+   "sha256": "9da2e6a416a094d76e193dd41c73f7dfc7ee5f9f3c5d1521083c068d836be230"
+  },
+  {
+   "id": "apollo15-02113",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2113.05,
+   "seconds": 14.15,
+   "voice_share": 0.997,
+   "sha256": "dc4cb36335cc9dc6851dac78132b265abeabcd61bf9137ca008a43d3e3ca5162"
+  },
+  {
+   "id": "apollo15-02127",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2127.45,
+   "seconds": 11.55,
+   "voice_share": 0.998,
+   "sha256": "137b1693836dd035bdbcb6a4833e5b758d074d7feaff3251e8fe162c02d5bead"
+  },
+  {
+   "id": "apollo15-02139",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2139.15,
+   "seconds": 11.5,
+   "voice_share": 0.998,
+   "sha256": "f2cb3ddcca6974ac2b5ad1832b653e397fe3dd6725f93d73bb958aa412a2000f"
+  },
+  {
+   "id": "apollo15-02150",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2150.9,
+   "seconds": 14.4,
+   "voice_share": 0.997,
+   "sha256": "8391d2703fde9d399b1bf966eb44d9004b66c6ae68f565bd91103429671defbd"
+  },
+  {
+   "id": "apollo15-02165",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2165.45,
+   "seconds": 11.0,
+   "voice_share": 0.998,
+   "sha256": "6eb042fb37fa05aed32c22fe326c860024a26b3ff35c6487df58734ff4b65794"
+  },
+  {
+   "id": "apollo15-02186",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2186.3,
+   "seconds": 15.0,
+   "voice_share": 0.992,
+   "sha256": "c0b6a7bd9769fa571acab8ead23eb42d4edac66216ddb86ccf101e011368f2e3"
+  },
+  {
+   "id": "apollo15-02206",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2206.7,
+   "seconds": 12.35,
+   "voice_share": 0.997,
+   "sha256": "a3c2d427504fbfd34ab702e2628bf30f2601aecafc9bd767d8471a6a6fc6003b"
+  },
+  {
+   "id": "apollo15-02238",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2238.95,
+   "seconds": 10.2,
+   "voice_share": 0.996,
+   "sha256": "37d89eef43aa155d8a08cd44fdbd426ef431d3296c974ea9c99b7ec133870a56"
+  },
+  {
+   "id": "apollo15-02249",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2249.35,
+   "seconds": 14.25,
+   "voice_share": 0.996,
+   "sha256": "81d5f7df54706385d1b11438769e791b701f4276046eaf72cff019f9c51781b6"
+  },
+  {
+   "id": "apollo15-02263",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2263.85,
+   "seconds": 12.5,
+   "voice_share": 0.996,
+   "sha256": "ced512dce2c79bf96aba4a9ef6035d2f2c18b2f315c752b7056ee66f78703b13"
+  },
+  {
+   "id": "apollo15-02276",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2276.65,
+   "seconds": 11.5,
+   "voice_share": 0.997,
+   "sha256": "49110470bc262c61a3e6f1c4ddcd3568469f93826bea1dc3eb63e2647ce8e11a"
+  },
+  {
+   "id": "apollo15-02288",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2288.65,
+   "seconds": 10.45,
+   "voice_share": 0.997,
+   "sha256": "f2e20d9e8255162794190b531c75c7b854066d259db5aacadcf4485dbe7d9451"
+  },
+  {
+   "id": "apollo15-02299",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2299.35,
+   "seconds": 11.25,
+   "voice_share": 0.995,
+   "sha256": "2b65f2668557f8fc2c90f0ec07e70ebf4bcd8061c7f33712322c78672b03a68a"
+  },
+  {
+   "id": "apollo15-02321",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2321.9,
+   "seconds": 28.9,
+   "voice_share": 0.993,
+   "sha256": "c8e24f37d9986d27ef3e739371da8cae16c4638ecb4568feced8031a397842de"
+  },
+  {
+   "id": "apollo15-02351",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2351.4,
+   "seconds": 31.75,
+   "voice_share": 0.988,
+   "sha256": "ce1ff7bbdf78eb9d8ffd665b2606b59f20c4647f0b652cdc99c53ba5a242aba1"
+  },
+  {
+   "id": "apollo15-02383",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2383.35,
+   "seconds": 19.95,
+   "voice_share": 0.993,
+   "sha256": "21de73d7372c8ff037ad1ba0ab7981ddf6d6111a1f4ece32630b0566a9c5252e"
+  },
+  {
+   "id": "apollo15-02408",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2408.15,
+   "seconds": 12.6,
+   "voice_share": 0.996,
+   "sha256": "35894f07fec514e94671c902ce3fa8a0f64bac67155954946a8f1edae78d04a5"
+  },
+  {
+   "id": "apollo15-02421",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2421.0,
+   "seconds": 21.15,
+   "voice_share": 0.995,
+   "sha256": "91dfa9169260a7e541f451cd72b1e8d5c0bf5b54be0ca55094384c264ebf4f42"
+  },
+  {
+   "id": "apollo15-02442",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2442.55,
+   "seconds": 12.95,
+   "voice_share": 0.992,
+   "sha256": "e91e98cfcb957c7d209d9e0ae76a297005f3b33ab0ff3e4a224e36e0d93123d6"
+  },
+  {
+   "id": "apollo15-02467",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2467.75,
+   "seconds": 34.85,
+   "voice_share": 0.994,
+   "sha256": "eaa500215d3f692ca9dc3e4b63c0772b20fa1ce99c7950be7c6ee5551f5a466a"
+  },
+  {
+   "id": "apollo15-02503",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2503.45,
+   "seconds": 19.2,
+   "voice_share": 0.993,
+   "sha256": "8b73f5563ad9685731eed477cbae42ceb6d369f093e5257ac1e51d89d3c928c6"
+  },
+  {
+   "id": "apollo15-02534",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2534.85,
+   "seconds": 12.35,
+   "voice_share": 0.988,
+   "sha256": "9b857e2f796633279bb827ca8085f63f6ea28f86697e44eae013d2a4cbbf109f"
+  },
+  {
+   "id": "apollo15-02558",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2558.0,
+   "seconds": 16.6,
+   "voice_share": 0.992,
+   "sha256": "85a322943f0acf352788555de8da90ce0b9a5a2de88d50ec2d6ea62e483b42df"
+  },
+  {
+   "id": "apollo15-02588",
+   "mission": "Apollo 15",
+   "file": "Apollo15Highlights.mp3",
+   "offset_s": 2588.95,
+   "seconds": 21.7,
+   "voice_share": 0.832,
+   "sha256": "2737c65649a3e82570311c349d52ae5621ec59c91e0045fa99351ed715dfe03c"
+  },
+  {
+   "id": "apollo16-00012",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 12.6,
+   "seconds": 11.4,
+   "voice_share": 0.886,
+   "sha256": "ce911deadcebe33f3f37941230cd2543db22ace400e8d7dd5339f091dac7c4f6"
+  },
+  {
+   "id": "apollo16-00032",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 32.95,
+   "seconds": 11.65,
+   "voice_share": 0.953,
+   "sha256": "2a34775747dbb6b3d61e2496e0d5c7868c008e37cb7bbdea0560fd33157bd6c2"
+  },
+  {
+   "id": "apollo16-00045",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 45.85,
+   "seconds": 12.65,
+   "voice_share": 0.926,
+   "sha256": "a839f8818df5c3ad2eb24b292f211d5e8770bf54c4142bd2f60594a40c80c948"
+  },
+  {
+   "id": "apollo16-00058",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 58.65,
+   "seconds": 27.1,
+   "voice_share": 0.965,
+   "sha256": "a97dea62a570a855ec15380aaf353cfa6f937996d2d5d1191192c1ffb0d708dd"
+  },
+  {
+   "id": "apollo16-00090",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 90.2,
+   "seconds": 11.4,
+   "voice_share": 0.984,
+   "sha256": "22770c5a698119ad793979be7837645b55c6dd029580fb2185f5759dd2ec3f71"
+  },
+  {
+   "id": "apollo16-00104",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 104.35,
+   "seconds": 12.65,
+   "voice_share": 0.974,
+   "sha256": "46fbbf494a38251f35ca6cf500d57751c3e1445c161984ec7732cf306d28bef0"
+  },
+  {
+   "id": "apollo16-00131",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 131.25,
+   "seconds": 10.65,
+   "voice_share": 0.976,
+   "sha256": "665365355bb5bd1ff917c4e7adb256ee052f2c49722f6b9d1492a8c20e4f06d4"
+  },
+  {
+   "id": "apollo16-00143",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 143.4,
+   "seconds": 11.9,
+   "voice_share": 0.982,
+   "sha256": "66da5da4280f24089106a6ce17b5dcf0cd728289d16f64efb6545cae4dd0fddc"
+  },
+  {
+   "id": "apollo16-00166",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 166.35,
+   "seconds": 11.95,
+   "voice_share": 0.978,
+   "sha256": "73a0b8d720ade4ffaa1d0ae442409eb2923c98c322334f67d91ecb1027a03d56"
+  },
+  {
+   "id": "apollo16-00227",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 227.25,
+   "seconds": 12.2,
+   "voice_share": 0.939,
+   "sha256": "53a8f761ae63d1d5c343f09367297515325b7bef9ffc3e7927ad011845ddf6c6"
+  },
+  {
+   "id": "apollo16-00240",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 240.25,
+   "seconds": 12.7,
+   "voice_share": 0.971,
+   "sha256": "a2ec2e4040927840170f601e15008e42473209fc3cf080a762cd735b9a331182"
+  },
+  {
+   "id": "apollo16-00267",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 267.95,
+   "seconds": 37.5,
+   "voice_share": 0.994,
+   "sha256": "08a0f17e8016bd873c17c5fd3b055a11d7e3ef4b191f17a5e83fd2272e0a2c4a"
+  },
+  {
+   "id": "apollo16-00305",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 305.85,
+   "seconds": 19.7,
+   "voice_share": 0.983,
+   "sha256": "a3db7c37e7e0e7bf36c378c427788738d6847837d633e76cced618c1d6e60927"
+  },
+  {
+   "id": "apollo16-00330",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 330.85,
+   "seconds": 16.3,
+   "voice_share": 0.985,
+   "sha256": "7939fc2e4439ab2a3f952f524d80e3c87bb412fdf3204b19a52018a014fe7203"
+  },
+  {
+   "id": "apollo16-00348",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 348.1,
+   "seconds": 16.35,
+   "voice_share": 0.978,
+   "sha256": "311841ae083da07a9aac49324df28b7b852a14fbffd5c2e30ada4486647772e1"
+  },
+  {
+   "id": "apollo16-00373",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 373.65,
+   "seconds": 45.8,
+   "voice_share": 0.983,
+   "sha256": "db8acd804444df35cf676190e7d9c37e2755436c48585fbc2d0136648c603310"
+  },
+  {
+   "id": "apollo16-00419",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 419.15,
+   "seconds": 23.1,
+   "voice_share": 0.987,
+   "sha256": "bb960d5e732f94f77438018191f5b8561dbab7198ffac0579f679f61068d74e5"
+  },
+  {
+   "id": "apollo16-00442",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 442.65,
+   "seconds": 11.05,
+   "voice_share": 0.976,
+   "sha256": "2fef150e3f512e2e4ca06868b44d280a626b1b5dd7f92376266f7aaef558a558"
+  },
+  {
+   "id": "apollo16-00484",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 484.45,
+   "seconds": 11.95,
+   "voice_share": 0.985,
+   "sha256": "f883fc4717a677b206e8417702ad2e8ce8057d5256c7cc0dfc4838181538c17c"
+  },
+  {
+   "id": "apollo16-00496",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 496.6,
+   "seconds": 12.7,
+   "voice_share": 0.984,
+   "sha256": "d233a0caf4d53ffba0bc34a5715c8c582bdb4f5918204ab7fdfddc7dee079d42"
+  },
+  {
+   "id": "apollo16-00515",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 515.25,
+   "seconds": 11.65,
+   "voice_share": 0.984,
+   "sha256": "36e9f3fe650c6ce1f42cf94dba35d3507808365ba2dcf91afbe7ab5f39b7ec9b"
+  },
+  {
+   "id": "apollo16-00537",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 537.1,
+   "seconds": 16.85,
+   "voice_share": 0.986,
+   "sha256": "b26cb2738f094835e76dd0e46eaf11f74aa420c71dcebdc5a714fc9de057cb31"
+  },
+  {
+   "id": "apollo16-00554",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 554.4,
+   "seconds": 10.4,
+   "voice_share": 0.987,
+   "sha256": "97a6b67db687db835cfde484ee0103374802fe621ef0634b9b68636f1a7ae5ff"
+  },
+  {
+   "id": "apollo16-00566",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 566.05,
+   "seconds": 13.75,
+   "voice_share": 0.984,
+   "sha256": "d17e4be593dec3be78be4512d04d8ddcf5458def9de385e3cafe608931af0281"
+  },
+  {
+   "id": "apollo16-00580",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 580.2,
+   "seconds": 19.35,
+   "voice_share": 0.987,
+   "sha256": "a0707a7b00bbd57440aa2a4673b6259f169921f1e7358e51c20a1d2c90551cc4"
+  },
+  {
+   "id": "apollo16-00599",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 599.75,
+   "seconds": 10.35,
+   "voice_share": 0.983,
+   "sha256": "9157c91fd45c94b8c777f1b56f024f5d74f7e6fcef2d6b3f9bb51eb65b0a645d"
+  },
+  {
+   "id": "apollo16-00612",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 612.25,
+   "seconds": 11.2,
+   "voice_share": 0.983,
+   "sha256": "482e016280e1ff45baef1b746457015195a2eb91b828104d3752b1c47f3a89f5"
+  },
+  {
+   "id": "apollo16-00624",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 624.3,
+   "seconds": 20.95,
+   "voice_share": 0.988,
+   "sha256": "3bdeaccb4ecaf3fec4a68de8231fecd43190df1f1d23363a48b8feb0a33d9b57"
+  },
+  {
+   "id": "apollo16-00647",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 647.4,
+   "seconds": 10.55,
+   "voice_share": 0.987,
+   "sha256": "e49fb363bbd0a17abc7ed02d78930c462aebc0a5b2cad72511f1c9619bb3e5bd"
+  },
+  {
+   "id": "apollo16-00658",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 658.2,
+   "seconds": 13.1,
+   "voice_share": 0.987,
+   "sha256": "ff7321b8213a2ab629e4e9174d55948cdbed63557aad496a4c0d54be39e2fcfe"
+  },
+  {
+   "id": "apollo16-00680",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 680.1,
+   "seconds": 18.45,
+   "voice_share": 0.991,
+   "sha256": "3558d136ff2470af22d49a97151ba1513c1eafb4cec6621f0e23602ef34cc6f2"
+  },
+  {
+   "id": "apollo16-00699",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 699.25,
+   "seconds": 46.75,
+   "voice_share": 0.986,
+   "sha256": "211e39bbd0d80278132d34923f78b8dc56aed080e15a6f8e8d83b71fc52061d8"
+  },
+  {
+   "id": "apollo16-00806",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 806.15,
+   "seconds": 12.65,
+   "voice_share": 0.988,
+   "sha256": "9bb6382858ea9710ffb5a6b5273abaf63768d282d713f5c74453a27b9959f4ed"
+  },
+  {
+   "id": "apollo16-00819",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 819.3,
+   "seconds": 11.4,
+   "voice_share": 0.989,
+   "sha256": "6c4a4250f840a29c98c5d41bc0f5fe53f4717be1ce889edbee14aca0b0473423"
+  },
+  {
+   "id": "apollo16-00831",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 831.85,
+   "seconds": 12.4,
+   "voice_share": 0.989,
+   "sha256": "f787f1a504069c5a2b83c60dbf3411c9a64d12c001769124c83b327cbf832140"
+  },
+  {
+   "id": "apollo16-00846",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 846.45,
+   "seconds": 10.3,
+   "voice_share": 0.987,
+   "sha256": "0b80de5437f195847ae0ae3f9228b88795dcd84910d837821371be08ecd6d862"
+  },
+  {
+   "id": "apollo16-00872",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 872.8,
+   "seconds": 16.4,
+   "voice_share": 0.988,
+   "sha256": "ff7290c6de6ad4b4a8a2e6a874eeabbb2e9ffec66d02dd7be2c1761c60c33ce8"
+  },
+  {
+   "id": "apollo16-00902",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 902.15,
+   "seconds": 47.45,
+   "voice_share": 0.995,
+   "sha256": "49d4e7e881da1dea923643bff2bf2cfef4dd48d98c187a3e72b77caeae73f169"
+  },
+  {
+   "id": "apollo16-00949",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 949.3,
+   "seconds": 22.35,
+   "voice_share": 0.996,
+   "sha256": "4ee7945285608ac1512acbef9d978c622b2c819af8601eab4555d2a4f078a479"
+  },
+  {
+   "id": "apollo16-00976",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 976.95,
+   "seconds": 37.85,
+   "voice_share": 0.995,
+   "sha256": "33b6b6a89da7f428ed1eea67b5cf9bfb96fac80bcfaebba1cf4d92203edf6113"
+  },
+  {
+   "id": "apollo16-01019",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1019.65,
+   "seconds": 39.9,
+   "voice_share": 0.993,
+   "sha256": "2ca4b05713f1a91d8992e5690b208e64b8099f5cf1df935fa90b6db8048f9955"
+  },
+  {
+   "id": "apollo16-01064",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1064.7,
+   "seconds": 11.2,
+   "voice_share": 0.995,
+   "sha256": "5db520e3521134e36f6344280eecc9f1ca64418fa013291f281eed22c69fce50"
+  },
+  {
+   "id": "apollo16-01076",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1076.55,
+   "seconds": 12.1,
+   "voice_share": 0.995,
+   "sha256": "eb2aff26952390ed22157b6802e23b94c9d498217772582b40b8436ada17e0f1"
+  },
+  {
+   "id": "apollo16-01089",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1089.7,
+   "seconds": 12.7,
+   "voice_share": 0.993,
+   "sha256": "357c74ecafbcf0ca21f36bade597919380e2b21366eb434f07c244c36ac535b7"
+  },
+  {
+   "id": "apollo16-01103",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1103.1,
+   "seconds": 12.55,
+   "voice_share": 0.992,
+   "sha256": "80a088bb2f6b2bcb121e7d1445721bfea6d560b4dc75ebb012484d9a11c60b9d"
+  },
+  {
+   "id": "apollo16-01129",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1129.05,
+   "seconds": 11.4,
+   "voice_share": 0.992,
+   "sha256": "2d7aa39795582a9c241991aec5ffc3765127eec3e569caad7d1bd8d4b761030e"
+  },
+  {
+   "id": "apollo16-01140",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1140.9,
+   "seconds": 10.4,
+   "voice_share": 0.992,
+   "sha256": "7dcaaa02770570cda6a36e4d9375b322855f751fd47d0dd8ae81cb8ee1b5c9a1"
+  },
+  {
+   "id": "apollo16-01151",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1151.5,
+   "seconds": 11.5,
+   "voice_share": 0.994,
+   "sha256": "e15a854b129351542044013607056bb15aa5234a062a9a9d89121c65be3d428c"
+  },
+  {
+   "id": "apollo16-01163",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1163.55,
+   "seconds": 10.45,
+   "voice_share": 0.994,
+   "sha256": "a56c1f09f239aade6bc01f64cb8effb3ac575c400aabc4e189d9f4a0766cd56b"
+  },
+  {
+   "id": "apollo16-01193",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1193.15,
+   "seconds": 10.85,
+   "voice_share": 0.994,
+   "sha256": "a656d0cae0d693675a62a35f41caf47cf0d202de5d0f780f8ef3b502cda95272"
+  },
+  {
+   "id": "apollo16-01210",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1210.05,
+   "seconds": 11.85,
+   "voice_share": 0.994,
+   "sha256": "dbb9c35543b195e1273ecb57b5dc79b55789160494cffc8b0e38c50c1455a361"
+  },
+  {
+   "id": "apollo16-01222",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1222.65,
+   "seconds": 12.35,
+   "voice_share": 0.995,
+   "sha256": "9331bebf53a30b09716269fc0b048d20366eff010b1e02c7d4051d35cae180e1"
+  },
+  {
+   "id": "apollo16-01255",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1255.05,
+   "seconds": 11.75,
+   "voice_share": 0.985,
+   "sha256": "5a0e2f80873dd41e24a8a7d85a0bb5ee88d38619f2f52dbdb98b0a0ad68e043d"
+  },
+  {
+   "id": "apollo16-01277",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1277.5,
+   "seconds": 12.95,
+   "voice_share": 0.994,
+   "sha256": "1c5b842bb25e489cc7ef27b5ab80fe1f460d50efbb32df9d82761b5a0a610087"
+  },
+  {
+   "id": "apollo16-01291",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1291.6,
+   "seconds": 11.85,
+   "voice_share": 0.994,
+   "sha256": "2b8d46008c31ba7e403f261af482c590e4c8771c57a3a1341d78dd80633ddb14"
+  },
+  {
+   "id": "apollo16-01303",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1303.8,
+   "seconds": 11.45,
+   "voice_share": 0.995,
+   "sha256": "2eb8f803d67488765665906c692886ae658c7cd5e3e11ed9ae3e6ae0d1dda762"
+  },
+  {
+   "id": "apollo16-01326",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1326.5,
+   "seconds": 13.7,
+   "voice_share": 0.993,
+   "sha256": "4d5682b33940018ccca3570f00e83e2ea3b2149f7f39d4abb242429ffa1ca2cd"
+  },
+  {
+   "id": "apollo16-01340",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1340.35,
+   "seconds": 15.1,
+   "voice_share": 0.995,
+   "sha256": "fa0003ee9465d635924d05bb1deccd56b22bafe04a585d891512f31620df3239"
+  },
+  {
+   "id": "apollo16-01365",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1365.9,
+   "seconds": 14.35,
+   "voice_share": 0.994,
+   "sha256": "857490c66de5ad44831e249313e1b237b5576c8148daddbb8403c0b4504035a7"
+  },
+  {
+   "id": "apollo16-01381",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1381.0,
+   "seconds": 10.75,
+   "voice_share": 0.996,
+   "sha256": "b646f90c6bc88b6e24f6f460c439da204a7fb7c620f2f2bd633cd20525675758"
+  },
+  {
+   "id": "apollo16-01392",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1392.3,
+   "seconds": 11.4,
+   "voice_share": 0.994,
+   "sha256": "07f5e9ce3210943988d82e15020ebbfa38998b80d44fcc946ec354a5d7445a74"
+  },
+  {
+   "id": "apollo16-01404",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1404.2,
+   "seconds": 10.35,
+   "voice_share": 0.995,
+   "sha256": "43ef77cb20a84fc7f1e41de0e6363f874c1ffe245651bbe6f56b8271b5fac027"
+  },
+  {
+   "id": "apollo16-01418",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1418.15,
+   "seconds": 11.2,
+   "voice_share": 0.993,
+   "sha256": "7d3d378541818e3a4d09f6b1eada67dea87766de75bc535f88084bf7cc284f1d"
+  },
+  {
+   "id": "apollo16-01432",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1432.35,
+   "seconds": 10.85,
+   "voice_share": 0.991,
+   "sha256": "cfb5bf43b8ce0bee96b3eab6c87aeff4ef6994d724889ae17a3b031018573c44"
+  },
+  {
+   "id": "apollo16-01449",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1449.3,
+   "seconds": 10.85,
+   "voice_share": 0.991,
+   "sha256": "4c41e94e571ac355456766fc1b64988e5593a70e53d28de1223fca00816bb7c1"
+  },
+  {
+   "id": "apollo16-01460",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1460.3,
+   "seconds": 10.9,
+   "voice_share": 0.994,
+   "sha256": "898d08c2a3f4a7bfbdc34e615b14c4817189aa501a524fe3f76a2a28175073ef"
+  },
+  {
+   "id": "apollo16-01488",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1488.0,
+   "seconds": 10.8,
+   "voice_share": 0.993,
+   "sha256": "3e6dda67e2a2bf1bb9b4839794c84fa31a14dfe50552291966bf7fa177e1fb88"
+  },
+  {
+   "id": "apollo16-01514",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1514.9,
+   "seconds": 11.65,
+   "voice_share": 0.993,
+   "sha256": "a1c4625491e9c3f00145978be48bbe942772fc2f1196c039d8ce12932decfd8b"
+  },
+  {
+   "id": "apollo16-01537",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1537.75,
+   "seconds": 11.0,
+   "voice_share": 0.994,
+   "sha256": "b0dfa121f4ded94b316a25ee7d73932315027c8dbc802789c92c70ba4aec19fe"
+  },
+  {
+   "id": "apollo16-01550",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1550.0,
+   "seconds": 15.05,
+   "voice_share": 0.994,
+   "sha256": "8fbc0e2dd1e6a7310711152d69b4a436daa59a2aa5a6c3a0d3f4cd0c0e02cf88"
+  },
+  {
+   "id": "apollo16-01565",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1565.6,
+   "seconds": 16.05,
+   "voice_share": 0.996,
+   "sha256": "92e02b9ff8e9b3f7e0c111442109c2552d8a66f9eb1402630c8bb4f3a7671904"
+  },
+  {
+   "id": "apollo16-01582",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1582.1,
+   "seconds": 12.3,
+   "voice_share": 0.993,
+   "sha256": "c3a3ddb1bee2a32318ea50f4da218a82c0ae0fa9abf54121b475b3b1a2b17df4"
+  },
+  {
+   "id": "apollo16-01600",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1600.15,
+   "seconds": 20.2,
+   "voice_share": 0.982,
+   "sha256": "addaca3e0679057c55d2e31085b0f71b11cd5a5883a009ec7f0f2f672c1ac7f2"
+  },
+  {
+   "id": "apollo16-01631",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1631.1,
+   "seconds": 10.5,
+   "voice_share": 0.984,
+   "sha256": "89103ee52b3f569db71dbd56b98b5225b2ffc9138e13d5ff40070e7fdde1571a"
+  },
+  {
+   "id": "apollo16-01642",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1642.05,
+   "seconds": 12.35,
+   "voice_share": 0.979,
+   "sha256": "eb49ebbdae6eb3828afb9a76209c67e4a8353714ebc850e53fc2c372ea6177bd"
+  },
+  {
+   "id": "apollo16-01670",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1670.65,
+   "seconds": 11.15,
+   "voice_share": 0.971,
+   "sha256": "93b8ebbe1605caa1f4575c34832e33b7c984ee9938db0c57335b63c1d7d38755"
+  },
+  {
+   "id": "apollo16-01696",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1696.95,
+   "seconds": 27.4,
+   "voice_share": 0.992,
+   "sha256": "63e73fb5d344002f32cffeb0a573e82b47b0e6ade9e0bbdc92bcdb959ebaa5db"
+  },
+  {
+   "id": "apollo16-01747",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1747.3,
+   "seconds": 14.05,
+   "voice_share": 0.991,
+   "sha256": "f78e7d51d00d8938b1dc80f496bf951ed92cb7226f412da88a23d73f5cab4ab1"
+  },
+  {
+   "id": "apollo16-01767",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1767.0,
+   "seconds": 10.35,
+   "voice_share": 0.982,
+   "sha256": "d423b05b394329ceef113a4f45d0a0fe40bdae3628674949cca5819adce4b0f7"
+  },
+  {
+   "id": "apollo16-01800",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1800.1,
+   "seconds": 15.7,
+   "voice_share": 0.989,
+   "sha256": "4836be3a08832a1e7a16fa859388880c1048cadd47d5a9d332ef615d5982797e"
+  },
+  {
+   "id": "apollo16-01816",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1816.1,
+   "seconds": 10.95,
+   "voice_share": 0.901,
+   "sha256": "4f35030b052f10c6413e278686dc3f22a82afd74f638305b66f24fffbbe07a3f"
+  },
+  {
+   "id": "apollo16-01827",
+   "mission": "Apollo 16",
+   "file": "Apollo16Highlights.mp3",
+   "offset_s": 1827.25,
+   "seconds": 13.9,
+   "voice_share": 0.991,
+   "sha256": "a41d1cdc3f27f45299eb2e63ec5f7acee54ab5463566b08c4d10550081309a64"
+  },
+  {
+   "id": "apollo17-00001",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1.4,
+   "seconds": 25.35,
+   "voice_share": 0.63,
+   "sha256": "29782cfa368d6ab41db0bdbcad1a142213bd80fef9116e8720aa34f1765af104"
+  },
+  {
+   "id": "apollo17-00193",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 193.0,
+   "seconds": 21.2,
+   "voice_share": 0.965,
+   "sha256": "7b0b681627577052ad2b64a805000f60cb323d88fc8b49d9f83803aaff264e14"
+  },
+  {
+   "id": "apollo17-00238",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 238.4,
+   "seconds": 10.8,
+   "voice_share": 0.973,
+   "sha256": "7044425b7a1ddedd62bba4556efb298724d741da2b19de965f329253454b0c37"
+  },
+  {
+   "id": "apollo17-00278",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 278.15,
+   "seconds": 16.95,
+   "voice_share": 0.925,
+   "sha256": "1e3cb10a470d3c56e0277644ace9c32fb69997963e2bf47a44eb5a165ad07ea9"
+  },
+  {
+   "id": "apollo17-00307",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 307.25,
+   "seconds": 10.95,
+   "voice_share": 0.959,
+   "sha256": "e9abf42e5ee018d4c5cd3e28f75715eda7ceca940b2307ba7140a13554f8e3b2"
+  },
+  {
+   "id": "apollo17-00318",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 318.35,
+   "seconds": 11.0,
+   "voice_share": 0.953,
+   "sha256": "97ae82aefd50b274cba43e23e6e342368e3b1ab5381a528d75b86e259017bdfb"
+  },
+  {
+   "id": "apollo17-00330",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 330.65,
+   "seconds": 11.15,
+   "voice_share": 0.964,
+   "sha256": "d634774ff8722404d1be0e0fc7350df2d0bd177a65c184b9bc379e56254ed0a9"
+  },
+  {
+   "id": "apollo17-00365",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 365.9,
+   "seconds": 12.6,
+   "voice_share": 0.933,
+   "sha256": "d034fb2778deb8f79cb4ee66327916655afa1de7f6c9dc55f58342b1ce8a698e"
+  },
+  {
+   "id": "apollo17-00378",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 378.9,
+   "seconds": 11.45,
+   "voice_share": 0.977,
+   "sha256": "47f489ff6fa13890412617b0d878d616d5bdb054ac368b1e066e6ad0d545f1bd"
+  },
+  {
+   "id": "apollo17-00390",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 390.95,
+   "seconds": 14.1,
+   "voice_share": 0.971,
+   "sha256": "8146d0e6eb3ad8dbb4c18321e195b74d481501138d9f975988acda2f6f4353f2"
+  },
+  {
+   "id": "apollo17-00424",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 424.25,
+   "seconds": 13.45,
+   "voice_share": 0.985,
+   "sha256": "c77eabdc0bda8b64a2c7bfa0c86b57241e100918ae002ad37220b13051fbb1d4"
+  },
+  {
+   "id": "apollo17-00490",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 490.45,
+   "seconds": 10.2,
+   "voice_share": 0.996,
+   "sha256": "cd9c04fd1c940427a71298f0e6242d047c21d8f82c1aa42e50f8f09b37988314"
+  },
+  {
+   "id": "apollo17-00511",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 511.65,
+   "seconds": 10.8,
+   "voice_share": 0.997,
+   "sha256": "a9c71d4eb15087ad864ce42b7c1831fd89f2295014c5b72adcafdaed46239e54"
+  },
+  {
+   "id": "apollo17-00564",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 564.2,
+   "seconds": 11.1,
+   "voice_share": 0.992,
+   "sha256": "f37f2f8fa974835c6753a51a9721ca2360b9cd5585c86f3c8e8ff9ecc6a4591b"
+  },
+  {
+   "id": "apollo17-00576",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 576.25,
+   "seconds": 11.3,
+   "voice_share": 0.982,
+   "sha256": "2f113fe2d3fc70d031a9ac02d8818db8b055788d2196d4b724bc584012b77cf4"
+  },
+  {
+   "id": "apollo17-00592",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 592.8,
+   "seconds": 10.2,
+   "voice_share": 0.987,
+   "sha256": "5362cbbc1d043388e1578b60d3ca31e07610691b78f7394f437b35db4d7fbf15"
+  },
+  {
+   "id": "apollo17-00637",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 637.85,
+   "seconds": 10.65,
+   "voice_share": 0.991,
+   "sha256": "dde3dac536df2cf7b9e6c1df4850ca71d04f19bd835e3dd8146a5124c198fb40"
+  },
+  {
+   "id": "apollo17-00664",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 664.95,
+   "seconds": 10.9,
+   "voice_share": 0.984,
+   "sha256": "2e9a00cc2a2ed058613a8d90ea55de30be9c6e905aa8cd4670b7a527ed20da82"
+  },
+  {
+   "id": "apollo17-00682",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 682.15,
+   "seconds": 12.45,
+   "voice_share": 0.982,
+   "sha256": "6404cd915fef583bdb47bae55c9e997bdb8e444da9b2a1c3b78bc49513359c97"
+  },
+  {
+   "id": "apollo17-00695",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 695.45,
+   "seconds": 12.05,
+   "voice_share": 0.986,
+   "sha256": "622253ce8bae79d6b6f0483616a23c47e87674cae3c505fc43988081a8ef87d9"
+  },
+  {
+   "id": "apollo17-00707",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 707.8,
+   "seconds": 12.4,
+   "voice_share": 0.988,
+   "sha256": "938f2aee7470f152464a6544881e7577e2c9a3c44fcd2441e3eb366fcf1fb27d"
+  },
+  {
+   "id": "apollo17-00726",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 726.9,
+   "seconds": 10.85,
+   "voice_share": 0.994,
+   "sha256": "d7a0844b3a23e2945df97da9d6e6f300bfee7f586f0251ccf5b4781b4a498969"
+  },
+  {
+   "id": "apollo17-00756",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 756.85,
+   "seconds": 11.3,
+   "voice_share": 0.99,
+   "sha256": "ea6934e6bfab68d48659b4235740857c3004472e7ed1104dbc77513d9c153761"
+  },
+  {
+   "id": "apollo17-00785",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 785.4,
+   "seconds": 12.85,
+   "voice_share": 0.995,
+   "sha256": "7c1de22957a3a5f3edd5e8af7f10fd6c4f7dcefd5ebfbfe09044c825e0112c20"
+  },
+  {
+   "id": "apollo17-00798",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 798.6,
+   "seconds": 12.85,
+   "voice_share": 0.991,
+   "sha256": "dec0da2e0596e815861de0762cbfbeaf5259a92d2de31972c6e0a795bd6b1471"
+  },
+  {
+   "id": "apollo17-00813",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 813.45,
+   "seconds": 18.6,
+   "voice_share": 0.989,
+   "sha256": "80ab41af1ec8e69e3a1fb5a3116864115f876704da664d8182ae74a496a0f23b"
+  },
+  {
+   "id": "apollo17-00880",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 880.45,
+   "seconds": 10.5,
+   "voice_share": 0.972,
+   "sha256": "5af883f3d851df254c9bc8e6b6fb53ac656fc46625dcf1659efafe79e284e656"
+  },
+  {
+   "id": "apollo17-00897",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 897.35,
+   "seconds": 10.8,
+   "voice_share": 0.968,
+   "sha256": "00baefc40207952e4e13f8590026909188a803882347049422814592d15ceae4"
+  },
+  {
+   "id": "apollo17-00916",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 916.7,
+   "seconds": 11.95,
+   "voice_share": 0.982,
+   "sha256": "54588b8898304cda9d632c17eac7db89d9bd9557a3dab3b0c2843e96ecf4a6e0"
+  },
+  {
+   "id": "apollo17-00970",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 970.05,
+   "seconds": 11.05,
+   "voice_share": 0.982,
+   "sha256": "80faad69809a433f5fc5768caf25bd56d101a9717f8bb5961038d167c36af0a6"
+  },
+  {
+   "id": "apollo17-00987",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 987.7,
+   "seconds": 10.6,
+   "voice_share": 0.998,
+   "sha256": "99d774b6a0274e4a5f40f03167e7e1e5d43be2b6acbb055e6074fa9fa65b6eb0"
+  },
+  {
+   "id": "apollo17-01014",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1014.05,
+   "seconds": 11.6,
+   "voice_share": 0.938,
+   "sha256": "c7fb7e1afff2588c4a38f6463da4abf69c730334c3280bdad6df420546df054d"
+  },
+  {
+   "id": "apollo17-01026",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1026.8,
+   "seconds": 13.1,
+   "voice_share": 0.961,
+   "sha256": "2b665f72627b1089579532811d00e2506ac2d0b64e9365d4d577f4acead38260"
+  },
+  {
+   "id": "apollo17-01050",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1050.5,
+   "seconds": 11.35,
+   "voice_share": 0.854,
+   "sha256": "d21d64ddbdd4df693c5c68710ee70503d4bbce64c9ae0078e0241478c1da9667"
+  },
+  {
+   "id": "apollo17-01064",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1064.05,
+   "seconds": 11.3,
+   "voice_share": 0.966,
+   "sha256": "fd058280bf4cd59a3af0b5e1ba5ac37bfe243caf267190056ea840081b4f4920"
+  },
+  {
+   "id": "apollo17-01096",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1096.6,
+   "seconds": 10.65,
+   "voice_share": 0.997,
+   "sha256": "623f60d4cd15f8c5f1745388dcde097d3b4a61596e9b18d1b17c416d06da8554"
+  },
+  {
+   "id": "apollo17-01108",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1108.35,
+   "seconds": 12.8,
+   "voice_share": 0.998,
+   "sha256": "b7b4bdda66eb7d3ecdc6bb3705ebc3325be0709781c60b41fcf453fbaa33d5d6"
+  },
+  {
+   "id": "apollo17-01122",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1122.0,
+   "seconds": 11.95,
+   "voice_share": 0.998,
+   "sha256": "6d6c9499e9ed3fbf8ef7ad2f747a028c419983919c24928bff90da6e8a584482"
+  },
+  {
+   "id": "apollo17-01158",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1158.9,
+   "seconds": 10.95,
+   "voice_share": 0.998,
+   "sha256": "234557f5f08b92d1e12cc877660fe70c2fc46d1e6fe3b4a149df9048f2f047cf"
+  },
+  {
+   "id": "apollo17-01177",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1177.0,
+   "seconds": 10.65,
+   "voice_share": 0.998,
+   "sha256": "8e0121b3167982ddd5d673568d2207cdfe2e54659be287060ddf40f5c5353e4d"
+  },
+  {
+   "id": "apollo17-01188",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1188.45,
+   "seconds": 13.5,
+   "voice_share": 0.998,
+   "sha256": "626339598bb5da5b3cb2def5ac97ed4630fef10c0451c1893c876a9e0cdc1ade"
+  },
+  {
+   "id": "apollo17-01212",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1212.65,
+   "seconds": 11.7,
+   "voice_share": 0.998,
+   "sha256": "2c3946228ccabb806743c17e271059bdb3f55a6204ccc579f70aee138ece62dd"
+  },
+  {
+   "id": "apollo17-01225",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1225.55,
+   "seconds": 10.2,
+   "voice_share": 0.998,
+   "sha256": "cd53e8dfd83af6362f922d8ec2e6df6034f5563e64e02a2adfb5790c00136202"
+  },
+  {
+   "id": "apollo17-01242",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1242.85,
+   "seconds": 10.7,
+   "voice_share": 0.997,
+   "sha256": "3feb0edc8e0cf2c7be404b55e63d0ee2186f3cf3d4b402f89352a19cb21e431b"
+  },
+  {
+   "id": "apollo17-01253",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1253.75,
+   "seconds": 11.2,
+   "voice_share": 0.997,
+   "sha256": "0fdc4d74f07aec995b75de4f85f8e3c79cbd7c8f7a7e8faf422f2bdb17f32f2f"
+  },
+  {
+   "id": "apollo17-01310",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1310.9,
+   "seconds": 10.95,
+   "voice_share": 0.998,
+   "sha256": "4b7a7bb0c1081c80543a9f87abb438876d16f928ba86959e3285d23f44e693f6"
+  },
+  {
+   "id": "apollo17-01322",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1322.35,
+   "seconds": 11.15,
+   "voice_share": 0.997,
+   "sha256": "7081b439e785df75ce3780a31d0d3ed5f812d41cbcd55170a8dcee5f1091ebf9"
+  },
+  {
+   "id": "apollo17-01353",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1353.1,
+   "seconds": 10.35,
+   "voice_share": 0.998,
+   "sha256": "5cb341ffb451d005f182a6fca6b081ac2c476266a819aa0fa6ff00f4a3c82d2f"
+  },
+  {
+   "id": "apollo17-01380",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1380.85,
+   "seconds": 11.95,
+   "voice_share": 0.997,
+   "sha256": "2fd34ce91332342371b2af0afe5fa3045c9748873a5857a580473ecaf2ebe14c"
+  },
+  {
+   "id": "apollo17-01393",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1393.8,
+   "seconds": 11.45,
+   "voice_share": 0.997,
+   "sha256": "8290bc31f0e8c1b77a0679dba12c204224b5953fd8202fbb96198630c1aec885"
+  },
+  {
+   "id": "apollo17-01432",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1432.65,
+   "seconds": 13.2,
+   "voice_share": 0.993,
+   "sha256": "83c8a9c65a3107e284e7655453c4c79a66f60fe1db99a21cbfc23e72e81112f1"
+  },
+  {
+   "id": "apollo17-01449",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1449.1,
+   "seconds": 11.15,
+   "voice_share": 0.997,
+   "sha256": "f641d815a8d6e12b72749053894247cd44909e8ca012cb9abb42b74ab9b9b0c5"
+  },
+  {
+   "id": "apollo17-01481",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1481.25,
+   "seconds": 10.55,
+   "voice_share": 0.997,
+   "sha256": "12745e0aa788f5c7b2767f29e173c3160654d9c1f6fa83815b0aadd243f5c189"
+  },
+  {
+   "id": "apollo17-01494",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1494.2,
+   "seconds": 10.75,
+   "voice_share": 0.997,
+   "sha256": "6d78867645a96cce94990b9d04c3d5b6a4f0c1bed63ddd455ddc07d6baa35630"
+  },
+  {
+   "id": "apollo17-01525",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1525.3,
+   "seconds": 10.35,
+   "voice_share": 0.997,
+   "sha256": "b1557ff32c33664760bedb5b47d68c4639846924a625c2152007ac943d798ca9"
+  },
+  {
+   "id": "apollo17-01546",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1546.6,
+   "seconds": 10.4,
+   "voice_share": 0.997,
+   "sha256": "e935a56510dac69ba19afa33c52b88b8eddd33559a77469218e832d398c90ae3"
+  },
+  {
+   "id": "apollo17-01572",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1572.25,
+   "seconds": 10.5,
+   "voice_share": 0.949,
+   "sha256": "36c5e48624d92baf9b175da716531a0e74c36570bcfaf6e17c0af8ac1f6c3ad2"
+  },
+  {
+   "id": "apollo17-01583",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1583.2,
+   "seconds": 10.6,
+   "voice_share": 0.909,
+   "sha256": "8df3139820900fb56e7e57a64892778e4c49ed6f679c3641c82e8de544f26b4a"
+  },
+  {
+   "id": "apollo17-01594",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1594.2,
+   "seconds": 15.4,
+   "voice_share": 0.962,
+   "sha256": "c48028837c82f2723ea68e18ab0837aabb56fb0e242fb01c1c546a98ed8e015f"
+  },
+  {
+   "id": "apollo17-01616",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1616.2,
+   "seconds": 16.2,
+   "voice_share": 0.993,
+   "sha256": "73b318255fc61ccf49fd956d90c56c2ffd9d8d136d5c0a8c2eb0fb8dfc765459"
+  },
+  {
+   "id": "apollo17-01653",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1653.85,
+   "seconds": 23.25,
+   "voice_share": 0.859,
+   "sha256": "2304e5499146d0f57799a7a4ab8c6aeae5ddcb279e2eb5805239671e09ab6a14"
+  },
+  {
+   "id": "apollo17-01691",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1691.05,
+   "seconds": 13.7,
+   "voice_share": 0.943,
+   "sha256": "1d00d2c6463d0d5aaaec3b3f3316e317e434bf393411e49895b46ab4c2a18076"
+  },
+  {
+   "id": "apollo17-01713",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1713.4,
+   "seconds": 24.2,
+   "voice_share": 0.993,
+   "sha256": "c4da232511e1cf5a17bd89ea70446a23c22b259a6d74f0cfa21289c7ee7d2e2c"
+  },
+  {
+   "id": "apollo17-01769",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1769.1,
+   "seconds": 13.3,
+   "voice_share": 0.996,
+   "sha256": "bd4b7574a3aaf6fa1c45ea010eab7ac61b4fe9178376b2c7221f5621c3fd78a1"
+  },
+  {
+   "id": "apollo17-01793",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1793.85,
+   "seconds": 15.65,
+   "voice_share": 0.77,
+   "sha256": "7c0487fe35bdf080dcba9f01fc288f364c4c8a12ee66f6f42a9e08b6091772b7"
+  },
+  {
+   "id": "apollo17-01809",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1809.9,
+   "seconds": 19.05,
+   "voice_share": 0.748,
+   "sha256": "27131c8720d74edb28365e412bd72b7a4e5233e4a2c875f3e6ab95371c973e69"
+  },
+  {
+   "id": "apollo17-01829",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1829.1,
+   "seconds": 15.7,
+   "voice_share": 0.858,
+   "sha256": "bb056de4ba5feaa27a0cb2667d2514e4b450d71af861948c17d18fa2d64ca109"
+  },
+  {
+   "id": "apollo17-01845",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1845.1,
+   "seconds": 11.25,
+   "voice_share": 0.866,
+   "sha256": "a1d6b5819e491970305836518009a5df9261703c18325186df56159b7e3e1de4"
+  },
+  {
+   "id": "apollo17-01866",
+   "mission": "Apollo 17",
+   "file": "Apollo17Highlights.mp3",
+   "offset_s": 1866.8,
+   "seconds": 10.25,
+   "voice_share": 0.962,
+   "sha256": "cfb9f8c0550a18b3d308ebb9eb7b2e99d80fc839dd84c2dc2072cc5d92742c9d"
+  },
+  {
+   "id": "apollo7-00000",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 0.0,
+   "seconds": 16.8,
+   "voice_share": 0.832,
+   "sha256": "98da1bc2cb784bde44fdbdbef35afc825f26576b5413cf902727e396c59b6d4c"
+  },
+  {
+   "id": "apollo7-00018",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 18.4,
+   "seconds": 11.15,
+   "voice_share": 0.836,
+   "sha256": "e001156ef5c73d744d6fbdff8e48c4f24726e3d46f3c20d66bccfbc38b481c5a"
+  },
+  {
+   "id": "apollo7-00029",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 29.85,
+   "seconds": 15.45,
+   "voice_share": 0.812,
+   "sha256": "acbbcd4138f014f34a7713b78e5cc7a733e286eedce86d2fe9681ed050313667"
+  },
+  {
+   "id": "apollo7-00045",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 45.5,
+   "seconds": 20.3,
+   "voice_share": 0.781,
+   "sha256": "8547ff1c07e1bdf9ceeb7672786ca499ce50306849ad7def9e352fe7f289ab00"
+  },
+  {
+   "id": "apollo7-00082",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 82.4,
+   "seconds": 11.1,
+   "voice_share": 0.932,
+   "sha256": "6861dda2759ecffb4d27020be155fa1117c40d68402f85eb1aec22b587947ff9"
+  },
+  {
+   "id": "apollo7-00216",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 216.4,
+   "seconds": 35.9,
+   "voice_share": 0.989,
+   "sha256": "6018c3ef395bf8d536a7b486045822a91bf1c2730b154cde8ef3c235a6ef3797"
+  },
+  {
+   "id": "apollo7-00252",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 252.6,
+   "seconds": 16.65,
+   "voice_share": 0.967,
+   "sha256": "e1b19f496c1a3439303013116f2ada11f0679ae59915237f239d275fe426c083"
+  },
+  {
+   "id": "apollo7-00269",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 269.95,
+   "seconds": 15.8,
+   "voice_share": 0.96,
+   "sha256": "531ac01aa6feb870df599a3adaa838f9b82bad10054ecd741193bb8d9e2d88ac"
+  },
+  {
+   "id": "apollo7-00300",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 300.2,
+   "seconds": 10.8,
+   "voice_share": 0.995,
+   "sha256": "8c5b134f681412b1e6ef56f48b0bc66167b906e13a94f991eb52527dde70643b"
+  },
+  {
+   "id": "apollo7-00346",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 346.2,
+   "seconds": 10.5,
+   "voice_share": 0.947,
+   "sha256": "510f4445592adc2b6e17f6fa9e61b10ca116e65c1b8fb6a8f05017533a19a7ae"
+  },
+  {
+   "id": "apollo7-00366",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 366.65,
+   "seconds": 12.75,
+   "voice_share": 0.923,
+   "sha256": "901b1e4a35d28e20dd3b1e8f53c1480c1d6bc95d08186b2b98d203787f1c2eb5"
+  },
+  {
+   "id": "apollo7-00382",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 382.1,
+   "seconds": 15.2,
+   "voice_share": 0.947,
+   "sha256": "f90162668cd31e85fe5610171421bb8b25ad2c7dad6a7fe47b6781d66c426ad6"
+  },
+  {
+   "id": "apollo7-00397",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 397.95,
+   "seconds": 17.7,
+   "voice_share": 0.985,
+   "sha256": "58c723828799f38e02bd645031c0e5890c1ef61338f2a83c804549e292982f4e"
+  },
+  {
+   "id": "apollo7-00418",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 418.2,
+   "seconds": 12.25,
+   "voice_share": 0.975,
+   "sha256": "c1ff5f43916f0440c206a5967ab6622ed9d5324b23cd6708f22a01c2de50a632"
+  },
+  {
+   "id": "apollo7-00441",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 441.5,
+   "seconds": 40.35,
+   "voice_share": 0.992,
+   "sha256": "11175b3404f34a4e82d86c479d58531ba3f9090b0fa697bfe7c44e005ccceccb"
+  },
+  {
+   "id": "apollo7-00481",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 481.6,
+   "seconds": 22.55,
+   "voice_share": 0.986,
+   "sha256": "ba70dd0d81d930d8cb95ee4b46b4a8c803c186dbbecaf18af3474baf5ddd822a"
+  },
+  {
+   "id": "apollo7-00504",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 504.8,
+   "seconds": 13.8,
+   "voice_share": 0.874,
+   "sha256": "2ea08233c783c56271b6c0f02d009cecce1867efc5b6b41cf78992949abedbe0"
+  },
+  {
+   "id": "apollo7-00519",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 519.3,
+   "seconds": 11.4,
+   "voice_share": 0.94,
+   "sha256": "f07a50d9080460b2cff90a97a955427788eaa0fda05499fd282d3dc5fc111715"
+  },
+  {
+   "id": "apollo7-00531",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 531.35,
+   "seconds": 25.05,
+   "voice_share": 0.994,
+   "sha256": "8003037d211debd8b76fd3d05a8e899ebfd711de16292940dd463bd7aafb8795"
+  },
+  {
+   "id": "apollo7-00569",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 569.8,
+   "seconds": 10.8,
+   "voice_share": 0.955,
+   "sha256": "ba39bdf1012bf51dd12b464e06c2b161a451998e263ceb0b8b8c29b187d33870"
+  },
+  {
+   "id": "apollo7-00582",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 582.7,
+   "seconds": 11.0,
+   "voice_share": 0.947,
+   "sha256": "221b925675e74018f13df339f41ec19cab0ffb89f23b4bcf1c8be2768f55e67b"
+  },
+  {
+   "id": "apollo7-00594",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 594.95,
+   "seconds": 27.15,
+   "voice_share": 0.984,
+   "sha256": "2aaa4dddde0f0a990ba821ec87a0ef22c216af08cff5f41d13f02b59cbceb184"
+  },
+  {
+   "id": "apollo7-00623",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 623.0,
+   "seconds": 34.4,
+   "voice_share": 0.983,
+   "sha256": "d0561d014ada988ad5f4f64ffa0accdc986ef35781b32a3adb295c2d03af6263"
+  },
+  {
+   "id": "apollo7-00658",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 658.1,
+   "seconds": 26.6,
+   "voice_share": 0.936,
+   "sha256": "709bad96f6a49478c7f69ebfc5156730fa3f725c9fd0c3d046eb4b518cf5f2db"
+  },
+  {
+   "id": "apollo7-00716",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 716.95,
+   "seconds": 11.9,
+   "voice_share": 0.969,
+   "sha256": "c40ea7979f27ce01613f5b1df44d105627a23c713758de55f8c759027413ec74"
+  },
+  {
+   "id": "apollo7-00783",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 783.4,
+   "seconds": 11.2,
+   "voice_share": 0.92,
+   "sha256": "2fe69c264672fca4f90d65cb1f9ce298fa9c38ae0fb935a4f7577184a2d46b4f"
+  },
+  {
+   "id": "apollo7-00821",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 821.8,
+   "seconds": 11.7,
+   "voice_share": 0.956,
+   "sha256": "fd55655e1260ba7843664184c20c152b125a2de93e7ab93bdc766b1651cad266"
+  },
+  {
+   "id": "apollo7-00834",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 834.95,
+   "seconds": 10.35,
+   "voice_share": 0.967,
+   "sha256": "fd1f832b968b00404389786e500797f93a36a04217d9e855eb354fff5dd55963"
+  },
+  {
+   "id": "apollo7-00845",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 845.5,
+   "seconds": 14.8,
+   "voice_share": 0.966,
+   "sha256": "a2f24bf95d10f9f349dfe680e6332a28077f7e708b32764b3fd92a19c4925cd3"
+  },
+  {
+   "id": "apollo7-00860",
+   "mission": "Apollo 7",
+   "file": "Apollo7Highlights.mp3",
+   "offset_s": 860.45,
+   "seconds": 12.2,
+   "voice_share": 0.956,
+   "sha256": "b4184f4431e5a6eda75de648389a18c34dd87e8bca508a918aa51aff69526888"
+  },
+  {
+   "id": "apollo8-00000",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 0.1,
+   "seconds": 85.6,
+   "voice_share": 0.578,
+   "sha256": "45612219f368a1c5086df6698b1c24bda1b9fd4ed22d9df95ede50de3ff21177"
+  },
+  {
+   "id": "apollo8-00112",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 112.2,
+   "seconds": 11.15,
+   "voice_share": 0.843,
+   "sha256": "cf7ee6c30ad89ff20ab0da5a041a8e686af1fc086e334e3c8b5fd344b30c1cd3"
+  },
+  {
+   "id": "apollo8-00239",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 239.45,
+   "seconds": 10.85,
+   "voice_share": 0.575,
+   "sha256": "a55ac6712bdc09d1ce53a816ed5dd13c8de2465bb7f500ead87b9e1d872489a9"
+  },
+  {
+   "id": "apollo8-00267",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 267.25,
+   "seconds": 15.75,
+   "voice_share": 0.982,
+   "sha256": "76a80c9cba93ea334d7115e6ea890332b9b09887baaa69d04f17a813300ee411"
+  },
+  {
+   "id": "apollo8-00284",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 284.25,
+   "seconds": 12.3,
+   "voice_share": 0.979,
+   "sha256": "78501f9ac0af1623eed0d8d05d10810994856867dd0ef41998eb28f64302a861"
+  },
+  {
+   "id": "apollo8-00330",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 330.45,
+   "seconds": 13.75,
+   "voice_share": 0.924,
+   "sha256": "5c94833905544ae1949c9d163909b6c35dd1b440545644a399cb43027e719a69"
+  },
+  {
+   "id": "apollo8-00344",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 344.5,
+   "seconds": 24.25,
+   "voice_share": 0.973,
+   "sha256": "e19d0a082b2d5d215694381fb666a427515f6e427751e6a97c8c745fd69c20aa"
+  },
+  {
+   "id": "apollo8-00374",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 374.1,
+   "seconds": 10.3,
+   "voice_share": 0.952,
+   "sha256": "a4f7b21aba067521ac23b3b78e574df269739f62bac4a75930e711c0c99fa2ef"
+  },
+  {
+   "id": "apollo8-00395",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 395.4,
+   "seconds": 11.55,
+   "voice_share": 0.958,
+   "sha256": "998d7e03c26a18d9d2a719ac0a4b270c2e356a74c7b85da95000b56d6b7c51c4"
+  },
+  {
+   "id": "apollo8-00407",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 407.95,
+   "seconds": 13.3,
+   "voice_share": 0.953,
+   "sha256": "b02b04165192a09ba7e9c1ce42ef6bfa69c7c2f3c18fb0f979ac401c26f4ceb8"
+  },
+  {
+   "id": "apollo8-00422",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 422.3,
+   "seconds": 11.85,
+   "voice_share": 0.974,
+   "sha256": "4a48a24964a1a3d56ffbe8d4a9c94eebd30849e66895a2bef8311135ee921cc8"
+  },
+  {
+   "id": "apollo8-00445",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 445.1,
+   "seconds": 10.85,
+   "voice_share": 0.961,
+   "sha256": "0e030a4a15006349fbc4d874bf426aca2317d1b673350c52f6a3e3f92267d37f"
+  },
+  {
+   "id": "apollo8-00456",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 456.5,
+   "seconds": 11.35,
+   "voice_share": 0.955,
+   "sha256": "087ed05d67448c137f8e0a9a7240ed58f671576be035a6f6284be6f52fe507fa"
+  },
+  {
+   "id": "apollo8-00469",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 469.25,
+   "seconds": 11.3,
+   "voice_share": 0.962,
+   "sha256": "395e877a9f9f48b5001de289a02e87adf87cb2ed915082c03252c99364790f18"
+  },
+  {
+   "id": "apollo8-00495",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 495.65,
+   "seconds": 11.15,
+   "voice_share": 0.873,
+   "sha256": "5dbf51e29743719ffa2112c7a7fb799ba21624becdd4da25afd22a3d0fc2419c"
+  },
+  {
+   "id": "apollo8-00507",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 507.45,
+   "seconds": 10.3,
+   "voice_share": 0.834,
+   "sha256": "6a23b977360025837f917fa1318ef48387be25829a46086f0fb2c90f8399beca"
+  },
+  {
+   "id": "apollo8-00518",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 518.35,
+   "seconds": 15.9,
+   "voice_share": 0.757,
+   "sha256": "00a4cbf18009ffda36a40867fc6b41f58a25eb9f07a7246c8b0e35679b702953"
+  },
+  {
+   "id": "apollo8-00534",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 534.5,
+   "seconds": 12.65,
+   "voice_share": 0.881,
+   "sha256": "29e2e4d9e349efff2e1144ff1cad22038ca730e8d304c5ba6a143bb06a91a929"
+  },
+  {
+   "id": "apollo8-00571",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 571.95,
+   "seconds": 11.25,
+   "voice_share": 0.809,
+   "sha256": "ad5347fc2025056ce127bd477fface67f5255d9ffbd95717356cd53f51ea47c6"
+  },
+  {
+   "id": "apollo8-00583",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 583.55,
+   "seconds": 11.1,
+   "voice_share": 0.866,
+   "sha256": "86d7aa2d4dc052992b5b942b5d89b8a08cfd8db7eb5b92fe2788a54d2e3732a9"
+  },
+  {
+   "id": "apollo8-00594",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 594.8,
+   "seconds": 12.9,
+   "voice_share": 0.733,
+   "sha256": "82b71e56ef3d2ae94aae1a7405d0eb92b9671a60df84c7ca64f4e1bdba2a2fc1"
+  },
+  {
+   "id": "apollo8-00618",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 618.15,
+   "seconds": 11.2,
+   "voice_share": 0.823,
+   "sha256": "a6d5c8bea9c74d20ddaed6f1bbad6797431839fb0e01239535eb711b481ee145"
+  },
+  {
+   "id": "apollo8-00629",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 629.55,
+   "seconds": 13.15,
+   "voice_share": 0.882,
+   "sha256": "d026d518ffe4a6b400d5d1399d39ea13debe81852d6d568fd99a235054d8447d"
+  },
+  {
+   "id": "apollo8-00654",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 654.65,
+   "seconds": 12.9,
+   "voice_share": 0.894,
+   "sha256": "9f5828c33a33ce9a14b371c1ef7e8de050a0bf979c203f730d46aed8896ec88b"
+  },
+  {
+   "id": "apollo8-00667",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 667.95,
+   "seconds": 11.95,
+   "voice_share": 0.878,
+   "sha256": "6b1a2b9ecd769573ff0e88d1ca01ef156400249bbbc18a35c78d3acb2956efb8"
+  },
+  {
+   "id": "apollo8-00681",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 681.0,
+   "seconds": 13.35,
+   "voice_share": 0.945,
+   "sha256": "f970128d71eaf720fc5b8f43f4e0629de7aeb5086f62cde7740e835abad9081d"
+  },
+  {
+   "id": "apollo8-00711",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 711.15,
+   "seconds": 10.35,
+   "voice_share": 0.871,
+   "sha256": "59c206d9df734bae358468a971df9aed23c2800f0e64e7e3459eaea45a86c2ff"
+  },
+  {
+   "id": "apollo8-00745",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 745.75,
+   "seconds": 11.8,
+   "voice_share": 0.862,
+   "sha256": "afb5b5c5b2ee612773fa5a9d5cec0386f5c20a3e61f75b13de20dd10b165f89e"
+  },
+  {
+   "id": "apollo8-00757",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 757.95,
+   "seconds": 10.25,
+   "voice_share": 0.913,
+   "sha256": "e3b967ebfb87dc7ef108c4ee8daed7fbfe1d9276b5180669edfb3caed449ba0f"
+  },
+  {
+   "id": "apollo8-00768",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 768.95,
+   "seconds": 10.2,
+   "voice_share": 0.81,
+   "sha256": "08e5fe6810280184752290f77e32e1a1356ce6eea5b89f095dd7dc84529c6e95"
+  },
+  {
+   "id": "apollo8-00781",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 781.15,
+   "seconds": 11.35,
+   "voice_share": 0.899,
+   "sha256": "309047ebccef4cc0ada1cf920a6b091f23510c4296ff485a510d8d451a1d28f7"
+  },
+  {
+   "id": "apollo8-00819",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 819.3,
+   "seconds": 10.35,
+   "voice_share": 0.975,
+   "sha256": "75c6cab18861fc779b7f2a8ca7995ede813ad54403bca1403842311258ed0e8c"
+  },
+  {
+   "id": "apollo8-00881",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 881.75,
+   "seconds": 44.2,
+   "voice_share": 0.984,
+   "sha256": "24eef72a374ecd21c250940f08f751c3d4dfccd32a3db8d83b9f217ed370b92c"
+  },
+  {
+   "id": "apollo8-00925",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 925.75,
+   "seconds": 33.55,
+   "voice_share": 0.984,
+   "sha256": "594882279b962d40c246a2303bdf0d47fac7f81c0e52053b8181196aa750fbfd"
+  },
+  {
+   "id": "apollo8-00974",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 974.7,
+   "seconds": 10.2,
+   "voice_share": 0.95,
+   "sha256": "3566844d38152b8ebd095a8d4dc53a4c5991d8ea1cf61e00d169609a2416388d"
+  },
+  {
+   "id": "apollo8-00986",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 986.3,
+   "seconds": 14.85,
+   "voice_share": 0.953,
+   "sha256": "a24e482de866e1e2edd71cba73af0028789026c43a3e19fd3df2646b4ca24c45"
+  },
+  {
+   "id": "apollo8-01012",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1012.7,
+   "seconds": 11.85,
+   "voice_share": 0.986,
+   "sha256": "2808c1e1f2c8be6d033017ad36807702feef50e8c52a3c29330967a34c7588d2"
+  },
+  {
+   "id": "apollo8-01024",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1024.8,
+   "seconds": 16.8,
+   "voice_share": 0.987,
+   "sha256": "5ba9d69b87f059de1336ee2564005734e2e087c684a94720eaa5e93510b14061"
+  },
+  {
+   "id": "apollo8-01057",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1057.05,
+   "seconds": 10.35,
+   "voice_share": 0.886,
+   "sha256": "d26a838fea20e371a5bd0b48d872adefe971a754f03d3688ce99fa062a1f7231"
+  },
+  {
+   "id": "apollo8-01084",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1084.35,
+   "seconds": 11.0,
+   "voice_share": 0.9,
+   "sha256": "f8cdcce4dcb81a569ba9000e532b803198c7d239a4dbd5b806fd25e8ffecfa09"
+  },
+  {
+   "id": "apollo8-01107",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1107.9,
+   "seconds": 13.1,
+   "voice_share": 0.762,
+   "sha256": "f980a2984900cce263db3c944489cbebe08707eac7388fdbdce445f04a05dbd3"
+  },
+  {
+   "id": "apollo8-01121",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1121.6,
+   "seconds": 12.55,
+   "voice_share": 0.639,
+   "sha256": "35317ba96e3cec99dbbbd7cc33d43646bb521af447d6bfe595cabdfd45120b90"
+  },
+  {
+   "id": "apollo8-01135",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1135.0,
+   "seconds": 14.5,
+   "voice_share": 0.594,
+   "sha256": "6f57bee211c827c39826d11e1d9e951b11ece66497282cdbb32aa061892e9537"
+  },
+  {
+   "id": "apollo8-01171",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1171.85,
+   "seconds": 13.55,
+   "voice_share": 0.806,
+   "sha256": "726341789311b6ce3f9e01c722729aa09bd562eb70f7cf4a85e5c85f169a7a46"
+  },
+  {
+   "id": "apollo8-01196",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1196.7,
+   "seconds": 11.5,
+   "voice_share": 0.778,
+   "sha256": "3c1c7a3ebb3cd4f42afc8d78a0079aaaff24419c44cd5a3191fa23cee376c7e5"
+  },
+  {
+   "id": "apollo8-01208",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1208.95,
+   "seconds": 15.1,
+   "voice_share": 0.626,
+   "sha256": "8d0b18506713814e12f2741e48796687ee24d75395ee97e0b6fa1b34b8405bc2"
+  },
+  {
+   "id": "apollo8-01235",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1235.05,
+   "seconds": 10.25,
+   "voice_share": 0.813,
+   "sha256": "f6d3eaaf585a4d6dd059c25fd80d069076cb614ce1115e363ba9092ef0827da8"
+  },
+  {
+   "id": "apollo8-01245",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1245.85,
+   "seconds": 12.4,
+   "voice_share": 0.818,
+   "sha256": "c06b12ecdfc01a9c2621263730472b29f985dcd53f0600a6c902b7b44b0ceab4"
+  },
+  {
+   "id": "apollo8-01269",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1269.4,
+   "seconds": 12.9,
+   "voice_share": 0.906,
+   "sha256": "97640049b63184d06ba60818bfa70b582b0c08c189a8dfee60d988a5b396a2da"
+  },
+  {
+   "id": "apollo8-01282",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1282.45,
+   "seconds": 12.6,
+   "voice_share": 0.711,
+   "sha256": "70d24b5f9f48542e450cda19ca793258ce4fb62b36a4cd4c581a34148cd0ff01"
+  },
+  {
+   "id": "apollo8-01295",
+   "mission": "Apollo 8",
+   "file": "Apollo8Highlights.mp3",
+   "offset_s": 1295.6,
+   "seconds": 12.05,
+   "voice_share": 0.69,
+   "sha256": "495f5393870664bcdbf12fd10a66b0f2646f10c7e0f0edd509c48c23d5ba8b99"
+  },
+  {
+   "id": "apollo9-00004",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 4.4,
+   "seconds": 13.05,
+   "voice_share": 0.794,
+   "sha256": "1ab7565af99939298d42210738b6fe5b6607937baea0a038d603985def646da3"
+  },
+  {
+   "id": "apollo9-00034",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 34.35,
+   "seconds": 19.95,
+   "voice_share": 0.778,
+   "sha256": "f0e06a9e320000763028e8a8a8ad12fe775958597e15732e28760d27698b3dfe"
+  },
+  {
+   "id": "apollo9-00054",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 54.55,
+   "seconds": 25.5,
+   "voice_share": 0.74,
+   "sha256": "7bce98e8607e7da6d4dfc24224f9f1c93246824a63d4a1a1abe2fa47df8087a2"
+  },
+  {
+   "id": "apollo9-00185",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 185.9,
+   "seconds": 11.7,
+   "voice_share": 0.983,
+   "sha256": "5f34f60e4169028b26f2b05d83f0a12ecd36997ec65a4ed2ba069383d778deb9"
+  },
+  {
+   "id": "apollo9-00244",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 244.55,
+   "seconds": 12.35,
+   "voice_share": 0.977,
+   "sha256": "31c19ead5d05518c54c5c648d708f23d4e2bc833ba4080073c8f551b53f1f9fd"
+  },
+  {
+   "id": "apollo9-00262",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 262.45,
+   "seconds": 10.3,
+   "voice_share": 0.991,
+   "sha256": "9f3e2698a6e0739852cf3dbc00ec5a3f073f1fc07f7fef8f70c89030cf6e4045"
+  },
+  {
+   "id": "apollo9-00327",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 327.05,
+   "seconds": 11.3,
+   "voice_share": 0.909,
+   "sha256": "3beb8eaf57dd85b8aee126051a82224ba3d1fb5eaf0980d5a97d9c1181ec0221"
+  },
+  {
+   "id": "apollo9-00353",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 353.6,
+   "seconds": 11.0,
+   "voice_share": 0.986,
+   "sha256": "ade06969c4ac89b89ef95fc5344be898976b7db23d6310936afc4ba4199e1fa6"
+  },
+  {
+   "id": "apollo9-00404",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 404.95,
+   "seconds": 17.85,
+   "voice_share": 0.992,
+   "sha256": "c7e5303d02a29ad39a17a7f8aec7f34bdc0c702c19f461f464526da51dc4fffe"
+  },
+  {
+   "id": "apollo9-00449",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 449.45,
+   "seconds": 13.8,
+   "voice_share": 0.988,
+   "sha256": "dd7d43ddc886f5fe9ef90154e294ed303ddcc7496b6217668c7f1fc224d84e56"
+  },
+  {
+   "id": "apollo9-00474",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 474.6,
+   "seconds": 10.75,
+   "voice_share": 0.965,
+   "sha256": "adb546296e48d2c0f91ac2ab1acf13d53b6b3e27700dd75a26b2e71a9fc61fa9"
+  },
+  {
+   "id": "apollo9-00488",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 488.35,
+   "seconds": 13.6,
+   "voice_share": 0.975,
+   "sha256": "f0c99c6ba2610343c13bfd8678d8d238e045b2743822a2ca7e1ee279c7a3cb4e"
+  },
+  {
+   "id": "apollo9-00502",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 502.85,
+   "seconds": 15.85,
+   "voice_share": 0.97,
+   "sha256": "a298a54de0bf0d06cd9e0df334d2ce29a2e9450382d70ae7f75ba5cdd5062d6d"
+  },
+  {
+   "id": "apollo9-00534",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 534.55,
+   "seconds": 12.6,
+   "voice_share": 0.992,
+   "sha256": "0c72a790aa6f6882efcdc1d1a92b1930b924860c3298296bc9811042c00ceaf8"
+  },
+  {
+   "id": "apollo9-00644",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 644.25,
+   "seconds": 15.3,
+   "voice_share": 0.725,
+   "sha256": "68eeec162cb2e80ee1cf48a048aa17282d3b0c64ddb660f4dc350f6aa511bca8"
+  },
+  {
+   "id": "apollo9-00659",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 659.7,
+   "seconds": 32.6,
+   "voice_share": 0.608,
+   "sha256": "78792b0ecd156da581dce61759bd340246b020de09f739d06f88b8848aa8ae22"
+  },
+  {
+   "id": "apollo9-00692",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 692.6,
+   "seconds": 14.5,
+   "voice_share": 0.952,
+   "sha256": "4d3ba4fc138fcbee1a1eb34688f2fb3bc31b2c874adcac664541763ac7635d42"
+  },
+  {
+   "id": "apollo9-00707",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 707.6,
+   "seconds": 11.1,
+   "voice_share": 0.865,
+   "sha256": "0204b082a86fe902ebb52aa72f2a139d07f4d68d13cc138457d6ef4b2734c073"
+  },
+  {
+   "id": "apollo9-00730",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 730.45,
+   "seconds": 11.75,
+   "voice_share": 0.906,
+   "sha256": "9b73a443bc0ef0ee185f666646b86f1e801ff188d210d91a21ae91f5a5a9855f"
+  },
+  {
+   "id": "apollo9-00766",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 766.35,
+   "seconds": 10.7,
+   "voice_share": 0.964,
+   "sha256": "b034a379a0de47ee954065760cc4fa4b713358245ee48eaee2fd09bdf346a1ff"
+  },
+  {
+   "id": "apollo9-00783",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 783.55,
+   "seconds": 10.95,
+   "voice_share": 0.921,
+   "sha256": "8b4b83c6d8ee77c9e688e71c631392101cff761f31676858aa915a38c41ddebb"
+  },
+  {
+   "id": "apollo9-00795",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 795.6,
+   "seconds": 11.75,
+   "voice_share": 0.976,
+   "sha256": "4a560bd2221a850a89706674354013075d4203996cbca53cf54323bb4f617a4c"
+  },
+  {
+   "id": "apollo9-00823",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 823.7,
+   "seconds": 11.2,
+   "voice_share": 0.948,
+   "sha256": "d4d661aad2420d780c6f228d10db63a1dcf03f4e92003dd9f4dc68de3bd69117"
+  },
+  {
+   "id": "apollo9-00858",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 858.25,
+   "seconds": 10.95,
+   "voice_share": 0.969,
+   "sha256": "791cb5ba6176daf619082e4871240c84f8ed69ac4ff9e8a62d981ea04ac0f966"
+  },
+  {
+   "id": "apollo9-00891",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 891.15,
+   "seconds": 10.35,
+   "voice_share": 0.973,
+   "sha256": "bcb27e3bb07bdb6d560ac2f1ec01cc1f24399a74c100da2fbcd38e93cb4cee85"
+  },
+  {
+   "id": "apollo9-00901",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 901.85,
+   "seconds": 10.45,
+   "voice_share": 0.98,
+   "sha256": "6adeedca12159832d4849bf44cb5427e075a04efd162c3c501e7bc501a2df3cd"
+  },
+  {
+   "id": "apollo9-01045",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 1045.05,
+   "seconds": 23.35,
+   "voice_share": 0.95,
+   "sha256": "ff3ede852123de8e5df207cf312a7a059b8f5c272a4efdc0c3979858e9390096"
+  },
+  {
+   "id": "apollo9-01070",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 1070.95,
+   "seconds": 11.0,
+   "voice_share": 0.965,
+   "sha256": "cd43562d13f7ab1d025a3d87436e08af649d3621c3e1cf8aa18169fa4d6cd279"
+  },
+  {
+   "id": "apollo9-01126",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 1126.45,
+   "seconds": 10.9,
+   "voice_share": 0.98,
+   "sha256": "45a77a5812ddc2c07f74cbc62c3fa1f2378a7dc55bf3c1cb374beb31ac55300b"
+  },
+  {
+   "id": "apollo9-01155",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 1155.5,
+   "seconds": 11.35,
+   "voice_share": 0.871,
+   "sha256": "faa0d91328267f0c5a0c3863715148fec6dcb0a1195880e3067d986d640ecbc3"
+  },
+  {
+   "id": "apollo9-01188",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 1188.65,
+   "seconds": 21.2,
+   "voice_share": 0.89,
+   "sha256": "23b29a71256a3009977b9fa9b4d8a2b815fea547e388e2c032dabe75d4305fa1"
+  },
+  {
+   "id": "apollo9-01210",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 1210.3,
+   "seconds": 16.25,
+   "voice_share": 0.867,
+   "sha256": "d260f54e8c4748b81c8e55ec466ee29327b2a6b639a9420619fbc57760c0004d"
+  },
+  {
+   "id": "apollo9-01239",
+   "mission": "Apollo 9",
+   "file": "Apollo9Highlights.mp3",
+   "offset_s": 1239.8,
+   "seconds": 89.55,
+   "voice_share": 0.965,
+   "sha256": "5c0860921ee1697322fe44866f022e741bfa4c11a9a55e7e7abfe27aec9e6839"
+  }
+ ]
+}

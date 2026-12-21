@@ -18,6 +18,15 @@ bells and wind. Every UTC hour inside a programme is a *movement* with its own n
 AI-generated illustrations (made with Codex image generation). All randomness is seeded by the clock,
 so the music at a given minute is fixed and a restart resumes the same piece.
 
+## Mission radio (21.12)
+
+Two or three times an hour a short Apollo air-to-ground transmission comes in under the music. `comms_prep.py` cuts
+NASA's mission audio highlight reels (archive.org `NasaAudioHighlightReels`, Houston Audio Control Room, Johnson Space Center,
+Public Domain Mark) into 769 clips of 10-40 s at the pauses, band-limits them to a radio channel and drops launch roar;
+`comms_clips.json` is the catalogue (audio in `data/comms/`, not in git: rerun the script). `synth.comms_plan(hour)` picks
+clip and slot from the hour seed, avoiding sung phrases and the motif; the clip goes mostly dry, past the reverb, so the words
+stay clear. `/now.json` field `comms`. Hours before `COMMS_FROM` (2026-12-21 14:00 UTC) are unchanged.
+
 ## Play into the air (guest notes)
 
 `https://radio.errata.page/play`: touch the field and one note goes out on the broadcast itself, so everyone on the

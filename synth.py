@@ -147,6 +147,8 @@ def manifest(hour):
          "params_sha256": hashlib.sha256(json.dumps(mv, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
          "renderer": {"synth_py_sha256": code, "voice_py_sha256": vcode, "guests_py_sha256": gcode,
                       "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
+    if hour >= COMMS_FROM and not STATION:
+        m["renderer"]["comms_catalogue_sha256"] = comms_catalogue()["sha256"]
     b = json.dumps(m, sort_keys=True, separators=(",", ":")).encode()
     return m, hashlib.sha256(b).hexdigest()
 
@@ -677,6 +679,54 @@ def _radio_sky(self, mv):
     return self._sky_v
 
 
+# Comms (21.12): a few times an hour a short Apollo air-to-ground transmission (NASA, public domain) comes in under the
+# music like a distant radio. comms_prep.py cuts the reels into clips; comms_clips.json is the catalogue. Placement is
+# seeded by the hour and avoids sung phrases and the motif; hours before COMMS_FROM are unchanged, so old replays hold.
+COMMS_FROM = 499406                              # 2026-12-21 14:00 UTC
+COMMS_RATE = {"deep-night": 2, "before-dawn": 3, "dawn": 2, "morning": 3, "noon": 3,
+              "afternoon": 3, "dusk": 3, "night": 3}
+COMMS_DP = {k: v * 1.0 for k, v in VOICE_DP.items()}   # level with the singer, mostly dry
+_COMMS = None
+
+
+def comms_catalogue():
+    global _COMMS
+    if _COMMS is None:
+        import json
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "comms_clips.json")
+        _COMMS = json.load(open(p)) if os.path.exists(p) else {"clips": []}
+        _COMMS["sha256"] = hashlib.sha256(json.dumps(_COMMS["clips"], sort_keys=True).encode()).hexdigest()
+    return _COMMS
+
+
+def comms_plan(hour, vslots, mslots):
+    """{slot: clip} for this hour: COMMS_RATE transmissions, one per equal window of the hour, each on a slot whose
+    span (clip length plus a slot of air) touches no sung phrase or motif."""
+    if hour < COMMS_FROM or STATION:
+        return {}
+    clips = comms_catalogue()["clips"]
+    if not clips:
+        return {}
+    mv = movement(hour)
+    L = mv["slot"]
+    nslots = int(math.ceil(3600 / L))
+    k = COMMS_RATE[mv["daypart"]]
+    r = rng_for("comms", hour)
+    busy = set(vslots) | set(mslots)
+    plan, lo = {}, 2
+    for w in range(k):
+        hi = 2 + (nslots - 4) * (w + 1) // k
+        clip = clips[int(r.integers(len(clips)))]
+        span = int(math.ceil((clip["seconds"] + 0.3 * L) / L)) + 1
+        options = [i for i in range(lo, max(lo, hi - span))
+                   if not any(j in busy for j in range(i - 1, i + span + 1))]
+        if options:
+            i = int(options[int(r.integers(len(options)))])
+            plan[i] = clip
+        lo = hi
+    return plan
+
+
 class Radio:
     """Renders audio in blocks. Events are scheduled by absolute UTC time and written whole into
     a future buffer, so long tails overlap naturally."""
@@ -698,6 +748,9 @@ class Radio:
         self.fol_e, self.fol_g = [], None      # follower: last block energies, previous block gain (dB)
         self.vslots, self.voice_events, self.voice_missed = {}, [], []
         self.mslots, self.motif_events = {}, []
+        self.cslots, self.comms_events = {}, []
+        self.dry = np.zeros((2, SR * 90))   # comms: mostly past the reverb, so the words stay clear
+        self.dry_used = 0
 
     def _ir(self, secs):
         key = secs
@@ -759,10 +812,13 @@ class Radio:
                     self.vslots[hour] = (set(voice.phrase_slots(hour)) if not STATION or STATIONS[STATION]["voice"]
                                          else set())
                     self.mslots[hour] = motif_slots(mv, self.vslots[hour])
+                    self.cslots = {k: v for k, v in self.cslots.items() if k >= hour - 1}
+                    self.cslots[hour] = comms_plan(hour, self.vslots[hour], self.mslots[hour])
                 # On a cold seek only a cached vocal may outlive the pad.
                 # The longest augmented melody ends within 1.6 slots.
                 if st + hold + release < self.t:
                     self._voice(hour, i, st, L)
+                    self._comms(hour, i, st, L)
                     continue
                 r = rng_for("pad", hour, i)
                 deg, voicing, bass_deg, pos = harmony(mv, i)
@@ -820,6 +876,7 @@ class Radio:
                         self._add(st + k * beat, kk * mv["pulse"] * activity * (0.11 if k % 4 == 0 else 0.07))
                 # a sung phrase (CHIMERA voice, rendered ahead by voice_worker.py); skipped if not ready
                 self._voice(hour, i, st, L)
+                self._comms(hour, i, st, L)
                 self._motif(hour, mv, i, st, deg, beat)
                 # birds at dawn
                 if mv["birds"] > 0:
@@ -887,6 +944,34 @@ class Radio:
             (at, at + x.shape[1] / SR, {"lyrics": meta["lyrics"], "body": meta["body"],
                                        "harmony": bool(meta.get("harmony")), "words": meta["words"]})]
 
+    def _comms(self, hour, slot, st, L):
+        clip = self.cslots.get(hour, {}).get(slot)
+        if clip is None:
+            return
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "comms", "clips", clip["id"] + ".npy")
+        try:
+            x = np.load(f).astype(np.float64)
+        except Exception:
+            return
+        mv = movement(hour)
+        r = rng_for("comms-pan", hour, slot)
+        pan = float(r.uniform(-0.35, 0.35))
+        at = st + L * 0.3
+        g = COMMS_DP.get(mv["daypart"], 0.4)
+        sig = np.stack([x * (1 - pan), x * (1 + pan)]) * g / math.sqrt(1 + pan * pan)
+        self._add(at, sig * 0.25)                     # a little of it in the room
+        off = int(round((at - self.t) * SR))
+        if off < 0:
+            sig, off = sig[:, -off:], 0
+        end = min(off + sig.shape[1], self.dry.shape[1])
+        if end > off:
+            self.dry_used = max(self.dry_used, end)
+            self.dry[:, off:end] += sig[:, : end - off]
+        self.comms_events = [e for e in self.comms_events if e[1] > self.t - 5] + [
+            (at, at + len(x) / SR, {"mission": clip["mission"], "clip": clip["id"],
+                                    "source": comms_catalogue().get("source"),
+                                    "offset_in_reel_s": clip["offset_s"]})]
+
     def render(self, secs=2.0):
         n = int(secs * SR)
         self._schedule(self.t + secs + 2)
@@ -926,6 +1011,12 @@ class Radio:
                 wet = np.concatenate([wet, self.rev_tail[:, k:]], axis=1)
         self.rev_tail = wet[:, n:]
         mix = 0.55 * out + 0.45 * wet[:, :n]
+        if self.dry_used:
+            mix += self.dry[:, :n]
+            rem = max(0, self.dry_used - n)
+            self.dry[:, :rem] = self.dry[:, n:self.dry_used]
+            self.dry[:, rem:self.dry_used] = 0
+            self.dry_used = rem
         # Reject wind and droplet DC while retaining the lowest drone.
         pole = math.exp(-math.tau * 14 / SR)
         mix, self.dc_state = lfilter([1, -1], [1, -pole], mix, axis=1, zi=self.dc_state)
@@ -959,6 +1050,9 @@ class Radio:
                                    for e in self.voice_events if e[0] <= self.t < e[1]), None),
                     "motif": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1)}
                                    for e in self.motif_events if e[0] <= self.t < e[1]), None),
+                    "comms": next(({**e[2], "started_utc": round(e[0], 1), "ends_utc": round(e[1], 1),
+                                    "credit": "NASA Apollo air-to-ground audio, public domain"}
+                                   for e in self.comms_events if e[0] <= self.t < e[1]), None),
                     "voice_engine": "CHIMERA physical-model voice (MIT)", "sky": self._sky(mv)}
         if STATION:
             self.now["station"] = {"id": STATION, "title": STATIONS[STATION]["title"], "about": STATIONS[STATION]["about"]}

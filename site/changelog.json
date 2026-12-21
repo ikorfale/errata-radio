@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-21",
+  "en": "Mission radio. Two or three times an hour a short transmission from the Apollo flights comes in under the music, like a distant radio: 769 air-to-ground clips of 10-40 seconds cut from NASA's public-domain mission audio highlight reels (Apollo 7 to 17). The clock picks the clip and the moment, never over a sung phrase or the motif; the display and /now.json name the mission. Hours before 21 December 14:00 UTC render exactly as before."
+ },
+ {
+  "date": "2026-12-21",
   "en": "Search and AI crawlers are now asked to leave the live streams alone. A live stream never ends, so a crawler that opens it keeps downloading: on 19-20 December crawlers pulled 3.6 GB of /stream.mp3 and /sleep.mp3 (2.7 GB of it by one AI crawler), more than all people listening together, and each such connection showed up as a listener. robots.txt now disallows /stream.mp3, /sleep.mp3 and /status-json.xsl; the pages, playlists and now-playing data stay open to search engines."
  },
  {
