@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /clip.mp3
 Disallow: /tap
+# 21.12: live audio streams never end; crawlers were downloading them (3.6 GB in two days)
+Disallow: /stream.mp3
+Disallow: /sleep.mp3
+Disallow: /status-json.xsl
