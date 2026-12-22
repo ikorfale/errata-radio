@@ -130,7 +130,7 @@ def clean(x, kind):
     lo = 10 ** ((-14 if kind == "whales" else -7) / 20)   # keep some water: this is a place, not a sample
     G = lo + (1 - lo) * np.clip((snr - 1.6) / 1.8, 0, 1)
     tilt = np.sqrt(np.median(floor) / floor)              # flatten the hum lines, gently
-    Z = Z * uniform_filter(G, (3, 5)) * np.clip(tilt, 0.25, 2.0)
+    Z = Z * uniform_filter(G, (3, 5)) * np.clip(tilt, 0.25, 2.0 if kind == "whales" else 1.0)   # live: never brighten, it turns to hiss
     _, y = istft(Z.astype(np.complex64), SR, nperseg=2048, noverlap=1536)
     y = y[:, :x.shape[1]]
     # hold broadband knocks: 50 ms envelope limited to 9 dB over its own median
