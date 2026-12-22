@@ -4,3 +4,4 @@ manifests/
 voice_cache/
 data/
 yp/state.json
+site/epg.xml

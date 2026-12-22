@@ -1,0 +1,5 @@
+#EXTM3U url-tvg="https://radio.errata.page/epg.xml" x-tvg-url="https://radio.errata.page/epg.xml"
+#EXTINF:-1 tvg-id="longwave.errata.page" tvg-name="Longwave" tvg-logo="https://radio.errata.page/apple-touch-icon.png" radio="true" group-title="Radio",Longwave
+https://radio.errata.page/stream.mp3
+#EXTINF:-1 tvg-id="sleep.longwave.errata.page" tvg-name="Longwave Sleep" tvg-logo="https://radio.errata.page/apple-touch-icon.png" radio="true" group-title="Radio",Longwave Sleep
+https://radio.errata.page/sleep.mp3

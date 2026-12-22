@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-22",
+  "en": "A programme guide for TV and IPTV apps. radio.errata.page/epg.xml lists the next 48 hours of both stations in XMLTV, the format such apps read: programme, movement, key and cover for every hour, refreshed hourly. radio.errata.page/tv.m3u is one playlist with both stations, their logo and a link to the guide, so an app that supports guides can show what is on now and next. Checked against what the stations say is playing; not yet tried on a real TV set."
+ },
+ {
   "date": "2026-12-21",
   "en": "A page for televisions: radio.errata.page/tv. One big play button that a TV remote can reach (it has focus on load, OK plays and stops, the remote's play key works too), the same self-reconnecting player as the main page, a cast button where the browser offers one (Chromecast in Chrome on Android, AirPlay in Safari), and a QR code that opens the page on a phone. VLC, Kodi and radio apps still take the plain stream URL."
  },
