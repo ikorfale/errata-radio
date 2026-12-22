@@ -46,6 +46,21 @@ static inline float noise(float x, float y) {
     int l = i & 511, r = (i + 1) & 511;
     return mix(mix(a[l], a[r], u), mix(b[l], b[r], u), v);
 }
+// The same noise for a whole row at once: plain arrays, so the compiler can use SIMD.
+static void noiseRow(const float *restrict x, const float *restrict y, float *restrict out) {
+    const float *g = &grid[0][0];
+    #pragma omp simd
+    for (int k = 0; k < W; k++) {
+        float fx = floorf(x[k]), fy = floorf(y[k]);
+        int i = (int)fx, j = (int)fy;
+        float u = x[k] - fx, v = y[k] - fy;
+        u = u * u * (3 - 2 * u);
+        v = v * v * (3 - 2 * v);
+        int a = (j & 511) * 512, b = ((j + 1) & 511) * 512, l = i & 511, r = (i + 1) & 511;
+        float top = g[a + l] + (g[a + r] - g[a + l]) * u, low = g[b + l] + (g[b + r] - g[b + l]) * u;
+        out[k] = top + (low - top) * v;
+    }
+}
 static float fbm(float x, float y, int n) {
     float a = .53f, s = 0;
     for (int i = 0; i < n; i++) {
@@ -218,46 +233,79 @@ static void ocean(const Sky *a, const Sky *b, const Paint *land, const uint8_t *
         float d = (y - SEA) / 308.f, z = 1 / (.21f + d), v = 38 * z;
         float scale = z * .018f, widen = 32 + d * 124;
         float haze = step(.16f, 0, d), fresnel = .3f + .55f * sq(1 - d);
+        float A0[W], A1[W], A2[W], C[W], X[W], Y[W];
+        // Each pass feeds the next, so the row is computed octave by octave.
         for (int x = 0; x < W; x++) {
-            float u = (x - 640) * scale;
-            // Advect crossing swells at different speeds, refract the smaller
-            // ripples through them and sample the sky at the reflected ray.
-            float a0 = noise(u * .42f + p0, v * .65f + p1);
-            float a1 = noise(u * .92f - p2, v * 1.52f + p3 + .48f * a0);
-            float a2 = noise(u * 2.35f + p4, v * 3.35f + .66f * a1 + p5);
-            float chop = noise(5.1f * u - p6, 7.2f * v + p7 + a2);
-            float slope = .36f * a0 + .44f * a1 + .38f * a2 + .24f * chop;
-            int rx = fminf(W - 1, fmaxf(0, x + (a0 + a2) * widen * .62f));
-            int ry = SEA - 1 - (int)fminf(SEA - 1, fabsf(334 * d - slope * (160 + 210 * d)));
-            RGB reflected = skyAt(a, b, ry * W + rx, f);
-            float reflectivity = sat(fresnel + slope * .81f);
-            RGB c = blend(deep, reflected, reflectivity * .91f);
-            c = mul(c, .76f + .23f * slope + .09f * a1);
-            c = blend(c, line[x], haze * (.41f + .16f * a2));
-            if (power > .001f) {
-                float k = (x - sx + a2 * widen * .42f) / widen;
-                float spec = step(.44f, .98f, slope + .23f * chop + .14f * a1 + .14f * haze);
-                c = add(c, mul(sparkle, power * (.22f * bell(k * .66f) + spec * 1.34f * bell(k * 1.25f))));
-            }
-            if (day < 1) {
-                float glint = step(.09f, .76f, slope + .17f * chop);
-                float lampPath = bell((x - LX + 21 * a1 + 32 * a2) / (17 + 54 * d));
-                float scan = bell((x - beamX + 34 * a2) / (86 + 215 * d));
-                float k = lampPath * (.13f + glint * 1.33f) * lamp +
-                          scan * (.05f + .48f * glint) * bell((d - .41f) / .46f);
-                c = add(c, mul(rgb(255, 169, 72), k * (1 - day)));
-            }
-            if (x > 620) {
-                // Dark, broken reflections below the headland.
-                int iy = SEA + 108 - (y - SEA) + (int)(slope * 69);
-                if (iy >= 0 && iy < H && land[iy * W + rx].a > 128)
-                    c = mul(c, .51f + .45f * d);
-                float shore = foam[y * W + x] / 255.f;
-                float surf = step(.26f, .72f, shore * .73f + slope * .44f + .32f * chop + .22f * a2);
-                c = blend(c, blend(rgb(89, 130, 153), rgb(238, 247, 233), day),
-                          (.24f * shore + surf * .7f) * sat(shore * 5));
-            }
-            pixels[y][x] = c;
+            X[x] = (x - 640) * scale * .42f + p0;
+            Y[x] = v * .65f + p1;
+        }
+        noiseRow(X, Y, A0);
+        for (int x = 0; x < W; x++) {
+            X[x] = (x - 640) * scale * .92f - p2;
+            Y[x] = v * 1.52f + p3 + .48f * A0[x];
+        }
+        noiseRow(X, Y, A1);
+        for (int x = 0; x < W; x++) {
+            X[x] = (x - 640) * scale * 2.35f + p4;
+            Y[x] = v * 3.35f + .66f * A1[x] + p5;
+        }
+        noiseRow(X, Y, A2);
+        for (int x = 0; x < W; x++) {
+            X[x] = 5.1f * (x - 640) * scale - p6;
+            Y[x] = 7.2f * v + p7 + A2[x];
+        }
+        noiseRow(X, Y, C);
+        float S[W], R[W], G[W], B[W];
+        int RX[W], I[W];
+        #pragma omp simd
+        for (int x = 0; x < W; x++) {
+            S[x] = .36f * A0[x] + .44f * A1[x] + .38f * A2[x] + .24f * C[x];
+            RX[x] = fminf(W - 1, fmaxf(0, x + (A0[x] + A2[x]) * widen * .62f));
+            int ry = SEA - 1 - (int)fminf(SEA - 1, fabsf(334 * d - S[x] * (160 + 210 * d)));
+            I[x] = ry * W + RX[x];
+        }
+        // The reflected ray jumps between sky rows, so nearly every read misses the cache: ask for it early.
+        for (int x = 0; x < W; x++) {
+            int next = I[x + 24 < W ? x + 24 : W - 1];
+            __builtin_prefetch(a + next);
+            __builtin_prefetch(b + next);
+            RGB c = skyAt(a, b, I[x], f);
+            R[x] = c.r;
+            G[x] = c.g;
+            B[x] = c.b;
+        }
+        float K[W], LP[W];
+        #pragma omp simd
+        for (int x = 0; x < W; x++) {
+            float k = (x - sx + A2[x] * widen * .42f) / widen;
+            float spec = step(.44f, .98f, S[x] + .23f * C[x] + .14f * A1[x] + .14f * haze);
+            K[x] = power * (.22f * bell(k * .66f) + spec * 1.34f * bell(k * 1.25f));
+            float glint = step(.09f, .76f, S[x] + .17f * C[x]);
+            float lampPath = bell((x - LX + 21 * A1[x] + 32 * A2[x]) / (17 + 54 * d));
+            float scan = bell((x - beamX + 34 * A2[x]) / (86 + 215 * d));
+            LP[x] = (1 - day) * (lampPath * (.13f + glint * 1.33f) * lamp +
+                                 scan * (.05f + .48f * glint) * bell((d - .41f) / .46f));
+        }
+        #pragma omp simd
+        for (int x = 0; x < W; x++) {
+            float q = sat(fresnel + S[x] * .81f) * .91f, m = .76f + .23f * S[x] + .09f * A1[x];
+            float h = haze * (.41f + .16f * A2[x]);
+            R[x] = mix(mix(deep.r, R[x], q) * m, line[x].r, h) + sparkle.r * K[x] + 255 * LP[x];
+            G[x] = mix(mix(deep.g, G[x], q) * m, line[x].g, h) + sparkle.g * K[x] + 169 * LP[x];
+            B[x] = mix(mix(deep.b, B[x], q) * m, line[x].b, h) + sparkle.b * K[x] + 72 * LP[x];
+        }
+        for (int x = 0; x < W; x++)
+            pixels[y][x] = rgb(R[x], G[x], B[x]);
+        for (int x = 621; x < W; x++) {
+            // Dark, broken reflections below the headland.
+            RGB c = pixels[y][x];
+            int iy = SEA + 108 - (y - SEA) + (int)(S[x] * 69);
+            if (iy >= 0 && iy < H && land[iy * W + RX[x]].a > 128)
+                c = mul(c, .51f + .45f * d);
+            float shore = foam[y * W + x] / 255.f;
+            float surf = step(.26f, .72f, shore * .73f + S[x] * .44f + .32f * C[x] + .22f * A2[x]);
+            pixels[y][x] = blend(c, blend(rgb(89, 130, 153), rgb(238, 247, 233), day),
+                                 (.24f * shore + surf * .7f) * sat(shore * 5));
         }
     }
 }
@@ -268,7 +316,7 @@ void frame(const Sky *a, const Sky *b, const Paint *land, const uint8_t *foam, d
     float sweep = sinf(angle), facing = .5f + .5f * cosf(angle);
     float lamp = (.49f + .71f * sq(sq(facing))) * music;
     float beam = (1 - day) * music * step(0, .27f, fabsf(sweep)) * (.55f + .45f * facing);
-    #pragma omp parallel for schedule(static)
+    #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < SEA; y++) {
         for (int x = 0; x < W; x++) {
             int i = y * W + x;
@@ -289,7 +337,7 @@ void frame(const Sky *a, const Sky *b, const Paint *land, const uint8_t *foam, d
     ocean(a, b, land, foam, t, f, alt > -3 ? p[7] : mx, alt, moon, day, sweep, lamp);
     RGB tintDay = blend(rgb(1, 1, 1), rgb(1.09f, .77f, .58f), gold);
     RGB light = blend(rgb(.17f, .24f, .36f), tintDay, .13f * step(-13, 0, alt) + .87f * day);
-    #pragma omp parallel for schedule(static)
+    #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < H; y++)
         for (int x = 0; x < W; x++) {
             RGB c = pixels[y][x];
@@ -314,8 +362,7 @@ void frame(const Sky *a, const Sky *b, const Paint *land, const uint8_t *foam, d
             float bottom = step(483, 740, y);
             float edge = sq((x - 650) / 680.f) + sq((y - 403) / 452.f);
             float grade = (1 - .105f * edge) * mix(1, .39f, bottom) * (.95f + .05f * music);
-            if (rain > 0)
-                c = blend(c, rgb(26, 53, 76), rain * .16f);
+            c = blend(c, rgb(26, 53, 76), rain * .16f);   // no "if (rain > 0)": the branch kept this loop scalar, +55 ms a frame
             pixels[y][x] = mul(c, grade);
         }
 }
@@ -422,7 +469,7 @@ void events(double time, float night, float dawn, float rain, const float *notes
 }
 static inline uint8_t byte(float x) { return fminf(255, fmaxf(0, x + .5f)); }
 void output(uint8_t *buf, int w, int h, float dx, float dy) {
-    #pragma omp parallel for schedule(static)
+    #pragma omp parallel for schedule(dynamic, 16)
     for (int j = 0; j < h; j++) {
         uint8_t *row = buf + (size_t)j * w * 3;
         float y = (j + .5f) * (720.f / h) + 11.5f + dy;

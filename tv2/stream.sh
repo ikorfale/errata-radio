@@ -8,6 +8,7 @@ FPS="${TV_FPS:-24}"
 FMT=flv; case "$OUT" in *.mp4) FMT=mp4;; *.ts) FMT=mpegts;; esac
 cd "$(dirname "$0")"
 export OMP_WAIT_POLICY="${OMP_WAIT_POLICY:-passive}"   # threads sleep between loops: 20 -> 24 fps with ~25% less CPU on a busy server
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"   # on a busy server 4 threads draw as fast as 7 and leave room for others
 export RADIO_URL="${RADIO_URL:-https://radio.errata.page}"
 LIMIT=()
 if [[ -n "${TV_SECONDS:-}" && ! "$TV_SECONDS" =~ ^0+([.]0+)?$ ]]; then
