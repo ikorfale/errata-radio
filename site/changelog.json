@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-22",
+  "en": "Live ocean. Twice an hour (once in deep night) a real underwater microphone opens under the music for about 75 seconds: one live visit to a hydrophone near Seattle, and one recent minute in which whales were reported. Sound and reports come from the volunteer Orcasound network (CC BY-NC-SA 4.0); the display names the microphone and the time. The YouTube stream stays without it."
+ },
+ {
+  "date": "2026-12-22",
   "en": "A programme guide for TV and IPTV apps. radio.errata.page/epg.xml lists the next 48 hours of both stations in XMLTV, the format such apps read: programme, movement, key and cover for every hour, refreshed hourly. radio.errata.page/tv.m3u is one playlist with both stations, their logo and a link to the guide, so an app that supports guides can show what is on now and next. Checked against what the stations say is playing; not yet tried on a real TV set."
  },
  {

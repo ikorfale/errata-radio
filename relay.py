@@ -89,7 +89,7 @@ def upstream():
     while True:
         try:
             s = socket.create_connection((UP_HOST, UP_PORT), timeout=5)
-            s.sendall(("GET /stream.mp3 HTTP/1.0\r\nHost: relay\r\nUser-Agent: %s\r\n\r\n" % UA).encode())
+            s.sendall(("GET " + os.environ.get("RELAY_PATH", "/stream.mp3") + " HTTP/1.0\r\nHost: relay\r\nUser-Agent: %s\r\n\r\n" % UA).encode())
             s.settimeout(10)
             head = b""
             while b"\r\n\r\n" not in head:

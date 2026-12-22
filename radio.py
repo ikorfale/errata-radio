@@ -8,13 +8,15 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from synth import Radio, SR, movement, grid_align, manifest, STATION, STATIONS
 STATION_NAME = STATIONS[STATION]["title"] if STATION else "Longwave"
-import guests
+import guests, ocean
 
 PORT = int(os.environ.get("RADIO_PORT", "8795"))
 BLOCK = 2.0
 LEAD = 3.0
 clients, lock = set(), threading.Lock()
 recent = collections.deque(maxlen=48)      # ~3 s of mp3 chunks for a fast start
+# /clean.mp3: the same programme without the live ocean layer (CC BY-NC-SA), for YouTube, where ads can appear
+clean_clients, clean_recent = set(), collections.deque(maxlen=48)
 state = {"now": {}, "started": time.time()}
 # first hour on air (first commit 2026-12-10 09:25Z): earlier t would answer with a movement that never aired (#1166)
 ON_AIR_SINCE = int(os.environ.get("RADIO_ON_AIR_SINCE", "1796893200"))
@@ -71,7 +73,7 @@ def code_rev():
     """Digest of the code this process runs, so a restart can say whether the code changed across it (a deploy)."""
     import hashlib
     h = hashlib.sha256()
-    for f in ("radio.py", "synth.py", "voice.py"):
+    for f in ("radio.py", "synth.py", "voice.py", "ocean.py"):
         try:
             h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), "rb").read())
         except OSError:
@@ -457,11 +459,31 @@ def output_ledger(nbytes):
         os.replace(OUT + ".tmp", OUT)
 
 
+def encoder():
+    return subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2",
+                             "-i", "pipe:0", "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
+
+
+def clean_fanout(out):
+    while True:
+        chunk = out.read(4096)
+        if not chunk:
+            return
+        clean_recent.append(chunk)
+        with lock:
+            for q in list(clean_clients):
+                try:
+                    q.put_nowait(chunk)
+                except queue.Full:
+                    clean_clients.discard(q)
+
+
 def producer():
-    ff = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2",
-                           "-i", "pipe:0", "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"],
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
+    ff = encoder()
     threading.Thread(target=fanout, args=(ff.stdout,), daemon=True).start()
+    cf = None
+    ocean.start()
     r = Radio(grid_align(time.time())); note_cold_start(r.t, "process start", START_CAUSE)
     while True:
         ahead = r.t - time.time()
@@ -488,8 +510,26 @@ def producer():
         with fed_lock:
             n0 = fed[-1][0] + fed[-1][2] if fed else 0
             fed.append((n0, int(round(r.t * SR)) - x.shape[1], x.shape[1]))
-        pcm = (x.T.clip(-1, 1) * 32767).astype("<i2").tobytes()
-        ff.stdin.write(pcm)
+        pcm = (x.T.clip(-1, 1) * 32767).astype("<i2").tobytes()      # what the renderer made: receipts and replay
+        aired = pcm
+        if ocean.ON:
+            try:
+                y, visit = ocean.mix(x, r.t - x.shape[1] / SR)
+                if visit:
+                    aired = (y.T.clip(-1, 1) * 32767).astype("<i2").tobytes()
+            except Exception as e:
+                visit = None
+                print("ocean:", e, file=sys.stderr)
+            state["now"]["ocean"] = visit
+        ff.stdin.write(aired)
+        if ocean.ON:
+            try:
+                if cf is None or cf.poll() is not None:
+                    cf = encoder()
+                    threading.Thread(target=clean_fanout, args=(cf.stdout,), daemon=True).start()
+                cf.stdin.write(pcm)
+            except Exception as e:                # the clean copy must never stop the main stream
+                print("clean encoder:", e, file=sys.stderr); cf = None
         try:
             note_fed(receipt(int(round(r.t * SR)) - x.shape[1], pcm))
         except Exception:
@@ -617,6 +657,19 @@ def clip(t, ip):
                 return 422, "this moment was rendered by another revision of the music code: " + (r.stderr.strip().splitlines() or ["?"])[-1][:200]
             if r.returncode != 0 or not os.path.exists(wav):
                 return 500, "replay failed"
+            if ocean.ON:                  # put back the live ocean if a visit was on the air then
+                import wave
+                import numpy as np
+                with wave.open(wav, "rb") as w:
+                    p, raw = w.getparams(), w.readframes(w.getnframes())
+                x = np.frombuffer(raw, "<i2").reshape(-1, 2).T / 32767.0
+                try:
+                    y = ocean.restore(x, t * SR)
+                except LookupError as e:
+                    return 422, str(e)
+                if y is not x:
+                    with wave.open(wav, "wb") as w:
+                        w.setparams(p); w.writeframes((y.T.clip(-1, 1) * 32767).astype("<i2").tobytes())
             e = subprocess.run(["nice", "-n", "10", "ffmpeg", "-v", "error", "-y", "-i", wav, "-codec:a", "libmp3lame",
                                 "-b:a", "128k", "-metadata", "title=Longwave, %s UTC" % time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t)),
                                 "-f", "mp3", tmp], capture_output=True, timeout=60)
@@ -890,15 +943,16 @@ class H(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if p not in ("/stream.mp3", "/stream"):
+        if p not in ("/stream.mp3", "/stream") and not (p == "/clean.mp3" and ocean.ON):
             self.send_error(404)
             return
+        pool, start = (clean_clients, clean_recent) if p == "/clean.mp3" else (clients, recent)
         with lock:
-            if len(clients) >= 200:
+            if len(pool) >= 200:
                 self.send_error(503, "station full")
                 return
             q = queue.Queue(maxsize=400)
-            clients.add(q)
+            pool.add(q)
         self.send_response(200)
         self.send_header("Content-Type", "audio/mpeg")
         self.send_header("Cache-Control", "no-cache, no-store")
@@ -912,7 +966,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("X-Accel-Buffering", "no")
         self.end_headers()
         try:
-            for c in list(recent):
+            for c in list(start):
                 self.wfile.write(c)
             while True:
                 self.wfile.write(q.get(timeout=30))
@@ -920,7 +974,7 @@ class H(BaseHTTPRequestHandler):
             pass
         finally:
             with lock:
-                clients.discard(q)
+                pool.discard(q)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,14 @@ bells and wind. Every UTC hour inside a programme is a *movement* with its own n
 AI-generated illustrations (made with Codex image generation). All randomness is seeded by the clock,
 so the music at a given minute is fixed and a restart resumes the same piece.
 
+## Live ocean (22.12)
+
+`ocean.py` opens an [Orcasound](https://www.orcasound.net/) hydrophone under the music twice an hour (once in deep
+night). `python3 ocean.py` is a separate service that fetches and cleans each visit about 45 s before it airs;
+`radio.py` mixes the finished file after the renderer, so manifests, receipts and `replay.py` still describe the music
+alone. `/clip.mp3` puts a visit back for 48 hours. `/clean.mp3` is the programme without the ocean. The audio is
+CC BY-NC-SA 4.0 (Orcasound), not MIT, and so are the minutes mixed with it. Checks: `tests/ocean.py`.
+
 ## Mission radio (21.12)
 
 Two or three times an hour a short Apollo air-to-ground transmission comes in under the music. `comms_prep.py` cuts

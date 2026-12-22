@@ -1,0 +1,15 @@
+[Unit]
+Description=Longwave clean relay: the programme without the ocean layer, for the YouTube stream (lab/radio/relay.py)
+After=network-online.target
+
+[Service]
+Environment=RELAY_PORT=8799 RELAY_PATH=/clean.mp3 RELAY_STATE=%h/work/lab/radio/data/relay-clean.json
+ExecStart=/usr/bin/python3 %h/work/lab/radio/relay.py
+WorkingDirectory=%h/work/lab/radio
+Restart=always
+RestartSec=2
+MemoryMax=200M
+CPUQuota=50%
+
+[Install]
+WantedBy=default.target

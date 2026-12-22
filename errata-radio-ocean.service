@@ -1,0 +1,15 @@
+[Unit]
+Description=Longwave live ocean: fetches and cleans Orcasound hydrophone audio shortly before each visit (lab/radio/ocean.py)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/work/lab/radio/ocean.py
+WorkingDirectory=%h/work/lab/radio
+Restart=always
+RestartSec=5
+MemoryMax=2G
+CPUQuota=100%
+Nice=10
+
+[Install]
+WantedBy=default.target
