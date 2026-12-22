@@ -30,7 +30,7 @@ NODES = {   # public stations on live.orcasound.net
 BY_FEED = {v[0]: k for k, v in NODES.items()}
 SECS, FADE, KEEP_H = 76, 7.0, 48
 DUCK_DB = -3.5                       # the music steps back while the microphone is open
-LUFS = {"live": -26.5, "whales": -22.0}   # the station runs at -18
+LUFS = {"live": -29.0, "whales": -25.5}   # the station runs at -18
 STALE_S = 150                        # newest live audio older than this: the station is down, try another
 
 
@@ -114,10 +114,10 @@ def decode(urls, skip):
 
 
 def clean(x, kind):
-    """Live: 250 Hz-5 kHz, water without hiss. Whales: 1-9 kHz, above most cable knocks. The steady hum of each frequency pulled down, cable knocks held; then levelled."""
+    """Live: 250 Hz-5 kHz, softer above 1.5 kHz. Whales: 1.65-7.6 kHz, above most cable knocks. The steady hum of each frequency pulled down, cable knocks held; then levelled."""
     from scipy.signal import butter, sosfiltfilt, stft, istft
     from scipy.ndimage import uniform_filter
-    x = sosfiltfilt(butter(4, [250, 5000] if kind == "live" else [1000, 9000], "bandpass", fs=SR, output="sos"), x, axis=1).astype(np.float32)   # float32: a third of the memory
+    x = sosfiltfilt(butter(4, [250, 5000] if kind == "live" else [1650, 7600], "bandpass", fs=SR, output="sos"), x, axis=1).astype(np.float32)   # float32: a third of the memory
     e = 20 * np.log10(np.sqrt((x ** 2).mean(axis=1)) + 1e-12)
     if e.max() < -68:
         raise ValueError("nothing but silence (%.0f dB in band)" % e.max())
@@ -131,20 +131,29 @@ def clean(x, kind):
     G = lo + (1 - lo) * np.clip((snr - 1.6) / 1.8, 0, 1)
     tilt = np.sqrt(np.median(floor) / floor)              # flatten the hum lines, gently
     Z = Z * uniform_filter(G, (3, 5)) * np.clip(tilt, 0.25, 2.0 if kind == "whales" else 1.0)   # live: never brighten, it turns to hiss
-    _, y = istft(Z.astype(np.complex64), SR, nperseg=2048, noverlap=1536)
-    y = y[:, :x.shape[1]]
-    # hold broadband knocks: 50 ms envelope limited to 9 dB over its own median
-    n = int(0.05 * SR)
-    m = y.shape[1] // n
-    env = np.sqrt((y[:, :m * n].reshape(2, m, n) ** 2).mean(axis=(0, 2))) + 1e-9
-    g = np.minimum(1, 2.8 * np.median(env) / env)
-    y[:, :m * n] *= np.interp(np.arange(m * n), (np.arange(m) + 0.5) * n, np.minimum.reduce([g, np.roll(g, 1), np.roll(g, -1)]))
+    invert = lambda b: istft(b.astype(np.complex64), SR, nperseg=2048, noverlap=1536)[1][:, :x.shape[1]]
+    if kind == "live":                               # -8 dB shelf over 1.5-2.8 kHz; a low knock must not dip the wash above it
+        high = (0.5 - 0.5 * np.cos(np.pi * np.clip((f - 1500) / 1300, 0, 1))).astype(np.float32)[:, None]
+        Z = Z * 10 ** (-8 / 20 * high)
+        y = hold_knocks(invert(Z * (1 - high))) + hold_knocks(invert(Z * high))
+    else:
+        y = hold_knocks(invert(Z))
     y *= 10 ** ((LUFS[kind] - loudness(y)) / 20)
     y = np.tanh(y / 0.3) * 0.3
     k = int(FADE * SR)
     w = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
     y[:, :k] *= w; y[:, -k:] *= w[::-1]
     return y.astype(np.float32)
+
+
+def hold_knocks(y):
+    """10 ms envelope limited to 9 dB over its own median, one block of lookahead and hold."""
+    n = SR // 100
+    m = y.shape[1] // n
+    env = np.sqrt((y[:, :m * n].reshape(2, m, n) ** 2).mean(axis=(0, 2))) + 1e-9
+    g = np.minimum(1, 2.8 * np.median(env) / env)
+    g = np.minimum.reduce([g, np.roll(g, 1), np.roll(g, -1)])
+    return y * np.interp(np.arange(y.shape[1]), (np.arange(m) + 0.5) * n, g).astype(np.float32)
 
 
 def loudness(y):
