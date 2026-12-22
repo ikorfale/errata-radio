@@ -97,7 +97,7 @@ async function now(){
  }catch{if(seq!==request)return;shown=null;$('signal').textContent='Signal lost / retrying';$('movement').textContent='Scheduled programme';for(const id of ['key','tempo','chord','layers'])$(id).textContent='—';for(const id of ['listeners','next','ticker'])$(id).textContent='';$('ticker').hidden=true;$('mom').disabled=true}
  clock();
 }
-now();setInterval(now,4000);
+addEventListener('DOMContentLoaded',now);setInterval(now,4000);
 const a=$('audio'),btn=$('play'),vol=$('volume');
 try{const saved=localStorage.getItem('lwVol');if(saved!==null)vol.value=Number(saved)*100}catch{}
 function volume(){
