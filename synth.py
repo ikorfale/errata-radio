@@ -147,7 +147,7 @@ def manifest(hour):
          "params_sha256": hashlib.sha256(json.dumps(mv, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
          "renderer": {"synth_py_sha256": code, "voice_py_sha256": vcode, "guests_py_sha256": gcode,
                       "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
-    if hour >= COMMS_FROM and not STATION:
+    if COMMS_FROM <= hour < COMMS_UNTIL and not STATION:
         m["renderer"]["comms_catalogue_sha256"] = comms_catalogue()["sha256"]
     b = json.dumps(m, sort_keys=True, separators=(",", ":")).encode()
     return m, hashlib.sha256(b).hexdigest()
@@ -683,6 +683,7 @@ def _radio_sky(self, mv):
 # music like a distant radio. comms_prep.py cuts the reels into clips; comms_clips.json is the catalogue. Placement is
 # seeded by the hour and avoids sung phrases and the motif; hours before COMMS_FROM are unchanged, so old replays hold.
 COMMS_FROM = 499406                              # 2026-12-21 14:00 UTC
+COMMS_UNTIL = 499447                             # 2026-12-23 07:00 UTC: switched off, the entries were too abrupt
 COMMS_RATE = {"deep-night": 2, "before-dawn": 3, "dawn": 2, "morning": 3, "noon": 3,
               "afternoon": 3, "dusk": 3, "night": 3}
 COMMS_DP = {k: v * 1.0 for k, v in VOICE_DP.items()}   # level with the singer, mostly dry
@@ -702,7 +703,7 @@ def comms_catalogue():
 def comms_plan(hour, vslots, mslots):
     """{slot: clip} for this hour: COMMS_RATE transmissions, one per equal window of the hour, each on a slot whose
     span (clip length plus a slot of air) touches no sung phrase or motif."""
-    if hour < COMMS_FROM or STATION:
+    if not COMMS_FROM <= hour < COMMS_UNTIL or STATION:
         return {}
     clips = comms_catalogue()["clips"]
     if not clips:

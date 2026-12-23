@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-23",
+  "en": "No more mission radio, and quieter whales. The Apollo transmissions are off: they came in too abruptly for this music. Whale recordings, and live water where whales were just reported, are 6 dB quieter, peaks included. Both changes come from a listener's request."
+ },
+ {
+  "date": "2026-12-23",
   "en": "Sleep timer, and the station on your lock screen. A new key next to Share stops the player after 30, 60 or 90 minutes and fades the last minute out, so it does not end with a click (iPhones do not let a page change the volume, so there it simply stops). Phones and media keys now show what is on air, with the cover of the hour, and can pause and resume it. Checked in Chrome with a fast-forwarded clock; not yet on a real iPhone."
  },
  {

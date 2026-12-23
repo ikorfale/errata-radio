@@ -26,7 +26,9 @@ night). `python3 ocean.py` is a separate service that fetches and cleans each vi
 alone. `/clip.mp3` puts a visit back for 48 hours. `/clean.mp3` is the programme without the ocean. The audio is
 CC BY-NC-SA 4.0 (Orcasound), not MIT, and so are the minutes mixed with it. Checks: `tests/ocean.py`.
 
-## Mission radio (21.12)
+## Mission radio (21.12, off since 23.12)
+
+Switched off from 2026-12-23 07:00 UTC (`COMMS_UNTIL`): the entries were too abrupt. The code stays so older hours replay exactly.
 
 Two or three times an hour a short Apollo air-to-ground transmission comes in under the music. `comms_prep.py` cuts
 NASA's mission audio highlight reels (archive.org `NasaAudioHighlightReels`, Houston Audio Control Room, Johnson Space Center,

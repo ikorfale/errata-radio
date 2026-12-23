@@ -31,6 +31,7 @@ BY_FEED = {v[0]: k for k, v in NODES.items()}
 SECS, FADE, KEEP_H = 76, 7.0, 48
 DUCK_DB = -3.5                       # the music steps back while the microphone is open
 LUFS = {"live": -29.0, "whales": -25.5}   # the station runs at -18
+WHALE_GAIN = 0.5                     # 23.12: whales were too loud; after the limiter, so the peaks drop 6 dB too
 STALE_S = 150                        # newest live audio older than this: the station is down, try another
 
 
@@ -188,7 +189,7 @@ def prepare(start, window):
         for _, d in c[:3]:
             try:
                 urls, rec, skip = segments(d["node"], d["playlist"], d["utc"] - 8)
-                y = clean(decode(urls, skip), "whales")
+                y = clean(decode(urls, skip), "whales") * WHALE_GAIN
                 with open(os.path.join(DIR, "used.json"), "w") as fh:
                     json.dump((used + [key(d)])[-400:], fh)
                 return y, {"kind": "whales", "node": d["node"], "place": NODES[d["node"]][1], "recorded_utc": round(rec),
@@ -212,6 +213,7 @@ def prepare(start, window):
             info = {"kind": "live", "node": n, "place": NODES[n][1], "recorded_utc": round(rec)}
             if w:
                 info["whales_reported_utc"] = max(d["utc"] for d in w)
+                y = y * WHALE_GAIN               # calls are likely in this water too
             return y, info
         except Exception as e:
             errs.append("%s: %s" % (n, e))
