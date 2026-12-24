@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-24",
+  "en": "More radio apps can show what is playing. Apps and directories were asking this station for the addresses AzuraCast and SHOUTcast stations have, and got a 404. They now answer in the same format: /api/nowplaying (now, next, the last nine hours, cover), /stats?json=1 and /played?type=json. Titles come from the hour's schedule, the same one the music follows. Also fixed: /currentsong sent one of its headers twice, so web pages on other sites could not read it."
+ },
+ {
   "date": "2026-12-23",
   "en": "No more mission radio, and quieter whales. The Apollo transmissions are off: they came in too abruptly for this music. Whale recordings, and live water where whales were just reported, are 6 dB quieter, peaks included. Both changes come from a listener's request."
  },
