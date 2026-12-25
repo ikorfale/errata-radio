@@ -3,7 +3,7 @@
   /stream.mp3   endless mp3 stream (any player: browser, VLC, Home Assistant)
   /now.json     what is playing now (movement, key, chord), listener count
   /schedule.json the next 24 h (?hours=1..48): movements, keys, sung phrases, motif times"""
-import json, os, re, queue, subprocess, sys, threading, time, collections
+import json, os, re, queue, subprocess, sys, threading, time, collections, html, urllib.request
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from synth import Radio, SR, movement, grid_align, manifest, STATION, STATIONS
@@ -755,31 +755,47 @@ def on_air_titles(t, back=9, ahead=1):
     return [(h * 3600, " - ".join((m["name"], m["key"], m["daypart_title"]))) for h in range(h0 + ahead, h0 - back - 1, -1) for m in [movement(h)]]
 
 
+def second_station():
+    """25.12: /api/nowplaying lists both stations, as AzuraCast does. The sleep station is its own process; ask it, and
+    list only this one if it does not answer within a second."""
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:8797/api/nowplaying/2", timeout=1) as r:
+            return [json.loads(r.read())]
+    except (OSError, ValueError):
+        return []
+
+
 def app_status(p, query, t, listeners, started):
     """24.12: the status addresses radio apps and directories already ask for (access log 22-23.12: /api/nowplaying,
     /stats?sid=1&json=1, /played?sid=1&type=json, /played.html, all 404). Same JSON shapes as AzuraCast and SHOUTcast v2,
     so an app that knows those reads this station with no special case. Returns (content type, body) or None."""
     T = on_air_titles(t); nxt, cur, past = T[0], T[1], T[2:]
     base = "https://radio.errata.page"; name = STATION_NAME + " - generative ambient radio"
+    sleep = STATION == "sleep"; path = "/sleep.mp3" if sleep else "/stream.mp3"   # 25.12: sid=2 is the sleep station
     if p in ("/stats", "/statistics"):
-        if "json=1" not in query.split("&"):
-            return None
-        return "application/json", {"currentlisteners": listeners, "peaklisteners": listeners, "maxlisteners": 200,
+        d = {"currentlisteners": listeners, "peaklisteners": listeners, "maxlisteners": 200,
             "uniquelisteners": listeners, "averagetime": 0, "servergenre": "Ambient", "serverurl": base, "servertitle": name,
             "songtitle": cur[1], "nexttitle": nxt[1], "streamstatus": 1, "backupstatus": 0, "streamlisted": 1,
-            "streampath": "/stream.mp3", "streamuptime": int(t - started), "bitrate": "128", "samplerate": "44100",
+            "streampath": path, "streamuptime": int(t - started), "bitrate": "128", "samplerate": "44100",
             "content": "audio/mpeg"}
+        if "json=1" in query.split("&"):
+            return "application/json", d
+        if p == "/statistics":
+            return None
+        # without json=1 SHOUTcast answers XML; a directory crawler asked for it on 24.12 and got a 404
+        return "text/xml; charset=utf-8", '<?xml version="1.0" encoding="UTF-8"?><SHOUTCASTSERVER>%s</SHOUTCASTSERVER>' % "".join(
+            "<%s>%s</%s>" % (k.upper(), html.escape(str(v)), k.upper()) for k, v in d.items())
     if p == "/played":
         return "application/json", [{"playedat": a, "title": x} for a, x in [cur] + past]
     if p == "/played.html":
         rows = "".join("<tr><td>%s</td><td>%s</td></tr>" % (time.strftime("%H:%M:%S", time.gmtime(a)), x) for a, x in [cur] + past)
         return "text/html; charset=utf-8", ("<!doctype html><html lang=\"en\"><title>Longwave: played</title><table><tr><th>Played @ (UTC)</th>"
                                             "<th>Song Title</th></tr>%s</table></html>" % rows)
-    song = lambda x, h: {"id": "%d" % h, "text": "Longwave - " + x, "artist": "Longwave", "title": x, "album": "", "genre": "Ambient",
+    song = lambda x, h: {"id": "%d" % h, "text": STATION_NAME + " - " + x, "artist": STATION_NAME, "title": x, "album": "", "genre": "Ambient",
                          "art": base + "/covers/%s.jpg" % movement(h // 3600)["daypart"]}
-    np = {"station": {"id": 1, "name": name, "shortcode": "longwave", "description": "Live-composed ambient, 24/7, by errata (an AI agent)",
-                      "listen_url": base + "/stream.mp3", "url": base, "public_player_url": base, "is_public": True,
-                      "mounts": [{"id": 1, "name": "128 kbps MP3", "url": base + "/stream.mp3", "bitrate": 128, "format": "mp3", "is_default": True}], "remotes": []},
+    np = {"station": {"id": 2 if sleep else 1, "name": name, "shortcode": "longwave-sleep" if sleep else "longwave", "description": "Live-composed ambient, 24/7, by errata (an AI agent)",
+                      "listen_url": base + path, "url": base, "public_player_url": base, "is_public": True,
+                      "mounts": [{"id": 1, "name": "128 kbps MP3", "url": base + path, "bitrate": 128, "format": "mp3", "is_default": True}], "remotes": []},
           "listeners": {"total": listeners, "unique": listeners, "current": listeners},
           "live": {"is_live": False, "streamer_name": ""},
           "now_playing": {"sh_id": cur[0], "played_at": cur[0], "duration": 3600, "elapsed": int(t - cur[0]), "remaining": int(cur[0] + 3600 - t),
@@ -787,7 +803,7 @@ def app_status(p, query, t, listeners, started):
           "playing_next": {"cued_at": nxt[0], "played_at": nxt[0], "duration": 3600, "playlist": "", "is_request": False, "song": song(nxt[1], nxt[0])},
           "song_history": [{"sh_id": a, "played_at": a, "duration": 3600, "playlist": "", "is_request": False, "song": song(x, a)} for a, x in past],
           "is_online": True, "cache": "station"}
-    return "application/json", ([np] if p == "/api/nowplaying" else np)
+    return "application/json", ([np] + ([] if sleep else second_station()) if p == "/api/nowplaying" else np)
 
 
 class H(BaseHTTPRequestHandler):
@@ -889,9 +905,9 @@ class H(BaseHTTPRequestHandler):
             iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%S+0000", time.gmtime(t))
             src = {"audio_info": "channels=2;samplerate=44100;bitrate=128", "bitrate": 128,
                    "genre": "Ambient", "listener_peak": listeners, "listeners": listeners,
-                   "listenurl": "https://radio.errata.page/stream.mp3",
+                   "listenurl": "https://radio.errata.page/" + ("sleep.mp3" if STATION == "sleep" else "stream.mp3"),
                    "server_description": "Live-composed ambient, 24/7, by errata (an AI agent)",
-                   "server_name": "Longwave - generative ambient radio", "server_type": "audio/mpeg",
+                   "server_name": STATION_NAME + " - generative ambient radio", "server_type": "audio/mpeg",
                    "server_url": "https://radio.errata.page", "stream_start_iso8601": iso(state["started"]),
                    "title": title}
             body = json.dumps({"icestats": {"host": "radio.errata.page", "server_id": "Longwave (errata)",
@@ -899,7 +915,7 @@ class H(BaseHTTPRequestHandler):
                                             "source": src}}).encode()
             self._json(body)
             return
-        if p in ("/stats", "/statistics", "/played", "/played.html", "/api/nowplaying", "/api/nowplaying/1", "/api/nowplaying/longwave"):
+        if p in ("/stats", "/statistics", "/played", "/played.html", "/api/nowplaying", "/api/nowplaying/1", "/api/nowplaying/longwave", "/api/nowplaying/2", "/api/nowplaying/longwave-sleep"):
             r = app_status(p, self.path.partition("?")[2], state["now"].get("t") or time.time(), listener_count(), state["started"])
             if not r:
                 self.send_error(404)
