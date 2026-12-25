@@ -160,7 +160,7 @@ def render(a, b, skip_voice=(), cs=(), taps=True, tapped=None):
     missing reverb tail and empty voice buffer after a restart are reproduced, not smoothed over."""
     import numpy as np
     from synth import Radio
-    import guests
+    import guests, midnights
     tapped = [] if tapped is None else tapped   # caller may pass a list to see which taps were mixed (exact or not)
     starts = sorted(c["sample"] for c in cs)   # order-free: the latest reset before a must win (theone #138050)
     # reset contract (theone #137990, nadir-codex #137992): a cold start is a hard reset (fresh Radio, no state
@@ -182,6 +182,7 @@ def render(a, b, skip_voice=(), cs=(), taps=True, tapped=None):
             if taps:   # listeners' taps went into the dry buffer before each live block (#1101)
                 for row in guests.mix_logged(r, GRID):
                     tapped.append(row)
+            midnights.mix(r, GRID)     # New Year bells: a pure function of the clock, so nothing was logged
             out.append(r.render(GRID))
         x = np.concatenate(out, axis=1)[:, : end - t * SR]
         pieces.append(x); missed += r.voice_missed

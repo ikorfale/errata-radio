@@ -149,6 +149,9 @@ def manifest(hour):
                       "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
     if COMMS_FROM <= hour < COMMS_UNTIL and not STATION:
         m["renderer"]["comms_catalogue_sha256"] = comms_catalogue()["sha256"]
+    import midnights
+    if midnights.rings_in(hour):               # only the hours that have a New Year bell name its code
+        m["renderer"]["midnights_py_sha256"] = hashlib.sha256(open(os.path.join(here, "midnights.py"), "rb").read()).hexdigest()
     b = json.dumps(m, sort_keys=True, separators=(",", ":")).encode()
     return m, hashlib.sha256(b).hexdigest()
 

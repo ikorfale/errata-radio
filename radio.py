@@ -8,7 +8,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from synth import Radio, SR, movement, grid_align, manifest, STATION, STATIONS
 STATION_NAME = STATIONS[STATION]["title"] if STATION else "Longwave"
-import guests, ocean
+import guests, midnights, ocean
 
 PORT = int(os.environ.get("RADIO_PORT", "8795"))
 BLOCK = 2.0
@@ -73,7 +73,7 @@ def code_rev():
     """Digest of the code this process runs, so a restart can say whether the code changed across it (a deploy)."""
     import hashlib
     h = hashlib.sha256()
-    for f in ("radio.py", "synth.py", "voice.py", "ocean.py"):
+    for f in ("radio.py", "synth.py", "voice.py", "ocean.py", "midnights.py"):
         try:
             h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), "rb").read())
         except OSError:
@@ -497,10 +497,11 @@ def producer():
             guests.drain(r, BLOCK)           # listeners' taps go into the dry buffer before reverb
         except Exception as e:
             print("guests:", e, file=sys.stderr)
+        midnights.mix(r, BLOCK)              # New Year bells, 31 Dec 10:00 to 1 Jan 11:00 UTC; same call in replay.py
         x = r.render(BLOCK)
         # programme fields above are scheduled (derived from the sample clock r.t); these two are observed
         state["now"] = {**r.now, "rendered_at_utc": round(wall, 3), "render_lead_seconds": round(r.now["t"] - wall, 3),
-                          "replay_reference": "renderer_pcm"}
+                          "replay_reference": "renderer_pcm", "new_year": midnights.now(r.now["t"])}
         h = r.now.get("movement_started_utc", 0) // 3600
         if h and (h, r.now["render_revision"]) != state.get("archived"):
             archive(h, r.now["render_revision"], r.now["t"])

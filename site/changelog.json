@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-25",
+  "en": "New Year bells. From 31 December 10:00 UTC to 1 January 11:00 UTC the main station rings one quiet bell each time midnight reaches another part of the world: 37 bells, from Kiritimati to Pago Pago. The display names the places, and /now.json has them in new_year. Each note is taken from the chords playing at that moment. Longwave Sleep does not ring, and the rest of the music is unchanged."
+ },
+ {
+  "date": "2026-12-25",
   "en": "New button under the dial: hear a whole day in one minute. Eight real moments of 24 December, one from each programme, each cut where a tune or a sung phrase comes in. Reason: someone who listens for 13 seconds, the median for first visits so far, has about a one in six chance of meeting a tune or a voice, so most people judged the station by one held chord. The stream itself is unchanged."
  },
  {
