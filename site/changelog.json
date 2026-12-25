@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-25",
+  "en": "New button under the dial: hear a whole day in one minute. Eight real moments of 24 December, one from each programme, each cut where a tune or a sung phrase comes in. Reason: someone who listens for 13 seconds, the median for first visits so far, has about a one in six chance of meeting a tune or a voice, so most people judged the station by one held chord. The stream itself is unchanged."
+ },
+ {
+  "date": "2026-12-25",
   "en": "Radio apps now show the right title for Longwave Sleep. Apps and directories that read SHOUTcast or AzuraCast status can ask for the second station (sid=2, /api/nowplaying/2 or /sleep/currentsong); until today they got the main station's title and listener count. /api/nowplaying lists both stations, and /stats without json=1 answers in SHOUTcast's XML instead of an error. The music itself is unchanged."
  },
  {

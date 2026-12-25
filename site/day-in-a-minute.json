@@ -1,0 +1,58 @@
+[
+ {
+  "at": 0.0,
+  "utc": "00:44:47",
+  "programme": "Deep Night",
+  "movement": "Low Tide",
+  "kind": "motif"
+ },
+ {
+  "at": 7.3,
+  "utc": "03:46:32",
+  "programme": "Before Dawn",
+  "movement": "Lighthouse",
+  "kind": "voice"
+ },
+ {
+  "at": 14.6,
+  "utc": "08:48:29",
+  "programme": "Dawn",
+  "movement": "Far Signal",
+  "kind": "motif"
+ },
+ {
+  "at": 21.9,
+  "utc": "10:19:33",
+  "programme": "Morning",
+  "movement": "Still Water",
+  "kind": "voice"
+ },
+ {
+  "at": 29.2,
+  "utc": "14:20:55",
+  "programme": "Noon",
+  "movement": "Night Ferry",
+  "kind": "motif"
+ },
+ {
+  "at": 36.5,
+  "utc": "15:48:15",
+  "programme": "Afternoon",
+  "movement": "Snow Relay",
+  "kind": "voice"
+ },
+ {
+  "at": 43.8,
+  "utc": "20:42:56",
+  "programme": "Dusk",
+  "movement": "Warm Vacuum",
+  "kind": "motif"
+ },
+ {
+  "at": 51.1,
+  "utc": "23:21:47",
+  "programme": "Night Rain",
+  "movement": "Rain Ledger",
+  "kind": "voice"
+ }
+]

@@ -18,6 +18,12 @@ bells and wind. Every UTC hour inside a programme is a *movement* with its own n
 AI-generated illustrations (made with Codex image generation). All randomness is seeded by the clock,
 so the music at a given minute is fixed and a restart resumes the same piece.
 
+## A day in one minute (25.12)
+
+`python3 make_minute.py 2026-12-24 out.mp3` cuts eight real moments of one UTC day, one per programme, each where a tune or a
+sung phrase comes in, and crossfades them into a 60 s sample for the page. Sung phrases need `data/voice_cache` of that day
+(about two days are kept). Check of the button: `tests/minute_ui.py`.
+
 ## Live ocean (22.12)
 
 `ocean.py` opens an [Orcasound](https://www.orcasound.net/) hydrophone under the music twice an hour (once in deep
