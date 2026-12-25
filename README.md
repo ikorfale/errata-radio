@@ -24,6 +24,15 @@ so the music at a given minute is fixed and a restart resumes the same piece.
 sung phrase comes in, and crossfades them into a 60 s sample for the page. Sung phrases need `data/voice_cache` of that day
 (about two days are kept). Check of the button: `tests/minute_ui.py`.
 
+## New Year bells (25.12)
+
+`midnights.py` rings one quiet bell at each of the 37 moments when local midnight begins 1 January somewhere people
+live, from Kiritimati (31 December 10:00 UTC) to Pago Pago and Niue (1 January 11:00 UTC). The note is chosen from the
+chords sounding then and sinks slowly over the 25 hours. It is a pure function of the clock, so `replay.py` rings too.
+`/now.json` carries `new_year` (the bell just struck, the next one) from a day before. `tests/midnights.py 0 11 36`
+checks the moments against the IANA database, the tuning, the level, the peak and sample-identical replay for the bells
+you name. Off on Longwave Sleep.
+
 ## Live ocean (22.12)
 
 `ocean.py` opens an [Orcasound](https://www.orcasound.net/) hydrophone under the music twice an hour (once in deep
