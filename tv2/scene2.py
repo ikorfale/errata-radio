@@ -350,6 +350,7 @@ def main():
     pace = Pace()
     sys.stdout.buffer.write(data)
     n = 1
+    drawn, mark, mark_n = 0, time.monotonic(), 0
     while not SECONDS or n < SECONDS * FPS:
         if pace.draw(n):
             j = pace.jump(n)
@@ -357,6 +358,11 @@ def main():
                 wall += j
                 scene.skip(j)
             data = scene.render(wall + n / FPS)
+            drawn += 1
+        if n - mark_n >= 60 * FPS:   # read by tools/yt_watch.py: drawn frames are what a viewer sees, "speed" hides repeats
+            dt = time.monotonic() - mark
+            print(f"scene: drawn {drawn / dt:.1f} fps, late {pace.late(n):.1f} s, owed {pace.lost:.0f} s", file=sys.stderr, flush=True)
+            drawn, mark, mark_n = 0, time.monotonic(), n
         wait = -pace.late(n)
         if wait > 0:
             time.sleep(wait)
