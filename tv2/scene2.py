@@ -219,6 +219,13 @@ class Scene:
         self.lib.sky(buf, floats(params))
         return params
 
+    def skip(self, seconds):
+        """The scene clock moved on: new sky keyframes on the next render, waves continue where they were."""
+        if self.start is not None:
+            self.next.result()
+            self.keytime = None
+            self.start += seconds
+
     def render(self, wall):
         stamp = wall + SHIFT
         now = self.radio.now
@@ -231,6 +238,11 @@ class Scene:
         if self.start is None:
             self.rain = float(raining)
             self.start = self.keytime = stamp
+            self.a = self.forecast(stamp, self.sky[0])
+            self.b = self.forecast(stamp + INTERVAL, self.sky[1])
+            self.next = self.pool.submit(self.forecast, stamp + 2 * INTERVAL, self.sky[2])
+        if self.keytime is None:
+            self.keytime = stamp
             self.a = self.forecast(stamp, self.sky[0])
             self.b = self.forecast(stamp + INTERVAL, self.sky[1])
             self.next = self.pool.submit(self.forecast, stamp + 2 * INTERVAL, self.sky[2])
@@ -266,11 +278,12 @@ class Scene:
             ct.c_double(t),
             floats([f, alt, mx, moon, music, angle, self.rain, sx]),
         )
+        real = time.time()   # a visitor's note is timed by the real clock, not by a scene that may be late
         taps = [
             v
             for at, x, y in self.radio.notes.copy()
-            if 0 <= wall - at <= 7
-            for v in (wall - at, x, y)
+            if 0 <= real - at <= 7
+            for v in (real - at, x, y)
         ]
         dawn = smooth(-7, 2, alt) * smooth(35, 18, alt) if stamp % 86400 < 43200 else 0
         self.lib.events(
@@ -293,25 +306,58 @@ class Scene:
         return image.tobytes()
 
 
+class Pace:
+    """Keeps the frame clock at real time on a busy server. Frame n is due at start + n / FPS.
+
+    22.12: more than two frames late -> every other frame is a repeat (12 fps); before that the stream ran at 0.6-0.9x for hours.
+    26.12: with two cores left even 12 fps was too much (0.75x at 22:13 UTC), and the lost time stayed owed for ever: ffmpeg is
+    held to 1.0x by the audio, so nothing could catch up. The scene sat 19 minutes behind, drew half its frames on an idle
+    server and showed no visitor's note, because a note's time was still "ahead". So: more than a second late -> up to three
+    repeats in a row (6 fps); more than LIMIT late -> the lost time is written off and handed to the scene as a jump."""
+    LIMIT = 5.0
+
+    def __init__(self, clock=time.monotonic):
+        self.clock, self.start, self.run, self.lost = clock, clock(), 0, 0.0
+
+    def late(self, n):
+        return self.clock() - self.start - n / FPS
+
+    def draw(self, n):
+        """True: draw frame n. False: send the last frame again."""
+        late = self.late(n)
+        if late > self.LIMIT:
+            self.start += late
+            self.lost += late
+            late = 0
+        allowed = 3 if late > 1 else 1 if late > 2 / FPS else 0
+        self.run = self.run + 1 if self.run < allowed else 0
+        return self.run == 0
+
+    def jump(self, n):
+        """Seconds the scene should skip now: only when over a minute is owed and there is time to redraw the sky."""
+        if self.lost < 60 or self.late(n) > 2 / FPS:
+            return 0
+        j, self.lost = self.lost, 0.0
+        return j
+
+
 def main():
     radio = Radio()
     radio.start()
     scene = Scene(radio)
     wall = time.time()
-    n = 0
-    repeated = True
+    data = scene.render(wall)
+    pace = Pace()
+    sys.stdout.buffer.write(data)
+    n = 1
     while not SECONDS or n < SECONDS * FPS:
-        # More than two frames late: send the last frame again instead of drawing a new one. Without this a busy
-        # server made the live stream run at 0.6-0.9x for hours (22.12). Never two repeats in a row, so motion stays
-        # at 12 fps or better and the sky keyframes keep up; scene time follows n, so nothing slows down.
-        if not repeated and time.monotonic() - start - n / FPS > 2 / FPS:
-            repeated = True
-        else:
+        if pace.draw(n):
+            j = pace.jump(n)
+            if j:
+                wall += j
+                scene.skip(j)
             data = scene.render(wall + n / FPS)
-            repeated = False
-        if n == 0:
-            start = time.monotonic()
-        wait = start + n / FPS - time.monotonic()
+        wait = -pace.late(n)
         if wait > 0:
             time.sleep(wait)
         sys.stdout.buffer.write(data)

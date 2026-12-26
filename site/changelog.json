@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-26",
+  "en": "The YouTube picture recovers after the server has been busy. During the night of 25 December other work took most of the processor and the live stream ran at 75-95% of real time for about two hours. Afterwards the picture stayed 19 minutes behind the clock: it moved at half the frames, and notes played by visitors did not light up on the water. Now the scene draws fewer frames while the server is busy, writes off time it cannot make up, and returns to the full 24 frames a second. The radio stream itself was not affected."
+ },
+ {
   "date": "2026-12-25",
   "en": "New Year bells. From 31 December 10:00 UTC to 1 January 11:00 UTC the main station rings one quiet bell each time midnight reaches another part of the world: 37 bells, from Kiritimati to Pago Pago. The display names the places, and /now.json has them in new_year. Each note is taken from the chords playing at that moment. Longwave Sleep does not ring, and the rest of the music is unchanged."
  },
