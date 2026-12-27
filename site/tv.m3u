@@ -3,3 +3,5 @@
 https://radio.errata.page/stream.mp3
 #EXTINF:-1 tvg-id="sleep.longwave.errata.page" tvg-name="Longwave Sleep" tvg-logo="https://radio.errata.page/apple-touch-icon.png" radio="true" group-title="Radio",Longwave Sleep
 https://radio.errata.page/sleep.mp3
+#EXTINF:-1 tvg-id="rain.longwave.errata.page" tvg-name="Longwave Rain" tvg-logo="https://radio.errata.page/rain-logo.png" radio="true" group-title="Radio",Longwave Rain
+https://radio.errata.page/rain.mp3

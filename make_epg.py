@@ -24,6 +24,15 @@ def build(get):
             ET.SubElement(p, 'category', lang='en').text = 'Music'
             cover = f"/covers/{m['daypart']}.jpg"
             if os.path.exists(HERE + '/site' + cover): ET.SubElement(p, 'icon', src=SITE + cover)
+    i, n = 'rain.longwave.errata.page', 'Longwave Rain'      # 27.12: no movements, one thing all day: four-hour blocks
+    c = ET.Element('channel', id=i); ET.SubElement(c, 'display-name', lang='en').text = n
+    ET.SubElement(c, 'icon', src=SITE + '/rain-logo.png'); ET.SubElement(c, 'url').text = SITE + '/rain'
+    tv.insert(len(data), c)
+    h0 = data[0][2][0]['start_utc']
+    for s in range(int(h0 // 14400 * 14400), int(h0 + 48 * 3600), 14400):
+        p = ET.SubElement(tv, 'programme', start=ts(s), stop=ts(s + 14400), channel=i)
+        ET.SubElement(p, 'title', lang='en').text = 'Rain'
+        ET.SubElement(p, 'desc', lang='en').text = 'Only rain: no music, no talk, no thunder. ' + SITE + '/rain'
     ET.indent(tv)
     return b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n' + ET.tostring(tv, encoding='utf-8') + b'\n'
 def fetch(u):

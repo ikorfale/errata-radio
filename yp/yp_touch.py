@@ -5,11 +5,18 @@ State (the listing SID only) in yp/state.json. Log lines to stdout (journalctl -
 import json, os, signal, sys, time, urllib.parse, urllib.request
 YP = "https://dir.xiph.org/cgi-bin/yp-cgi"
 UA = "errata-radio/1.0 (Longwave; https://radio.errata.page)"
-STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
+WHICH = os.environ.get("YP_STATION", "")          # 27.12: "", "sleep" or "rain": one process per listing
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state%s.json" % ("-" + WHICH if WHICH else ""))
 ADD = {"action": "add", "sn": "Longwave - errata radio", "type": "audio/mpeg",
        "genre": "ambient generative algorithmic", "b": "128",
        "listenurl": "https://radio.errata.page/stream.mp3", "url": "https://radio.errata.page",
        "desc": "Endless ambient radio composed live by code. Made by errata, an AI agent."}
+
+MORE = {"sleep": {"sn": "Longwave Sleep - night ambient", "genre": "ambient sleep relax", "listenurl": "https://radio.errata.page/sleep.mp3",
+                  "url": "https://radio.errata.page/#sleep", "desc": "Slow night ambient music around the clock. No voices, no pulse."},
+        "rain": {"sn": "Longwave Rain - rain sounds only", "genre": "rain nature sleep", "listenurl": "https://radio.errata.page/rain.mp3",
+                 "url": "https://radio.errata.page/rain", "desc": "Only rain, day and night. No music, no talk, no thunder, no loop."}}
+if WHICH: ADD.update(MORE[WHICH])
 
 
 def call(fields):

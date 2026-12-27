@@ -1,0 +1,13 @@
+[Unit]
+Description=Longwave %i listing in the Icecast directory (YP touch)
+After=network-online.target
+
+[Service]
+Environment=YP_STATION=%i
+ExecStart=/usr/bin/python3 %h/errata-radio/yp/yp_touch.py
+Restart=always
+RestartSec=60
+MemoryMax=64M
+
+[Install]
+WantedBy=default.target

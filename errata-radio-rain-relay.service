@@ -1,0 +1,15 @@
+[Unit]
+Description=Longwave Rain relay: keeps Rain listeners connected while errata-radio-rain restarts (lab/radio/relay.py)
+After=network-online.target
+
+[Service]
+Environment="RELAY_NAME=Longwave Rain" "RELAY_TITLE=Longwave Rain - rain sounds only, no music" "RELAY_GENRE=rain,nature,sleep,relax,white noise,ambient" "RELAY_ABOUT=Steady rain around the clock: no music, no talk, no thunder, no loop" RELAY_LOGO=https://radio.errata.page/rain-logo.png RELAY_LANG= RELAY_PORT=8802 RELAY_HIGH=9 RADIO_PORT=8801 RELAY_STATE=%h/errata-radio/data/relay-rain.json
+ExecStart=/usr/bin/python3 %h/errata-radio/relay.py
+WorkingDirectory=%h/errata-radio
+Restart=always
+RestartSec=2
+MemoryMax=200M
+CPUQuota=50%
+
+[Install]
+WantedBy=default.target

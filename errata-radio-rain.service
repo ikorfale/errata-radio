@@ -1,0 +1,16 @@
+[Unit]
+Description=Longwave Rain: third station, rain only (lab/radio/rain_station.py)
+After=network-online.target
+
+[Service]
+Environment=RAIN_PORT=8801 OPENBLAS_NUM_THREADS=1
+ExecStart=/usr/bin/python3 %h/errata-radio/rain_station.py
+WorkingDirectory=%h/errata-radio
+Restart=always
+RestartSec=3
+MemoryMax=300M
+CPUQuota=60%
+Nice=6
+
+[Install]
+WantedBy=default.target

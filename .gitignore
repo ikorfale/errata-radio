@@ -5,3 +5,5 @@ voice_cache/
 data/
 yp/state.json
 site/epg.xml
+yp/state-*.json
+manifests-sleep/
