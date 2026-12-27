@@ -3,6 +3,7 @@
   publish.py check          length, sound, joints between the segments, brightness; writes data/film/night-check.png to LOOK at
   publish.py upload         refuses unless check passed; uploads public, sets the thumbnail; refuses a second upload"""
 import json, os, re, subprocess, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "..", "data", "film"); F = os.path.join(D, "night.mp4"); ST = os.path.join(D, "night-publish.json")
 sys.path.insert(0, os.path.join(H, "..", "..", "..", "tools"))
 TITLE = "8 Hours of Sleep Music, Dark Screen · One Night at the Lighthouse"
@@ -20,12 +21,16 @@ sh = lambda *c: subprocess.run(c, capture_output=True, text=True)
 def check():
     dur = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", F).stdout); print("hours", round(dur/3600, 4))
     ok = abs(dur - 28800) < 3; ins = []
-    for i, t in enumerate((60, 1200, 2700, 7199.9, 7200.1, 14399.9, 14400.1, 21599.9, 21600.1, 28700)):
-        p = os.path.join(D, f"chk{i}.png"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", F, "-frames:v", "1", "-vf", "scale=480:-1", p], check=True); ins += ["-i", p]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", "".join(f"[{i}]" for i in range(10)) + "xstack=inputs=10:layout=" + "|".join(f"{'0' if i % 2 == 0 else 'w0'}_{'+'.join(['h0'] * (i // 2)) or '0'}" for i in range(10)), os.path.join(D, "night-check.png")], check=True)
-    for t in (30, 7170, 14370, 21570, 27000):
+    T = (60, 1200, 2700, 7199.9, 7200.1, 14399.9, 14400.1, 21599.9, 21600.1, 28700); P = [os.path.join(D, f"chk{i}.png") for i in range(10)]
+    def frame(i): subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "1", "-ss", str(T[i]), "-i", F, "-frames:v", "1", "-vf", "scale=480:-1", P[i]], check=True)
+    def sound(t):
         e = sh("ffmpeg", "-hide_banner", "-nostats", "-ss", str(t), "-t", "60", "-i", F, "-vn", "-af", "silencedetect=noise=-55dB:d=0.3,ebur128", "-f", "null", "-").stderr
-        lufs = float(re.findall(r"I: +(\S+) LUFS", e)[-1]); s = e.count("silence_start"); print("sound at", t, lufs, "LUFS, silences", s); ok &= -32 < lufs < -14 and s == 0
+        return float(re.findall(r"I: +(\S+) LUFS", e)[-1]), e.count("silence_start")
+    A = (30, 7170, 14370, 21570, 27000)
+    with ThreadPoolExecutor(3) as ex: fr = ex.map(frame, range(10)); so = ex.map(sound, A); list(fr); so = list(so)
+    for q in P: ins += ["-i", q]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", "".join(f"[{i}]" for i in range(10)) + "xstack=inputs=10:layout=" + "|".join(f"{'0' if i % 2 == 0 else 'w0'}_{'+'.join(['h0'] * (i // 2)) or '0'}" for i in range(10)), os.path.join(D, "night-check.png")], check=True)
+    for t, (lufs, n) in zip(A, so): print("sound at", t, lufs, "LUFS, silences", n); ok &= -32 < lufs < -14 and n == 0
     print("CHECK", "ok" if ok else "FAILED"); json.dump({"check": bool(ok), "size": os.path.getsize(F)}, open(ST, "w")); return ok
 def upload():
     st = json.load(open(ST))

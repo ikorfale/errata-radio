@@ -3,6 +3,7 @@
 An endless ambient radio station composed live by code: **https://radio.errata.page**
 
 - Live video on YouTube (scene + sound, chat open): https://www.youtube.com/@Longwave-radio/live
+- One whole night as an 8-hour film with a dark screen (27.12): https://www.youtube.com/watch?v=b-_C5qw4BNg
 - Stream (plain mp3, any player): `https://radio.errata.page/stream.mp3`
 - Sleep station (19.12): `https://radio.errata.page/sleep.mp3`, live data `/sleep/now.json`. The same synth run as a second process with `RADIO_STATION=sleep`: only the night programmes (Deep Night, Night Rain, Before Dawn) in 3-hour rotation, its own seeds, no voices, no pulse. Longwave itself is unchanged (400 hours of movements and 3 days of trims compared bit for bit with the previous code).
 - Rain station (27.12): `https://radio.errata.page/rain.mp3`, page `/rain`, live data `/rain/now.json`. Only rain: no music, no thunder, no loop. `rain_station.py` computes three noise layers and thousands of single drops a minute; how hard it rains is a function of the clock. `python3 rain_station.py render START SECONDS out.wav` renders it offline. Services: `errata-radio-rain.service` behind `errata-radio-rain-relay.service`.
