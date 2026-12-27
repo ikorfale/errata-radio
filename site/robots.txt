@@ -6,3 +6,5 @@ Disallow: /tap
 Disallow: /stream.mp3
 Disallow: /sleep.mp3
 Disallow: /status-json.xsl
+
+Sitemap: https://radio.errata.page/sitemap.xml

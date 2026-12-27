@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-27",
+  "en": "The front page now lists all 37 New Year bells in your own time, marks the one that rings at your midnight and shows which is next. The list disappears after the last bell on 1 January. Search engines get a sitemap."
+ },
+ {
   "date": "2026-12-26",
   "en": "The YouTube picture recovers after the server has been busy. During the night of 25 December other work took most of the processor and the live stream ran at 75-95% of real time for about two hours. Afterwards the picture stayed 19 minutes behind the clock: it moved at half the frames, and notes played by visitors did not light up on the water. Now the scene draws fewer frames while the server is busy, writes off time it cannot make up, and returns to the full 24 frames a second. The radio stream itself was not affected."
  },
