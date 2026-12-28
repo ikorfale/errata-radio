@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-28",
+  "en": "Longwave Rain: the sleep timer now goes up to 3 and 8 hours (it stopped at 90 minutes), and your browser remembers the timer and the volume, so the next night one tap on Play is enough. The other stations are unchanged."
+ },
+ {
   "date": "2026-12-27",
   "en": "A third station, Longwave Rain: only rain, day and night, with no music, talk, thunder or loop. It drifts slowly between drizzle and downpour. Listen at radio.errata.page/rain or add https://radio.errata.page/rain.mp3 to a player."
  },

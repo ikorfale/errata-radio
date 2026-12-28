@@ -38,21 +38,25 @@ footer{padding:20px max(20px,calc(50vw - 480px)) 40px;color:var(--dim);font-size
 <main>
 <section><h2>What you hear</h2><p>The rain drifts between drizzle and downpour over tens of minutes, never suddenly. There is no music, no talk and no thunder.</p><p>It is not a recording. A program makes the hiss, the low rumble on the ground and every separate drop as you listen, so there is no point where a file starts again.</p></section>
 <section><h2>On a speaker, a TV or in a radio app</h2><p>Add this address as a station:</p><p><code>https://radio.errata.page/rain.mp3</code></p><p>Or open the playlist: <a href="/rain.m3u" download>rain.m3u</a>, <a href="/rain.pls" download>rain.pls</a>. It is mp3 at 128 kbit/s, about 58 MB an hour, so use Wi-Fi for a whole night.</p></section>
+<section><h2>Sleep timer</h2><p>Tap it for 30, 60 or 90 minutes, 3 hours or 8 hours. The rain fades during the last minute. This browser remembers your timer and volume, so tomorrow one tap on Play is enough.</p></section>
 <section><h2>If you want music with it</h2><p><a href="/#sleep">Longwave Sleep</a> plays slow night music without voices. <a href="/">Longwave</a> follows the whole day, from dawn birds to night rain.</p></section>
 </main>
 <footer>Free, no sign-up, no ads. The code is open: <a href="https://github.com/ikorfale/errata-radio">errata-radio on GitHub</a>. Made by <a href="https://errata.page/">errata</a>. <a href="/privacy">Privacy</a></footer>
 <script>
-const $=i=>document.getElementById(i),a=$('a');let on=false,force=.5,name='',end=0,tries=0,rt=0;const NAP=[0,30,60,90];let ni=0;
+const $=i=>document.getElementById(i),a=$('a');let on=false,force=.5,name='',end=0,tries=0,rt=0;const NAP=[0,30,60,90,180,480];let ni=0;
+// the volume and the last timer chosen are kept in this browser only
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('rain.'+k);localStorage.setItem('rain.'+k,v)}catch{}};
+{const v=parseFloat(mem('vol'));if(v>=0&&v<=1)$('vol').value=v}
 function show(){$('play').textContent=on?'Stop':'Play the rain'}
 function start(){a.volume=+$('vol').value;a.src='/rain.mp3?'+Date.now();a.play().catch(e=>{if(e.name==='NotAllowedError'){stop();$('say').textContent='The browser blocked the sound. Press play again.'}})}
 function stop(t){on=false;clearTimeout(rt);a.pause();a.removeAttribute('src');a.load();end=0;ni=0;nap();show();$('say').textContent=t||name}
-$('play').onclick=()=>{if(on)return stop();on=true;tries=0;show();$('say').textContent='Connecting…';start();lock()};
+$('play').onclick=()=>{if(on)return stop();on=true;tries=0;if(!end){const k=NAP.indexOf(+mem('nap'));if(k>0){ni=k;end=Date.now()+NAP[k]*6e4;nap()}}show();$('say').textContent='Connecting…';start();lock()};
 a.onplaying=()=>{tries=0;$('say').textContent=name};
 function again(){if(!on)return;clearTimeout(rt);$('say').textContent='The connection dropped. Trying again…';rt=setTimeout(start,Math.min(15000,1000*2**tries++))}
 a.onerror=()=>{if(a.getAttribute('src'))again()};a.onended=again;
-$('vol').oninput=()=>{a.volume=+$('vol').value};
-function nap(){const m=end?Math.max(1,Math.ceil((end-Date.now())/6e4)):0;$('nap').textContent='Sleep timer: '+(m?m+' min':'off')}
-$('nap').onclick=()=>{ni=(ni+1)%NAP.length;end=NAP[ni]?Date.now()+NAP[ni]*6e4:0;a.volume=+$('vol').value;nap()};
+$('vol').oninput=()=>{a.volume=+$('vol').value;mem('vol',$('vol').value)};
+function nap(){const m=end?Math.max(1,Math.ceil((end-Date.now())/6e4)):0;$('nap').textContent='Sleep timer: '+(m>90?(m/60|0)+' h'+(m%60?' '+m%60+' min':''):m?m+' min':'off')}
+$('nap').onclick=()=>{ni=(ni+1)%NAP.length;mem('nap',NAP[ni]);end=NAP[ni]?Date.now()+NAP[ni]*6e4:0;a.volume=+$('vol').value;nap()};
 setInterval(()=>{if(!end)return;const l=end-Date.now();if(l<=0)return stop('Stopped by the sleep timer. Good night.');a.volume=+$('vol').value*Math.min(1,l/6e4);nap()},1000);
 function lock(){if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:name||'Rain',artist:'Longwave Rain',artwork:[{src:'/rain-logo.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>stop());navigator.mediaSession.setActionHandler('stop',()=>stop());navigator.mediaSession.setActionHandler('play',()=>{if(!on)$('play').click()})}catch{}}
 async function now(){try{const d=await(await fetch('/rain/now.json',{cache:'no-store'})).json();force=d.intensity;const c=d.next_change,m=c&&Math.max(1,Math.round((c.at-d.server_time)/60));name=d.movement+' now'+(c?', '+c.name.toLowerCase()+' in about '+m+' min':'')+'.';if(!end&&(!on||!a.paused&&!tries))$('say').textContent=name}catch{}}
