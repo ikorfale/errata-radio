@@ -19,6 +19,8 @@ UA = "longwave-relay/1"
 FRAME_S = 1152 / 44100
 LOW, HIGH = float(os.environ.get("RELAY_LOW", "1.0")), float(os.environ.get("RELAY_HIGH", "4.5"))
 MAX_CLIENTS = 200
+# 28.12: 49 of 49 connections were 32-76 h old: directory checkers whose hang-up never reached us. A player reconnects by itself.
+MAX_SESSION = float(os.environ.get("RELAY_MAX_SESSION", 12 * 3600))
 
 BR = {1: 32, 2: 40, 3: 48, 4: 56, 5: 64, 6: 80, 7: 96, 8: 112, 9: 128, 10: 160, 11: 192, 12: 224, 13: 256, 14: 320}
 SRS = {0: 44100, 1: 48000, 2: 32000}
@@ -240,7 +242,8 @@ class H(BaseHTTPRequestHandler):
         try:
             self._head(200)
             self.wfile.write(b"".join(list(recent)))
-            while True:
+            end = time.monotonic() + MAX_SESSION
+            while time.monotonic() < end:
                 f = q.get(timeout=30)
                 self.wfile.write(f)
         except Exception:
