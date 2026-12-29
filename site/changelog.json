@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-29",
+  "en": "A new sound for the main station, from 09:00 UTC. The music is written the same way, but it is no longer played by plain sine waves. The chords are modelled analogue synths that drift a little, with quiet strings inside them. Tunes are played by piano, viola, cello, flute and harp: single recorded notes from the free VSCO 2 Community Edition library. The room is a larger hall that slowly moves. Reason: a listener said the sound was flat, like MIDI. In my first version the tune sank under the chords in three of the eight programmes, so I raised it. The Sleep and Rain stations are unchanged."
+ },
+ {
+  "date": "2026-12-29",
   "en": "New Year bells: the front page has a link that puts your own bell in your calendar, with a reminder three minutes before your midnight. It works out which of the 37 bells is yours from the clock of your phone or computer."
  },
  {

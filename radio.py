@@ -73,7 +73,7 @@ def code_rev():
     """Digest of the code this process runs, so a restart can say whether the code changed across it (a deploy)."""
     import hashlib
     h = hashlib.sha256()
-    for f in ("radio.py", "synth.py", "voice.py", "ocean.py", "midnights.py"):
+    for f in ("radio.py", "synth.py", "voice.py", "ocean.py", "midnights.py", "warm.py", "warm.c"):
         try:
             h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), "rb").read())
         except OSError:
@@ -602,16 +602,27 @@ def _rev_tree(t):
         ws, wv = want["synth_py_sha256"], want["voice_py_sha256"]
     except (OSError, ValueError, KeyError, IndexError):
         return None
+
+    def warm_of(read):         # warm.digest() of that commit
+        try:
+            bank = json.load(open(os.path.join(here, "data", "warm", "bank.json")))["sha256"]
+            return hashlib.sha256(read("warm.py") + read("warm.c") + bank.encode()).hexdigest()
+        except (OSError, ValueError, KeyError):
+            return None
     git = lambda *a: subprocess.run(["git", "-C", here] + list(a), capture_output=True, timeout=30)
-    for c in git("log", "--format=%H", "--", "synth.py", "voice.py").stdout.decode().split():
+    for c in git("log", "--format=%H", "--", "synth.py", "voice.py", "warm.py", "warm.c").stdout.decode().split():
         tree = os.path.join(here, "data", "rev", c[:12])
         if os.path.exists(os.path.join(tree, "replay.py")):
+            if want.get("warm_sha256") not in (None, warm_of(lambda f: open(os.path.join(tree, f), "rb").read())):
+                continue
             if (hashlib.sha256(open(os.path.join(tree, "synth.py"), "rb").read()).hexdigest() == ws and
                     hashlib.sha256(open(os.path.join(tree, "voice.py"), "rb").read()).hexdigest() == wv):
                 return tree
             continue
         a, b = git("show", c + ":synth.py"), git("show", c + ":voice.py")
         if hashlib.sha256(a.stdout).hexdigest() != ws or hashlib.sha256(b.stdout).hexdigest() != wv:
+            continue
+        if want.get("warm_sha256") not in (None, warm_of(lambda f: git("show", c + ":" + f).stdout)):
             continue
         if git("worktree", "add", "--detach", tree, c).returncode != 0:
             return None

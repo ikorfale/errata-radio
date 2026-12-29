@@ -149,6 +149,9 @@ def manifest(hour):
                       "numpy": np.__version__, "scipy": scipy.__version__, "sample_rate": SR}}
     if COMMS_FROM <= hour < COMMS_UNTIL and not STATION:
         m["renderer"]["comms_catalogue_sha256"] = comms_catalogue()["sha256"]
+    if warm_hour(hour):
+        import warm
+        m["renderer"]["warm_sha256"] = warm.digest()
     import midnights
     if midnights.rings_in(hour):               # only the hours that have a New Year bell name its code
         m["renderer"]["midnights_py_sha256"] = hashlib.sha256(open(os.path.join(here, "midnights.py"), "rb").read()).hexdigest()
@@ -180,6 +183,27 @@ def walk_root(hour, scale):
 # in Deep Night at full moon, less of both near new moon. Day programmes are untouched. No random draws are added,
 # so every other parameter of the hour stays as it was. Hours before SKY_FROM are unchanged.
 SKY_FROM = 499359                               # 2026-12-19 15:00 UTC
+# Warm sound (29.12): from hour WARM_FROM (29 December 2026, 09:00 UTC) Longwave plays the same score on modelled analogue voices and recorded
+# instruments (warm.py). Earlier hours, and the Sleep station, keep the sine partials, so their replays hold.
+WARM_FROM = int(os.environ.get("RADIO_WARM_FROM", 499593))
+# level of each programme before the follower, matched to the old sound's (tests/warm_levels.py)
+WARM_TRIM_DB = {"deep-night": -1.4, "before-dawn": 0.6, "dawn": 2.4, "morning": 5.0, "noon": 3.8, "afternoon": 0.2,
+                "dusk": 1.6, "night": -1.0}
+
+
+WARM_BANK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "warm", "bank.json")
+
+
+def warm_hour(hour):
+    return hour >= WARM_FROM and not STATION and os.path.exists(WARM_BANK)     # no recordings here: the old sound
+
+
+def warm_gain(t, hour):
+    """the programme's trim, reached over the first minute from the one before (0 dB for the old sound)"""
+    a, b = (WARM_TRIM_DB[DAYPARTS[int(station_dp(h))]["id"]] if warm_hour(h) else 0.0 for h in (hour - 1, hour))
+    return 10 ** ((a + (b - a) * np.clip((t - hour * 3600) / 60, 0, 1)) / 20)
+
+
 NIGHT_DP = ("deep-night", "before-dawn", "dusk", "night")
 MOON_SHIMMER = 0.03
 MOON_RANK = 0.45
@@ -316,6 +340,10 @@ def pluck_line(notes, mv, arc, activity, r):
             m = pool[offset + step] + 12
             accent = 1 if k == 0 else 0.82 if k == 4 else 0.62
             tone = mv["pluck_tone"] * (1 + light * (0.45 + 0.6 * arc))
+            if warm_hour(mv["hour"]):
+                import warm
+                yield at, warm.figure(mv["daypart"], m, r) * 0.13 * accent
+                continue
             yield at, pluck(midi_hz(m), int(2.2 * SR), r, tone) * 0.065 * accent
 
 
@@ -755,6 +783,25 @@ class Radio:
         self.cslots, self.comms_events = {}, []
         self.dry = np.zeros((2, SR * 90))   # comms: mostly past the reverb, so the words stay clear
         self.dry_used = 0
+        self.hall = self.prefetch = None
+
+    def _warm_args(self, hour, i):
+        """everything warm.pad needs to know about a slot, or None"""
+        mv = movement(hour)
+        L, last = mv["slot"], _last_pad(mv["slot"])
+        if i > last:
+            hour, i = hour + 1, 0
+            mv = movement(hour)
+            L, last = mv["slot"], _last_pad(mv["slot"])
+        if not warm_hour(hour):
+            return None
+        hold = 3600 - i * L if i == last else L
+        release = OVERLAP * (movement(hour + 1)["slot"] if i == last else L)
+        _, notes, bass_deg, _ = harmony(mv, i)
+        bass = 36 + (mv["root"] + SCALES[mv["scale"]][bass_deg]) % 12
+        n = int(hold * BED_SR) + int(release * BED_SR)
+        light = DAYLIGHT.get(mv["daypart"], 0.0)
+        return (hour, i), tuple(notes), bass, L, 2 * n, mv["bright"], bloom(mv, i), light, 1.0
 
     def _ir(self, secs):
         key = secs
@@ -832,12 +879,24 @@ class Radio:
                 n = len(e)
                 tt = np.arange(n) / BED_SR
                 sig = np.zeros((2, n))
-                for m in notes:
+                hot = warm_hour(hour)
+                if hot:
+                    import warm
+                    if self.prefetch is None:        # cold start: the pads already sounding are made side by side
+                        self.prefetch = warm.PADS
+                        for k in range(i, min(last, int((until - hour * 3600) // L)) + 1):
+                            self.prefetch.ask(*self._warm_args(hour, k))
+                    x = self.prefetch.take(*self._warm_args(hour, i))
+                    self._add(st, warm.up(x * np.interp(np.arange(2 * n) / 2, np.arange(n), e)[:, None]))
+                    coming = self._warm_args(hour, i + 1)
+                    if coming:
+                        self.prefetch.ask(*coming)
+                for m in () if hot else notes:
                     sig += pad_voice(midi_hz(m), tt, mv, r, arc, st) * 0.055
                 bass = 36 + (mv["root"] + SCALES[mv["scale"]][bass_deg]) % 12
                 bass_hz = midi_hz(bass)
                 b = np.sin(math.tau * (bass_hz * tt + (st * bass_hz) % 1)) * 0.065
-                sig += np.stack([b, b])
+                sig += np.stack([b, b]) * (0.35 if hot else 1)
                 light = DAYLIGHT.get(mv["daypart"], 0.0)
                 cut = math.exp(-math.tau * (175 + 490 * mv["bright"] + 140 * arc + 420 * light) / BED_SR)
                 sig = lp1(sig, cut) * (1.35 + 1.25 * mv["bright"])
@@ -852,6 +911,9 @@ class Radio:
                     bt = st + r.uniform(0, L)
                     d = int(r.integers(0, 10))
                     m = notes[d % 4] + (24 if d >= 8 else 12)
+                    if hot:
+                        self._add(bt, warm.glint(m, r) * r.uniform(0.10, 0.22))
+                        continue
                     self._add(bt, bell(midi_hz(m), int(4 * SR), r) * r.uniform(0.04, 0.09))
                 # sub-bass drone on the root; at night the ears get slightly different
                 # frequencies (a binaural beat of mv["beat"] Hz, felt on headphones)
@@ -863,9 +925,9 @@ class Radio:
                     sl = np.sin(math.tau * (f * tt + (st * f) % 1)) + fifth
                     right = f + mv["beat"]
                     sr_ = np.sin(math.tau * (right * tt + (st * right) % 1)) + fifth
-                    sig += np.stack([sl, sr_]) * am * mv["sub"] * 0.75
+                    sig += np.stack([sl, sr_]) * am * mv["sub"] * 0.75 * (0.6 if hot else 1)
                 if mv["shimmer"] > 0:
-                    sig += harmonics(notes, tt, mv, r, arc)
+                    sig += harmonics(notes, tt, mv, r, arc) * (0.5 if hot else 1)
                 self._add(st, resample_poly(sig * e, 4, 1, axis=1))
                 beat = 60.0 / mv["bpm"]
                 if mv["pluck"] > 0 and activity:
@@ -918,6 +980,12 @@ class Radio:
             # Start with the established attack. As the breath tails away,
             # crossfade to a darker sound with its cutoff tracking the pitch.
             hz = midi_hz(m)
+            if warm_hour(hour):
+                import warm
+                y = warm.tune(mv["daypart"], m, n / SR, r)
+                self._add(at + float(r.uniform(-0.012, 0.012)), y * (3.0 * gain * velocity) * placement)
+                prev = None
+                continue
             note = lead(hz, n, r, ph0, t0)
             body = lp1(note, math.exp(-math.tau * 1.2 * hz / SR))
             note = body + (note - body) * np.exp((-1.8 / SR) * np.arange(n))
@@ -976,6 +1044,22 @@ class Radio:
                                     "source": comms_catalogue().get("source"),
                                     "offset_in_reel_s": clip["offset_s"]})]
 
+    def _room(self, out, n, mv):
+        ir = self._ir(mv["rev"])
+        length = n + ir.shape[1] - 1
+        size = next_fast_len(length, real=True)
+        if self.fft_size != size:
+            self.ir_fft = rfft(ir, size)
+            self.fft_size = size
+        wet = irfft(rfft(out, size) * self.ir_fft, size)[:, :length]
+        if self.rev_tail.shape[1]:
+            k = min(self.rev_tail.shape[1], wet.shape[1])
+            wet[:, :k] += self.rev_tail[:, :k]
+            if self.rev_tail.shape[1] > k:
+                wet = np.concatenate([wet, self.rev_tail[:, k:]], axis=1)
+        self.rev_tail = wet[:, n:]
+        return wet[:, :n]
+
     def render(self, secs=2.0):
         n = int(secs * SR)
         self._schedule(self.t + secs + 2)
@@ -1001,19 +1085,15 @@ class Radio:
         self.wind_state = state[:, 0]
         out += nz
         # reverb (overlap-add with carried tail)
-        ir = self._ir(mv["rev"])
-        length = n + ir.shape[1] - 1
-        size = next_fast_len(length, real=True)
-        if self.fft_size != size:
-            self.ir_fft = rfft(ir, size)
-            self.fft_size = size
-        wet = irfft(rfft(out, size) * self.ir_fft, size)[:, :length]
-        if self.rev_tail.shape[1]:
-            k = min(self.rev_tail.shape[1], wet.shape[1])
+        if warm_hour(mv["hour"]):
+            import warm
+            self.hall = self.hall or warm.Hall()
+            wet = self.hall(out, int(round(self.t * SR)), mv["rev"])
+            k = min(self.rev_tail.shape[1], n)       # what the old room still holds at the change of sound
             wet[:, :k] += self.rev_tail[:, :k]
-            if self.rev_tail.shape[1] > k:
-                wet = np.concatenate([wet, self.rev_tail[:, k:]], axis=1)
-        self.rev_tail = wet[:, n:]
+            self.rev_tail = self.rev_tail[:, k:]
+        else:
+            wet = self._room(out, n, mv)
         mix = 0.55 * out + 0.45 * wet[:, :n]
         if self.dry_used:
             mix += self.dry[:, :n]
@@ -1025,6 +1105,9 @@ class Radio:
         pole = math.exp(-math.tau * 14 / SR)
         mix, self.dc_state = lfilter([1, -1], [1, -pole], mix, axis=1, zi=self.dc_state)
         mix = mix * trim_gain(self.t + np.arange(n) / SR)
+        if warm_hour(mv["hour"]):
+            mix = mix * warm_gain(self.t + np.arange(n) / SR, mv["hour"])
+        self.pre_follower = mix if getattr(self, "keep_pre", False) else None
         self.fol_e = (self.fol_e + [block_energy(mix)])[-FOLLOW_WIN:]
         lvl = -0.691 + 10 * math.log10(sum(self.fol_e) / len(self.fol_e) + 1e-12)
         g = float(np.clip(FOLLOW_S * (FOLLOW_TARGET_DB[mv["daypart"]] - lvl), -FOLLOW_CLAMP, FOLLOW_CLAMP))
