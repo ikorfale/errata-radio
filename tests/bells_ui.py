@@ -23,6 +23,9 @@ with sync_playwright() as p:
         if vis:
             chk(n + ' yours', you in g.inner_text('#nyyou')); chk(n + ' next: ' + g.text_content('#nynext'), nxt in g.text_content('#nynext'))
             chk(n + ' times', g.eval_on_selector_all('#nylist time', 'e=>e.map(x=>x.dateTime)') == want)
+            off = {'Europe/Moscow': 180, 'Asia/Kathmandu': 345, 'America/New_York': -300}[z]; rung = 'rang' in you   # 29.12: calendar link, only before the bell
+            chk(n + ' calendar link', g.is_visible('#nyics') == (not rung) and (rung or g.get_attribute('#nyics', 'href') == f'/bells/{off}.ics'))
+            r = c.request.get(U.rstrip('/') + f'/bells/{off}.ics'); chk(n + ' calendar file', r.status == 200 and r.headers['content-type'].startswith('text/calendar') and 'DTSTART:' + want[[x[0] for x in M.ZONES].index(off)][:19].replace('-', '').replace(':', '') + 'Z' in r.text())
             g.click('#nybells summary'); g.locator('#nybells').scroll_into_view_if_needed()
             g.locator('#nybells').screenshot(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', f'bells-{w}.png'))
             chk(n + ' no sideways scroll', g.evaluate('document.documentElement.scrollWidth<=innerWidth'))

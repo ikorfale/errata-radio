@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//errata//Longwave New Year bells//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bell-2027-120@radio.errata.page
+DTSTAMP:20261229T000000Z
+DTSTART:20261231T220000Z
+DTEND:20261231T220500Z
+SUMMARY:Your New Year bell on Longwave
+DESCRIPTION:One quiet bell rings at midnight for Kyiv\, Athens and Johann
+ esburg. Open https://radio.errata.page/ a minute or two early and press 
+ Power: the stream runs some seconds behind the clock.
+URL:https://radio.errata.page/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Longwave: your bell in three minutes
+TRIGGER:-PT3M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
