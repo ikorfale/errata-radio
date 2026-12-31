@@ -105,19 +105,21 @@ def gate(p, lead, tmp):
     """Words only if they survive: CHIMERA's English is often unintelligible (tests/intelligibility.py,
     2026-12-12: 6 of 24 sung lines understood; the line decides, not the voice). The recogniser is stable on the
     same audio (24/24 same verdict on a second pass), so the verdict is recorded and the phrase falls back
-    to a vocalise on the same notes. Fails open: no recogniser, words stay."""
+    to a vocalise on the same notes. Fails closed since 2026-12-31 (recogniser out of credit): unheard words are
+    more likely garbled than not, so without a verdict the phrase is a vocalise too."""
     h = heard(lead, tmp)
     if h is None:
-        p["asr"] = {"heard": None, "wer": None, "fallback": False}
-        return False
-    w = round(wer(p["lyrics"], h), 2)
-    p["asr"] = {"heard": h, "wer": w, "fallback": w > MAX_WER}
-    if w > MAX_WER:
+        w, bad = None, True
+    else:
+        w = round(wer(p["lyrics"], h), 2)
+        bad = w > MAX_WER
+    p["asr"] = {"heard": h, "wer": w, "fallback": bad}
+    if bad:
         p["sung_as_written"] = p["lyrics"]
         v = ["ah", "oh", "ooh", "ay", "ee", "oo"][(p["hour"] * 1000 + p["slot"]) % 6]
         p["lyrics"] = " ".join([v] * len(p["midi"])) + "."
         p["words"] = False
-    return w > MAX_WER
+    return bad
 
 
 def render(hour, slot):
