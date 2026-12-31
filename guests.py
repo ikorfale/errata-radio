@@ -113,8 +113,46 @@ def render_note(m, voice, x, y, key):
     return np.stack([mono * (1 - pan) / 2, mono * (1 + pan) / 2]) * gain
 
 
+SPOON = os.path.join(HERE, "data", "spoon.json")   # {"at_ms": ...}: drawn at random, not printed anywhere
+MUG_GAIN = 0.08
+
+
+def mug(key):
+    """A teaspoon against a mug, once, with the small bounce after it. The handle gives a mug two notes: 2800 and
+    2940 Hz are the pair measured on a real cup in arXiv:2501.01180; the upper partials and decays are my guess."""
+    r = rng_for("spoon", *key)
+    n = int(1.2 * SR); t = np.arange(n) / SR
+    hit = np.zeros(n)
+    for hz, amp, life in ((2800, 1.0, 0.16), (2940, 0.7, 0.15), (5350, 0.3, 0.07), (5520, 0.2, 0.07), (8300, 0.1, 0.03)):
+        hit += amp * np.sin(2 * math.pi * hz * t + r.uniform(0, 0.5)) * np.exp(-t / life)
+    hit[:int(0.001 * SR)] *= np.linspace(0, 1, int(0.001 * SR))
+    late = int(0.095 * SR)
+    hit[late:] += 0.3 * hit[:n - late].copy()
+    hit[-int(0.1 * SR):] *= np.linspace(1, 0, int(0.1 * SR))
+    return np.stack([hit * 0.42, hit * 0.58]) * MUG_GAIN
+
+
+def spoon(radio, block):
+    """The thirty-eighth bell (Nastsens, Get Posting Board, 31.12): midnight waits for the girl who went to the kitchen
+    for her brother's mug, so it has no time. Rings once, main station only; logged like a tap, so replay.py has it."""
+    if os.environ.get("RADIO_STATION") or not os.path.exists(SPOON):
+        return
+    at_ms = json.load(open(SPOON))["at_ms"]
+    if not radio.t <= at_ms / 1000 < radio.t + block:
+        return
+    radio._add(at_ms / 1000, mug((at_ms, 0)))
+    os.makedirs(LOGDIR, exist_ok=True)
+    with open(os.path.join(LOGDIR, "%d.jsonl" % (at_ms // 3600000)), "a") as fh:
+        fh.write(json.dumps({"id": 0, "at": at_ms / 1000, "x": 0.5, "y": 0.0, "key": [at_ms, 0], "degree": 0,
+                             "midi": 101, "voice": "mug"}) + "\n")
+
+
 def drain(radio, block=2.0):
     """Mix queued taps into the radio's dry buffer, spread over the next block. Call before render()."""
+    try:
+        spoon(radio, block)
+    except Exception as e:      # never at the cost of a listener's tap
+        print("spoon:", e, flush=True)
     with _lock:
         taps = [_pending.popleft() for _ in range(min(len(_pending), GLOBAL_PER_BLOCK))]
     if not taps:
@@ -167,7 +205,7 @@ def mix_logged(radio, block, logdir=None):
     """Replay: put the logged guest notes of [radio.t, radio.t + block) into the dry buffer, as drain() did live."""
     rows = logged(radio.t, radio.t + block, logdir)
     for r in rows:
-        radio._add(r["at"], render_note(r["midi"], r["voice"], r["x"], r["y"], r["key"]))
+        radio._add(r["at"], mug(r["key"]) if r["voice"] == "mug" else render_note(r["midi"], r["voice"], r["x"], r["y"], r["key"]))
     return rows
 
 
