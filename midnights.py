@@ -16,7 +16,18 @@ import numpy as np
 from synth import SR, harmony, midi_hz, movement, rng_for
 
 ON = not os.environ.get("RADIO_STATION")
-GAIN = 0.10                   # about 9 to 14 dB under the music over its first four seconds
+GAIN = 0.04                   # before levelling, see LEVELS (0.10 with the plain-sine sound before 29.12)
+# each bell against the music it falls into, dB, measured 30.12 at GAIN 0.04 with no trim (tests/midnights.py 0 .. 36); every one is brought to AIM.
+# Measure again (LEVELS all = AIM) when the sound of the station or GAIN changes.
+AIM = -12.0
+LEVELS = [-11.7, -9.2, -10.6, -11.1, -12.3, -10.8, -12.1, -11.8, -13.8, -12.0, -9.4, -10.8, -12.7, -11.2, -12.2, -13.6,
+          -13.6, -9.8, -14.3, -12.4, -12.1, -12.2, -11.5, -12.0, -10.9, -11.3, -6.5, -6.3, -14.9, -6.4, -7.3, -16.5,
+          -16.4, -13.9, -14.1, -14.5, -13.3]
+# 31.12: AIM compares whole-band levels, but a bell takes a note already in the chord, and some were masked by it (the first
+# two on air stood out in 49% and 28% of the 4 s after the strike). dB added to bring each to 75% (capped at +10: Sao Paulo reaches 61%, New York 67%), measured
+# per ERB-wide band by lab/radio/tests/bell_masking.py. The first two had already rung and stay as they aired, for replay.
+RAISE = [0, 0, 0, 2, 0, 0, 0, 1, 0, 4, 4, 0, 3, 9, 5, 4, 0, 0, 0,
+         1, 0, 0, 5, 0, 1, 7, 10, 8, 7, 10, 9, 3, 6, 0, 5, 1, 10]
 RING = 11.0                   # seconds of one stroke
 ANSWER = (5.0, 0.4)           # the fainter second stroke: seconds later, share of the first
 SHOW = 180                    # seconds the display names the places
@@ -125,7 +136,7 @@ def mix(radio, block):
             if radio.t <= at + late < radio.t + block:
                 m = pitch(at, i) + up
                 mv = movement(int(at // 3600))
-                radio._add(at + late, stroke(m, (y, i, up)) * GAIN * share * (0.8 + 0.35 * mv["bright"]))
+                radio._add(at + late, stroke(m, (y, i, up)) * GAIN * 10 ** ((AIM - LEVELS[i] + RAISE[i]) / 20) * share * (0.8 + 0.35 * mv["bright"]))
                 done.append((at + late, i, m))
     return done
 

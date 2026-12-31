@@ -54,6 +54,7 @@ for k in which:
     print("bell %2d %-34s midi %d: with %.1f, without %.1f dB, change alone %+.1f dB to the music; peak %.1f dBFS" % (
         k + 1, M.ZONES[i][1][:34], M.pitch(at, i), lv(out[True]), lv(out[False]), lv(d) - lv(out[False]), pk), flush=True)
     assert pk < -1
+    assert -16 < lv(d) - lv(out[False]) - M.RAISE[k] < -8, 'bell too loud or too faint for this sound'   # 30.12: the warm sound left it at -3.8
 # 4 silent otherwise
 r = synth.Radio(M.STRIKES[0][0] - 7200); assert M.mix(r, 2.0) == [] and M.now(ts[0] - 90000) is None and M.now(ts[-1] + 181) is None
 assert M.now(ts[0])["struck"]["places"] == "Kiritimati" and M.now(ts[-1] + 5)["next"] is None

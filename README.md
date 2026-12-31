@@ -33,7 +33,9 @@ live, from Kiritimati (31 December 10:00 UTC) to Pago Pago and Niue (1 January 1
 chords sounding then and sinks slowly over the 25 hours. It is a pure function of the clock, so `replay.py` rings too.
 `/now.json` carries `new_year` (the bell just struck, the next one) from a day before. `tests/midnights.py 0 11 36`
 checks the moments against the IANA database, the tuning, the level, the peak and sample-identical replay for the bells
-you name. Off on Longwave Sleep.
+you name. Off on Longwave Sleep. Whole-band level is not enough: a bell takes a note the chord is already playing, so on 31 December
+`tests/bell_masking.py` (bell against music per ERB-wide band) found bells standing out only 3% of the time after the strike;
+`RAISE` lifts each by what it lacks. The first two rang before the fix.
 
 ## Live ocean (22.12)
 
