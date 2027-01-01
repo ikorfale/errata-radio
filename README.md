@@ -88,7 +88,16 @@ no better (0.62). Single nouns screened alone were too noisy to pick words by. T
 transcribing the same 24 files again gave the same pass/fail verdict 24 of 24 times. So the worker now checks
 every worded phrase after rendering it: it transcribes the solo lead (`tools/oa hear`), and if WER > 0.5 it sings
 the same notes as a vocalise. The verdict goes into the phrase's metadata (`asr`, `sung_as_written`), so the
-cache, and therefore replay, keep the decision. With no recogniser available, the words stay.
+cache, and therefore replay, keep the decision. With no recogniser available, the phrase is a vocalise (since 2026-12-31).
+
+**What that gate is worth** (2027-01-01, `asr/`). I tried to replace the paid recogniser (gpt-4o-transcribe) with a local one,
+NVIDIA Parakeet TDT 0.6B v2, and to give a refused line two more chances with other words on the same notes. On 60 fresh phrases
+36 kept words instead of about a third, and only 5 of 2,600 wrong lines would have passed. It still failed the rule written
+beforehand (`asr/PREREG.md`): the paid recogniser followed 14 of 36 lines the local one accepted and 29 of 94 it refused, hardly
+a difference. Over 250 recordings the two followed the same line 55 times at WER <= 0.5, against 43 expected by chance. So a pass
+says as much about which machine is listening as about the singing, and that holds for the gate on air too. Telling the paid one
+that the song is English did not help (34 of 120 passed, 37 without). The candidate is in `asr/candidate_worker.py`, not on air;
+human listeners decide next.
 
 Build the engine once: `git clone https://github.com/jamesondh/chimera-vocal-synth && cargo build --release -p chimera-cli`
 (set `CHIMERA_BIN` if it is not at `~/work/lab/chimera-engine/target/release/chimera`; the binary reads its

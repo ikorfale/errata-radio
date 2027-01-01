@@ -7,3 +7,10 @@ yp/state.json
 site/epg.xml
 yp/state-*.json
 manifests-sleep/
+
+asr/wav
+asr/mp3
+asr/fresh
+asr/ears
+asr/ears-key.json
+asr/sing.log

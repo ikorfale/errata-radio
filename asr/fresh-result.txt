@@ -1,0 +1,134 @@
+phrases 60; keep words 36 = 60% (1st line 21, 2nd 8, 3rd 7); recordings 130, passed 36; wrong-line passes 5/2600 = 0.19%; recogniser failures 0
+OpenAI hears (WER<=0.5): accepted here          14/36 = 39%
+OpenAI hears (WER<=0.5): refused here           29/94 = 31%
+OpenAI hears (WER<=0.5): all lines as written   20/60 = 33%
+0.14 All of the red sea in time. | All of the red sea in count. | All of their extreme time
+0.67 Call the honey, find the orchard. | Call the shirt. | Call the collie fein to yow sheep.
+0.67 Keep me slowly, the slow hours. | Keep me strory thirst. | Keep me slowly, the slow hours,
+0.6 Follow me away, the garden. | Follow me early. | Folg mij e wete Kalün!
+0.6 Call me slowly, the window. | Call me story Lord | Calliströli dwylo.
+0.8 All of the window again. | All after we know | Allas dewi noueten!
+0.57 All of the new day at last. | All of the Lolyst | Holas de nuliest.
+0.57 Sing to the embers, wake the amber. | Sing cooler's wake the | Sinkule enbers, wekde enber!
+0.67 Carry the evening, wake the lanterns. | Carry the lands. | Carry the evening lanterns
+0.88 Fold the amber, drift with the far bell. | Soldrist with the soul of the world. | For the embers drift with the fire.
+0.4 Carry me slowly, the dust. | Carry me slowly third. | Carry me slowly to dust
+0.4 Turn the slow hours again. | Turn the slowers again. | Turn the slow hours again
+0.0 Carry the garden for now. | Carry the garden for now. | Ferið garður þornaður.
+0.8 The sun and the heat. | Thurson and Turkey | Töösa nüüd tööhid?
+0.25 And here, the harbour. | And here the harbrr | Höyrde far.
+0.5 And here, the salt. | And here's the song | Entier de sorge.
+0.5 And here, the heat. | And here's the feat. | Und hier der Vet.
+0.5 The heat is low. | The feet is ro | Duftið er ljúft.
+0.5 Carry the dust again. | Carry the doster game | Harry the dust again.
+0.5 Wake the warm stone in time. | Wait the armstone in time. | Later launched in time.
+0.17 The dust and the long shade. | The dust and the long shaite. | Deastan de Langzeit.
+0.5 Call a bell, carry the bread. | Caller Bel carry the bread. | Call the bell carry the bread
+0.8 All of the river below. | All a terrible. | All of the river below
+0.43 Wake the street, call the new day. | With the street all the day | With the streetcar the new day
+0.6 All of the salt slowly. | All of this all story. | Allæs dyssol shrúri
+0.67 Call the white wall in time. | Hallelujah glory in time. | Colyweddlolin taim,
+0.0 Wait for the sun below. | Wait for the sun below | Wait for the sun below.
+0.33 Keep the static, hold the rain. | Keep the state for the rain. | Keep the catet for the rain.
+0.2 All of the orchard too. | All of the archer too | All of the ashes
+0.75 And here, the bread. | And he's the brave. | And here the bread
+0.25 The bread is calm. | The bread is come. | Tu bledisam.
+0.25 Drift with the square, sing to the sun. | Drift with the square sink of the sun | Drift with the slaircing to the sun.
+0.25 The heat is slow. | The heat is roll. | トフィーチェーロ。
+0.33 Sing to me slowly, the river. | Sing to me slowly during | Sing to me truly the river.
+0.33 Wait for me home, the wires. | Wait for me on the wire | Latearmi from the liars.
+0.75 Find the river away. | Thunder away | And a river away
+0.0 Keep me away, the street. | Keep me away the street. | Keep me away the street.
+0.25 And here, the static. | And here's the static | Huldierstest.
+0.75 And here, the wires. | And he's the liars. | Ön írta liars
+1.0 The streetlight is near. | Thirth tree chase n | The streetlight is near.
+1.25 And here, the streetlight. | Earned he's the strange light. | Under the streetlight
+0.14 Fold the high sky, call the harbour. | For the high sky call the harbour | Folde feiskai kaldafer.
+0.2 The square and the sun. | The square and the sign. | Tuskleur un tuson.
+0.25 And here, the orchard. | And here the | Hündýrðarsjöð
+0.5 Fold me in time, the harbour. | For me the harbour | Fólmið til fabur.
+0.14 Drift with me too, the white wall. | Drift with me to the white wall. | Drift with me to the white wall
+0.17 All of the square all night. | All of the square all out. | All of the square light
+0.8 The street and the clocks. | The straighter class | To straighten the clocks.
+0.5 The river is gold. | The rafur is cold. | The river is cold.
+0.2 Hold the bread for now. | Hold the breath for now. | For the bread for now.
+0.62 Turn the static, sing to the long wave. | Turn the step kicks in cove the long way. | Turn the statics into the long wave.
+0.67 Follow the streetlight, hold the wires. | Follow the street that holds the wire. | All of the streetlight folds the wires
+0.43 Sing to the streetlight, keep the static. | Sing to the street light keep the stake. | Think of the streetlight.
+1.0 The amber is asleep. | Tanbury's a siepe. | The emryse sheep
+0.83 The roofs and the red sea. | The reci | درووفتن تورێژدی.
+0.67 All of a moth at last. | All of them of Heslist. | A leve mo feslest.
+0.25 The sun is still. | The sun is tear. | Te solistil?
+0.25 The harbour is clear. | The Harbour is gay. | The harbour is clear.
+1.0 Fold the square slowly. | Thor's Earthquory | Thuirt a' chleòire.
+0.75 The harbour is near. | To Harbour's Me | Tá fabhrach léi.
+0.4 The white wall is kind. | The white glories kind. | Du weißt wohl Kind?
+0.2 The grey and the shore. | The Grey and the Far | Te gleun te fhar.
+0.5 Turn the square home. | Turn the scler. | Turn the square home
+0.5 And here, the sun. | And hear the sound. | and hear the son
+0.75 And here, a sail. | And he says | Hönterfiel.
+0.4 Find me home, the honey. | Fine me home the holy | Hein mich om de Fahnich.
+1.0 All of the honey too. | Allah | Ala zezali tu.
+0.5 Hold the orchard away. | Hold the Arshur do | Faust ar se dewezh.
+0.0 Drift with the long shade below. | Drift with the long shade below | Drift with the launch below
+0.5 Wait for me slowly, the lanterns. | Wait for me storylines | Wait for me, slowly, the lanterns.
+0.71 Wake the embers, fold the red sea. | Wait the members for sea | Wait embers o'er the sea
+0.14 Fold the lanterns, wait for a moth. | Fold the lanterns wait for a mom | For the lentils wait for a moth.
+0.5 Fold a kite, carry the garden. | For look I carry the garden | Fólkait carry the garden
+0.67 All of the slow hours away. | All other slowers away. | All of the slow hours away
+0.83 All of the slow hours below. | All other showers be your | All of the slow hours below
+0.75 The embers is gold. | Tembers is cold. | Të embëlsiskur.
+0.25 And here, the lanterns. | And here the lenturns | Und hier der Lenz.
+0.57 The quiet house and the long wave. | The earthquire have sent the long way. | The choir chants on the long way
+0.43 Sing to me at last, the static. | Sing co me at lest the stat | Singkumí ešlešťoštetik.
+0.14 Fold the rain, find the quiet house. | For the rain find the quiet house. | Faustering fand a clais.
+1.0 And here, a stone. | Ernie Eston | En liv er stor.
+0.5 And here, the tide. | Earned here the tie. | Ölt ir deit
+0.5 The hull is calm. | The holy calm | Tafalesam
+0.5 Find me at last, the clocks. | Find me clocks | Ein miesch list du glags!
+0.5 Keep me too, the new day. | Keep me to the Lord. | Keep me to the new day.
+0.33 All of the bright road home. | All of the bright rules. | Allas de bletroedhon!
+1.0 The far bell is near. | Tarbellies live. | Të familisë.
+0.4 And here, the red sea. | Earn hear the red sea | Oantierderetsje.
+1.2 The far bell is still. | The belly stands for the first time. | The facilities
+0.57 All of the slow hours for now. | Follow the slow hours fall out. | All of the slow hour
+0.5 The orchard and the slow hours. | The orchard the slowers | Tauschen den Slowauers.
+0.67 The slow hours and the honey. | The slowers and th | The slow hours and the follies
+0.4 Keep a bell in time. | Keep in time. | Keep her belly in time.
+0.8 Wake the bread at last. | Wait the braciest. | Wake the British list
+0.6 The street and the clocks. | The street lakes | To streeturn the clocks
+0.43 Find the white wall, keep the salt. | Thank the white walls keep the sword | And the white wolf keep the watch?
+0.4 Follow the harbour all night. | Follow the harbour of love. | Hall of the Harbour of Light
+0.5 All of the white wall slowly. | All of the wait was story | Allathuwath was truli
+0.5 And here, the salt. | And hear the song | Und hier der Sarg.
+0.0 And here, the square. | And here the square | And tear the square
+1.0 The garden is gold. | Thirliscorous. | Te galuleskols.
+0.25 And here, the orchard. | And here the | Untierde aaschert
+0.83 Call me for now, the river. | Curry or now, during the | Calli fornáuturi.
+1.0 Fold me all night, the river. | Tho meong turre | Thoir mi all aidhd riut.
+0.8 Wake me again, the window. | Wait, me can war | Wake me again.
+0.8 All of the orchard slowly. | All other shirts lory | Allt öar skjuts lojt
+0.6 The orchard and the honey. | The sharden the holy | Tø skjøntø fali
+0.4 Wait for the honey slowly. | Wait for the early slower | Lit falafalislóri.
+0.0 The new day and the bright road. | The new day and the bright road. | De noediiën te blestroud.
+0.62 Sing to the honey, follow the long shade. | Sing to the holy hall shed. | Sing to the holy Father.
+0.25 Drift with the honey, call the slow hours. | Drift with the holy coll the slow hours. | Dreytwythus arni'r slaweurs.
+0.0 Drift with the grey, wake the glass. | Drift with the grey wake the glass | Drifttågleglegles.
+0.2 And here, the warm stone. | And here the warm storm. | Öltírdelanstón
+0.5 The salt and the white wall. | The soul through the wide wall. | Du sollst schön de meicht wårl.
+0.4 All of the salt away. | All of the songs hurt | Olaf dy Solche.
+1.25 Follow the salt below. | Pharaoh Lu saw me roll. | Hallo, mein Schatz!
+0.75 Find the frost slowly. | Find Earth Ross Troy | Heinterflosflury.
+0.5 A lamp is open. | Uh lemp is open. | L'empizo pôn.
+0.6 All of the shore too. | All love the fall | Hollaz de farcu.
+0.4 All of the orchard home. | All of the shirt form | Alas de asjedfom.
+0.4 The honey and the dust. | The Halliern the Dust. | Te fáilí an de dhust.
+0.4 The garden and the dust. | The Godurn the Dust. | De gârleûn dust.
+0.25 The evening is kind. | The Ning is Kind. | Döilingistáind
+0.67 All of the amber all night. | All the member of life | Allathë ember alight
+0.5 Drift with the red sea slowly. | Drift with the story | Drift with the wreath.
+0.86 The red sea and the far bell. | The recipient | Turas siar an taobhail.
+1.0 The lanterns and a moth. | The Lancernz and the Manhattan Mm-hmm. | Deelenturnzenemof
+1.0 Find the amber again. | Finberg. | Ein Tuinbrücken.
+0.6 Hold me home, the embers. | Hold me homewards. | Formichónduers.
+0.0 The far bell is open. | The far bell is open. | The farebel is open.

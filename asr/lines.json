@@ -1,0 +1,1202 @@
+[
+{
+"i": 0,
+"text": "Hold the long shade at last.",
+"body": "male",
+"hour": 499671,
+"slot": 104,
+"heard": "For the long day last",
+"wer": 0.5,
+"harmony": true
+},
+{
+"i": 1,
+"text": "A bell is calm.",
+"body": "female",
+"hour": 499665,
+"slot": 31,
+"heard": "Ubeliskam!",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 2,
+"text": "Fold a sail too.",
+"body": "female",
+"hour": 499669,
+"slot": 8,
+"heard": "Foulos\u00e9to!",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 3,
+"text": "And here, the sun.",
+"body": "female",
+"hour": 499622,
+"slot": 144,
+"heard": "Un tyrd y s\u00f4n.",
+"wer": 1.25,
+"harmony": true
+},
+{
+"i": 4,
+"text": "All of the frost away.",
+"body": "female",
+"hour": 499659,
+"slot": 38,
+"heard": "All of the frost away",
+"wer": 0.0,
+"harmony": false
+},
+{
+"i": 5,
+"text": "All of the roofs below.",
+"body": "female",
+"hour": 499626,
+"slot": 9,
+"heard": "All after ooks below",
+"wer": 0.6,
+"harmony": false
+},
+{
+"i": 6,
+"text": "Find me all night, a bell.",
+"body": "female",
+"hour": 499665,
+"slot": 161,
+"heard": "Find me all a bell",
+"wer": 0.17,
+"harmony": true
+},
+{
+"i": 7,
+"text": "Follow the new day at last.",
+"body": "female",
+"hour": 499667,
+"slot": 95,
+"heard": "Hallo welulegliest!",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 8,
+"text": "Hold me too, the roofs.",
+"body": "female",
+"hour": 499652,
+"slot": 66,
+"heard": "For m\u00ed t\u00fa dyrus.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 9,
+"text": "Wake me again, the square.",
+"body": "female",
+"hour": 499644,
+"slot": 229,
+"heard": "Lit mij utentoeskleer.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 10,
+"text": "All of the amber again.",
+"body": "female",
+"hour": 499651,
+"slot": 16,
+"heard": "All of the ember again",
+"wer": 0.2,
+"harmony": false
+},
+{
+"i": 11,
+"text": "Wait for me below, a sail.",
+"body": "female",
+"hour": 499646,
+"slot": 102,
+"heard": "Litfa m\u00ed bhe\u00f3 f\u00e9in.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 12,
+"text": "All of the white wall away.",
+"body": "female",
+"hour": 499622,
+"slot": 30,
+"heard": "Olseumechtoarluwei",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 13,
+"text": "And here, the orchard.",
+"body": "male",
+"hour": 499623,
+"slot": 107,
+"heard": "En tirde asjert.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 14,
+"text": "Follow me away, the heat.",
+"body": "female",
+"hour": 499622,
+"slot": 62,
+"heard": "H\u0101l\u014dmi eueite f\u012bt.",
+"wer": 1.2,
+"harmony": false
+},
+{
+"i": 15,
+"text": "Wait for the honey, call the slow hours.",
+"body": "male",
+"hour": 499647,
+"slot": 109,
+"heard": "Late are the farly called the slow hours",
+"wer": 0.5,
+"harmony": false
+},
+{
+"i": 16,
+"text": "And here, a moon.",
+"body": "male",
+"hour": 499630,
+"slot": 92,
+"heard": "Un liv e m\u00fan",
+"wer": 1.25,
+"harmony": false
+},
+{
+"i": 17,
+"text": "The bright road is clear.",
+"body": "female",
+"hour": 499641,
+"slot": 91,
+"heard": "De plaats rodeert clear",
+"wer": 0.8,
+"harmony": false
+},
+{
+"i": 18,
+"text": "Follow me slowly, the square.",
+"body": "female",
+"hour": 499622,
+"slot": 65,
+"heard": "Hallo mit Luli de Squell!",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 19,
+"text": "The white wall and the harbour.",
+"body": "female",
+"hour": 499670,
+"slot": 61,
+"heard": "The white wall on the harbour",
+"wer": 0.17,
+"harmony": true
+},
+{
+"i": 20,
+"text": "The new day and the bread.",
+"body": "female",
+"hour": 499666,
+"slot": 212,
+"heard": "Te l\u00fbdeien te bled.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 21,
+"text": "The sun and a sail.",
+"body": "female",
+"hour": 499645,
+"slot": 123,
+"heard": "De sanne sei.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 22,
+"text": "A moth and the far bell.",
+"body": "female",
+"hour": 499650,
+"slot": 91,
+"heard": "Masseynter sarbel.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 23,
+"text": "All of a moon at last.",
+"body": "male",
+"hour": 499631,
+"slot": 178,
+"heard": "Allar hugmyndir sleppt.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 24,
+"text": "All of the red sea home.",
+"body": "female",
+"hour": 499650,
+"slot": 178,
+"heard": "Holl after e'ich f\u00f4m.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 25,
+"text": "The square and the harbour.",
+"body": "female",
+"hour": 499645,
+"slot": 184,
+"heard": "Tusleren tusarbur.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 26,
+"text": "The window is near.",
+"body": "female",
+"hour": 499642,
+"slot": 63,
+"heard": "Te w\u012b nui nei.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 27,
+"text": "All of a sail too.",
+"body": "female",
+"hour": 499669,
+"slot": 173,
+"heard": "\u0391\u03bb\u03b1\u03b2\u03c5\u03c3\u03c3\u03bf\u03cd",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 28,
+"text": "Keep the orchard at last.",
+"body": "male",
+"hour": 499649,
+"slot": 21,
+"heard": "\u010aipte \u010burdest.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 29,
+"text": "Turn me below, the lanterns.",
+"body": "female",
+"hour": 499628,
+"slot": 27,
+"heard": "Turn me below the lanterns",
+"wer": 0.0,
+"harmony": true
+},
+{
+"i": 30,
+"text": "The harbour and the square.",
+"body": "female",
+"hour": 499668,
+"slot": 69,
+"heard": "The harbor under square.",
+"wer": 0.4,
+"harmony": false
+},
+{
+"i": 31,
+"text": "The harbour is far.",
+"body": "female",
+"hour": 499670,
+"slot": 207,
+"heard": "The harbor is here.",
+"wer": 0.25,
+"harmony": true
+},
+{
+"i": 32,
+"text": "Carry me away, the streetlight.",
+"body": "male",
+"hour": 499655,
+"slot": 70,
+"heard": "Carry me away to streetlight.",
+"wer": 0.2,
+"harmony": false
+},
+{
+"i": 33,
+"text": "Wait for the deep, turn the slow stars.",
+"body": "male",
+"hour": 499657,
+"slot": 13,
+"heard": "Late o'er the deep turn the slow stars",
+"wer": 0.38,
+"harmony": false
+},
+{
+"i": 34,
+"text": "Hold the clocks, find the bright road.",
+"body": "female",
+"hour": 499665,
+"slot": 106,
+"heard": "For the clacks find a bright road",
+"wer": 0.43,
+"harmony": false
+},
+{
+"i": 35,
+"text": "Keep the white wall, drift with the heat.",
+"body": "female",
+"hour": 499668,
+"slot": 170,
+"heard": "Keep the wild glory sweet.",
+"wer": 0.75,
+"harmony": true
+},
+{
+"i": 36,
+"text": "Hold me home, the heat.",
+"body": "female",
+"hour": 499646,
+"slot": 64,
+"heard": "For mi femte fit.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 37,
+"text": "All of the amber again.",
+"body": "female",
+"hour": 499627,
+"slot": 153,
+"heard": "All of the embers",
+"wer": 0.4,
+"harmony": true
+},
+{
+"i": 38,
+"text": "The cold field and a lamp.",
+"body": "female",
+"hour": 499661,
+"slot": 28,
+"heard": "T\u00f6 kurfi l\u00f6n\u00fc lemp.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 39,
+"text": "Turn me for now, the static.",
+"body": "male",
+"hour": 499653,
+"slot": 124,
+"heard": "Turn me on out the static.",
+"wer": 0.33,
+"harmony": false
+},
+{
+"i": 40,
+"text": "A moon is near.",
+"body": "male",
+"hour": 499631,
+"slot": 71,
+"heard": "Emunesner.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 41,
+"text": "Drift with the new day, wait for the bread.",
+"body": "female",
+"hour": 499665,
+"slot": 28,
+"heard": "Dreift wiseludiwit vor de Bred",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 42,
+"text": "The clocks and the river.",
+"body": "female",
+"hour": 499667,
+"slot": 139,
+"heard": "Thekla s\u00fcnteerih\u00fc\u00fc.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 43,
+"text": "And here, the river.",
+"body": "female",
+"hour": 499642,
+"slot": 211,
+"heard": "And hear the river",
+"wer": 0.25,
+"harmony": false
+},
+{
+"i": 44,
+"text": "And here, the lanterns.",
+"body": "female",
+"hour": 499651,
+"slot": 14,
+"heard": "Un teir deulentrunz.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 45,
+"text": "All of the warm stone all night.",
+"body": "male",
+"hour": 499647,
+"slot": 16,
+"heard": "All earthly walls tonight",
+"wer": 0.86,
+"harmony": true
+},
+{
+"i": 46,
+"text": "Drift with the long shade, wake a kite.",
+"body": "male",
+"hour": 499624,
+"slot": 41,
+"heard": "Drift with the long-faithed kite",
+"wer": 0.38,
+"harmony": true
+},
+{
+"i": 47,
+"text": "The slow stars and the hull.",
+"body": "male",
+"hour": 499656,
+"slot": 124,
+"heard": "De slujstazen te fal.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 48,
+"text": "The river is asleep.",
+"body": "female",
+"hour": 499665,
+"slot": 117,
+"heard": "Three sheep.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 49,
+"text": "The clocks and the new day.",
+"body": "female",
+"hour": 499665,
+"slot": 3,
+"heard": "T\u00f8klaks\u00f8ntenodi",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 50,
+"text": "Hold me all night, the bright road.",
+"body": "female",
+"hour": 499643,
+"slot": 35,
+"heard": "Fuir mi ar lader bletrod!",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 51,
+"text": "And here, the new day.",
+"body": "female",
+"hour": 499665,
+"slot": 34,
+"heard": "H\u00f6ntyyrtyy.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 52,
+"text": "Wait for the embers, find the red sea.",
+"body": "female",
+"hour": 499628,
+"slot": 71,
+"heard": "Wait for the embers' sight to receive",
+"wer": 0.5,
+"harmony": true
+},
+{
+"i": 53,
+"text": "Wake the dark in time.",
+"body": "male",
+"hour": 499634,
+"slot": 51,
+"heard": "Lyk tydensheim",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 54,
+"text": "And here, a bell.",
+"body": "female",
+"hour": 499643,
+"slot": 102,
+"heard": "Ontierfeber.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 55,
+"text": "Hold me again, the honey.",
+"body": "male",
+"hour": 499671,
+"slot": 203,
+"heard": "Form\u00edu gen te F\u00e1li.",
+"wer": 1.2,
+"harmony": true
+},
+{
+"i": 56,
+"text": "Find the streetlight again.",
+"body": "male",
+"hour": 499655,
+"slot": 138,
+"heard": "Find the streetlight again.",
+"wer": 0.0,
+"harmony": false
+},
+{
+"i": 57,
+"text": "All of the embers away.",
+"body": "female",
+"hour": 499627,
+"slot": 149,
+"heard": "Allas the embers away",
+"wer": 0.4,
+"harmony": true
+},
+{
+"i": 58,
+"text": "Follow me all night, the cold field.",
+"body": "female",
+"hour": 499637,
+"slot": 160,
+"heard": "\u00c1lomiam lest\u0151 k\u00farty\u00edr.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 59,
+"text": "Turn a bell, follow the clocks.",
+"body": "female",
+"hour": 499641,
+"slot": 235,
+"heard": "Turner b\u00e9lf\u00e1r ov\u00f3 klax.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 60,
+"text": "Fold me for now, the roofs.",
+"body": "female",
+"hour": 499628,
+"slot": 138,
+"heard": "Foar my f\u00e2len \u00fat.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 61,
+"text": "The last train and a lamp.",
+"body": "female",
+"hour": 499659,
+"slot": 33,
+"heard": "The electrician lamp",
+"wer": 0.67,
+"harmony": true
+},
+{
+"i": 62,
+"text": "All of a sail at last.",
+"body": "female",
+"hour": 499622,
+"slot": 47,
+"heard": "Allover sil\u00e4st.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 63,
+"text": "All of the sun away.",
+"body": "female",
+"hour": 499622,
+"slot": 18,
+"heard": "Allaf dy saliwm i?",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 64,
+"text": "Keep me too, the slow hours.",
+"body": "male",
+"hour": 499648,
+"slot": 92,
+"heard": "Keep me to the slow hours",
+"wer": 0.17,
+"harmony": true
+},
+{
+"i": 65,
+"text": "All of the warm stone below.",
+"body": "male",
+"hour": 499671,
+"slot": 23,
+"heard": "All earthly below",
+"wer": 0.67,
+"harmony": true
+},
+{
+"i": 66,
+"text": "Wait for the street, sing to the new day.",
+"body": "female",
+"hour": 499667,
+"slot": 59,
+"heard": "Wait for the strange thing to the new day.",
+"wer": 0.22,
+"harmony": false
+},
+{
+"i": 67,
+"text": "The warm stone is kind.",
+"body": "male",
+"hour": 499671,
+"slot": 102,
+"heard": "T\u00e9gl\u00e1st\u00f3l is t\u00e1jint.",
+"wer": 1.2,
+"harmony": false
+},
+{
+"i": 68,
+"text": "A moth and the embers.",
+"body": "female",
+"hour": 499628,
+"slot": 183,
+"heard": "Fumo funtuers.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 69,
+"text": "Call a moth home.",
+"body": "female",
+"hour": 499627,
+"slot": 15,
+"heard": "Callumathom",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 70,
+"text": "The square is asleep.",
+"body": "female",
+"hour": 499668,
+"slot": 11,
+"heard": "The square is a sheep.",
+"wer": 0.5,
+"harmony": true
+},
+{
+"i": 71,
+"text": "Wait for the garden, hold the dust.",
+"body": "male",
+"hour": 499671,
+"slot": 167,
+"heard": "Wait for the gardener for the dust.",
+"wer": 0.29,
+"harmony": true
+},
+{
+"i": 72,
+"text": "Call the honey, find the garden.",
+"body": "male",
+"hour": 499672,
+"slot": 69,
+"heard": "Call the curly-cainton garden",
+"wer": 0.5,
+"harmony": false
+},
+{
+"i": 73,
+"text": "Wake the static, drift with the streetlight.",
+"body": "male",
+"hour": 499631,
+"slot": 151,
+"heard": "With the streetlight",
+"wer": 0.57,
+"harmony": false
+},
+{
+"i": 74,
+"text": "The dust and the honey.",
+"body": "male",
+"hour": 499671,
+"slot": 89,
+"heard": "Ddaeth y felin.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 75,
+"text": "Wait for me slowly, the salt.",
+"body": "female",
+"hour": 499645,
+"slot": 69,
+"heard": "Leit fami srurite sarge",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 76,
+"text": "All of the bright road slowly.",
+"body": "female",
+"hour": 499642,
+"slot": 101,
+"heard": "All of the bright road truly",
+"wer": 0.17,
+"harmony": false
+},
+{
+"i": 77,
+"text": "The river and the bread.",
+"body": "female",
+"hour": 499642,
+"slot": 262,
+"heard": "The river and the bridge",
+"wer": 0.2,
+"harmony": false
+},
+{
+"i": 78,
+"text": "Wake the new day, carry the street.",
+"body": "female",
+"hour": 499641,
+"slot": 65,
+"heard": "Weten ule terri the strit.",
+"wer": 0.86,
+"harmony": false
+},
+{
+"i": 79,
+"text": "Sing to the hull, keep the slow stars.",
+"body": "male",
+"hour": 499632,
+"slot": 36,
+"heard": "Sing to the dark, keep the slow stars",
+"wer": 0.12,
+"harmony": true
+},
+{
+"i": 80,
+"text": "And here, the orchard.",
+"body": "male",
+"hour": 499671,
+"slot": 125,
+"heard": "Untierde ascherd.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 81,
+"text": "All of the slow hours at last.",
+"body": "male",
+"hour": 499623,
+"slot": 113,
+"heard": "Allas dus sl\u00f4wersest l\u00east!",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 82,
+"text": "Call the dust at last.",
+"body": "male",
+"hour": 499623,
+"slot": 169,
+"heard": "Call the dostest.",
+"wer": 0.6,
+"harmony": true
+},
+{
+"i": 83,
+"text": "Wake me at last, the garden.",
+"body": "male",
+"hour": 499672,
+"slot": 14,
+"heard": "L\u00e9igh l\u00e9aslast\u00fag\u00e1lann",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 84,
+"text": "The evening and the roofs.",
+"body": "female",
+"hour": 499627,
+"slot": 145,
+"heard": "Deilingen d\u00f6r ut.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 85,
+"text": "Carry the honey in time.",
+"body": "male",
+"hour": 499647,
+"slot": 141,
+"heard": "Carry the holly in time",
+"wer": 0.2,
+"harmony": false
+},
+{
+"i": 86,
+"text": "Sing to the glass, wait for a lamp.",
+"body": "female",
+"hour": 499661,
+"slot": 45,
+"heard": "Syn cwlwl lesgwyt fawr lemp.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 87,
+"text": "And here, the square.",
+"body": "female",
+"hour": 499646,
+"slot": 31,
+"heard": "Und hier de Square.",
+"wer": 0.75,
+"harmony": true
+},
+{
+"i": 88,
+"text": "Wake the slow hours too.",
+"body": "male",
+"hour": 499671,
+"slot": 174,
+"heard": "Leite schloauersch voo.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 89,
+"text": "The far bell is near.",
+"body": "female",
+"hour": 499626,
+"slot": 5,
+"heard": "\u00de\u00e1 fer eilingl\u00edf.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 90,
+"text": "Sing to the garden, find a kite.",
+"body": "male",
+"hour": 499625,
+"slot": 176,
+"heard": "Sing to the garden finite.",
+"wer": 0.43,
+"harmony": true
+},
+{
+"i": 91,
+"text": "Hold the far bell, call the embers.",
+"body": "female",
+"hour": 499626,
+"slot": 75,
+"heard": "For the firebell callers.",
+"wer": 0.86,
+"harmony": true
+},
+{
+"i": 92,
+"text": "And here, the honey.",
+"body": "male",
+"hour": 499649,
+"slot": 28,
+"heard": "\u00d6ntiird fali.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 93,
+"text": "A moon is still.",
+"body": "male",
+"hour": 499629,
+"slot": 94,
+"heard": "Munistel.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 94,
+"text": "The white wall and the square.",
+"body": "female",
+"hour": 499668,
+"slot": 81,
+"heard": "Dw i'n clolyn t\u0177 sgw\u00ear.",
+"wer": 1.17,
+"harmony": false
+},
+{
+"i": 95,
+"text": "Follow me below, the harbour.",
+"body": "female",
+"hour": 499621,
+"slot": 8,
+"heard": "Falume belude fabe",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 96,
+"text": "The white wall and the sun.",
+"body": "female",
+"hour": 499621,
+"slot": 32,
+"heard": "Dew a'y chwaerlyn ty san.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 97,
+"text": "Wake the window slowly.",
+"body": "female",
+"hour": 499642,
+"slot": 191,
+"heard": "Wait a weel noo, Flora.",
+"wer": 1.25,
+"harmony": false
+},
+{
+"i": 98,
+"text": "Call the square too.",
+"body": "female",
+"hour": 499621,
+"slot": 274,
+"heard": "Carles Cu\u00e9llar.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 99,
+"text": "Fold the long shade away.",
+"body": "male",
+"hour": 499672,
+"slot": 77,
+"heard": "Forse lonthe the way",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 100,
+"text": "Drift with me again, the ferry.",
+"body": "female",
+"hour": 499659,
+"slot": 133,
+"heard": "Drift with me again to fairy",
+"wer": 0.33,
+"harmony": false
+},
+{
+"i": 101,
+"text": "Sing to me slowly, the embers.",
+"body": "female",
+"hour": 499652,
+"slot": 38,
+"heard": "Sing to me, Florita, embers",
+"wer": 0.33,
+"harmony": true
+},
+{
+"i": 102,
+"text": "The long shade is near.",
+"body": "male",
+"hour": 499623,
+"slot": 215,
+"heard": "Te longfeitenir.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 103,
+"text": "All of the high sky all night.",
+"body": "female",
+"hour": 499670,
+"slot": 15,
+"heard": "Olaf dyw sefydluoliaid.",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 104,
+"text": "And here, the slow stars.",
+"body": "male",
+"hour": 499633,
+"slot": 6,
+"heard": "Und hier des Klosters.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 105,
+"text": "The hull and the low road.",
+"body": "male",
+"hour": 499656,
+"slot": 11,
+"heard": "Taalent Loolood",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 106,
+"text": "Keep the square below.",
+"body": "female",
+"hour": 499669,
+"slot": 245,
+"heard": "Kip the squirrel",
+"wer": 0.75,
+"harmony": true
+},
+{
+"i": 107,
+"text": "The dust is gold.",
+"body": "male",
+"hour": 499624,
+"slot": 62,
+"heard": "terastiskol",
+"wer": 1.0,
+"harmony": false
+},
+{
+"i": 108,
+"text": "And here, the square.",
+"body": "female",
+"hour": 499644,
+"slot": 236,
+"heard": "And here declare",
+"wer": 0.5,
+"harmony": false
+},
+{
+"i": 109,
+"text": "The embers and the amber.",
+"body": "female",
+"hour": 499651,
+"slot": 98,
+"heard": "T'es moche, t'es moche.",
+"wer": 1.2,
+"harmony": true
+},
+{
+"i": 110,
+"text": "The bread is calm.",
+"body": "female",
+"hour": 499641,
+"slot": 132,
+"heard": "Tu predic\u00e1m!",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 111,
+"text": "Sing to the evening all night.",
+"body": "female",
+"hour": 499651,
+"slot": 28,
+"heard": "Sing to the evening light",
+"wer": 0.33,
+"harmony": true
+},
+{
+"i": 112,
+"text": "All of the amber all night.",
+"body": "female",
+"hour": 499627,
+"slot": 24,
+"heard": "All of the ember of light",
+"wer": 0.5,
+"harmony": true
+},
+{
+"i": 113,
+"text": "The red sea and a moth.",
+"body": "female",
+"hour": 499652,
+"slot": 30,
+"heard": "Turetzi\u00f6ndemos.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 114,
+"text": "All of the embers for now.",
+"body": "female",
+"hour": 499651,
+"slot": 96,
+"heard": "All of the embers follow.",
+"wer": 0.33,
+"harmony": false
+},
+{
+"i": 115,
+"text": "Carry the street, drift with the new day.",
+"body": "female",
+"hour": 499641,
+"slot": 226,
+"heard": "Carry the street with the new leaf",
+"wer": 0.25,
+"harmony": true
+},
+{
+"i": 116,
+"text": "And here, the low road.",
+"body": "male",
+"hour": 499633,
+"slot": 128,
+"heard": "Eun kear de l\u00f4\u00f4l.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 117,
+"text": "The roofs is gold.",
+"body": "female",
+"hour": 499651,
+"slot": 18,
+"heard": "T\u00ebrufiskur.",
+"wer": 1.0,
+"harmony": true
+},
+{
+"i": 118,
+"text": "All of the heat away.",
+"body": "female",
+"hour": 499670,
+"slot": 237,
+"heard": "All of the heat away",
+"wer": 0.0,
+"harmony": false
+},
+{
+"i": 119,
+"text": "The deep is open.",
+"body": "male",
+"hour": 499657,
+"slot": 100,
+"heard": "Thirty pesos.",
+"wer": 1.0,
+"harmony": false
+}
+]
