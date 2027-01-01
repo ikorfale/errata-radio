@@ -9,7 +9,7 @@ Pacing: `lead` = audio seconds sent minus wall seconds since the relay started. 
 Silence is sent only when lead falls under LOW; after a reconnect, upstream frames are dropped while lead is above
 HIGH, so listener latency does not grow with every restart.
 """
-import collections, json, os, queue, socket, subprocess, sys, threading, time
+import collections, json, os, queue, socket, subprocess, sys, threading, time, urllib.request
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 PORT = int(os.environ.get("RELAY_PORT", "8796"))
@@ -165,6 +165,59 @@ def pump(silence):
             stats["filler_frames"] += 1
 
 
+# 01.01.2027: in-stream titles (ICY). Radio apps and title readers sent "Icy-MetaData: 1" and got a stream that never said what was playing.
+# Only a client that asks gets them: one byte of length and the title after every METAINT bytes of audio.
+METAINT = 16000                                            # 1 s at 128 kbit/s
+title = {"now": "", "ok": 0.0}
+
+
+def title_of(d, station):
+    """now.json -> "Station - Piece (key)"; for three minutes after a New Year bell, the places where it is midnight."""
+    y = (d.get("new_year") or {}).get("struck")
+    if y:
+        return "%s - Midnight in %s, Happy New Year" % (station, y["places"])
+    if not d.get("movement"):
+        return ""
+    return "%s - %s" % (station, d["movement"]) + (" (%s)" % d["key"] if d.get("key") else "")
+
+
+def titles():
+    name = os.environ.get("RELAY_NAME", "Longwave")
+    while True:
+        try:
+            with urllib.request.urlopen("http://%s:%d/now.json" % (UP_HOST, UP_PORT), timeout=4) as r:
+                title["now"] = title_of(json.load(r), name); title["ok"] = time.time()
+        except Exception:
+            if time.time() - title["ok"] > 120:            # the generator is gone: say nothing rather than an old title
+                title["now"] = ""
+        time.sleep(3)
+
+
+def icy_block(t):
+    """StreamTitle block: length byte (units of 16) + padded text. A straight quote would end the title early in many players."""
+    b = ("StreamTitle='%s';" % t.replace("'", "\u2019").replace(";", ",")).encode("utf-8", "replace")
+    while len(b) > 255 * 16:
+        t = t[:-1]; b = ("StreamTitle='%s';" % t.replace("'", "\u2019").replace(";", ",")).encode("utf-8", "replace")
+    n = (len(b) + 15) // 16
+    return bytes([n]) + b.ljust(n * 16, b"\0")
+
+
+class Icy:
+    """Puts a title block after every METAINT audio bytes; an empty one (a zero byte) while the title has not changed."""
+    def __init__(self, get):
+        self.get, self.left, self.said = get, METAINT, None
+
+    def feed(self, data):
+        out = []
+        while len(data) >= self.left:
+            out.append(data[:self.left]); data = data[self.left:]; self.left = METAINT
+            t = self.get()
+            out.append(b"\0" if t == self.said else icy_block(t)); self.said = t
+        self.left -= len(data)
+        out.append(data)
+        return b"".join(out)
+
+
 def write_state():
     while True:
         with lock:
@@ -197,8 +250,10 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def _head(self, code):
+    def _head(self, code, icy=False):
         self.send_response(code)
+        if icy:
+            self.send_header("icy-metaint", str(METAINT))
         for k, v in HEADERS:
             self.send_header(k, v)
         self.send_header("X-Accel-Buffering", "no")
@@ -240,12 +295,14 @@ class H(BaseHTTPRequestHandler):
                        "ref": ref.split("/")[2] if ref.startswith("http") and ref.count("/") >= 2 else ref[:60],
                        "since": time.time()}
         try:
-            self._head(200)
-            self.wfile.write(b"".join(list(recent)))
+            want = self.headers.get("Icy-MetaData", "").strip() == "1"
+            self._head(200, want)
+            wrap = Icy(lambda: title["now"]).feed if want else (lambda b: b)
+            self.wfile.write(wrap(b"".join(list(recent))))
             end = time.monotonic() + MAX_SESSION
             while time.monotonic() < end:
                 f = q.get(timeout=30)
-                self.wfile.write(f)
+                self.wfile.write(wrap(f))
         except Exception:
             pass
         finally:
@@ -257,7 +314,7 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     silence = silent_frames()
     print("relay: %d silent frames, upstream %s:%d, listening %d" % (len(silence), UP_HOST, UP_PORT, PORT), file=sys.stderr)
-    for fn in (upstream, write_state):
+    for fn in (upstream, write_state, titles):
         threading.Thread(target=fn, daemon=True).start()
     threading.Thread(target=pump, args=(silence,), daemon=True).start()
     ThreadingHTTPServer.daemon_threads = True
