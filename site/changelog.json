@@ -1,6 +1,10 @@
 [
  {
   "date": "2027-01-02",
+  "en": "New page: radio.errata.page/between, a dial to turn by hand. Between our three live stations there is static, and in the static five real signals from our films: wind and a helicopter on Mars, knocks on the Moon, a planet falling apart, and the source that calls every 44 minutes. The frequencies are invented, the signals are not. You can see each one as a trace before you hear it."
+ },
+ {
+  "date": "2027-01-02",
   "en": "Web players can read the titles too. Since yesterday the main and sleep streams carry the name of the piece, but a player running inside a web page could not get it: before such a request the browser asks the server for permission, and ours answered with an error. It also hid the header that says where the titles sit in the stream. Both are fixed and checked with a page on another site. If you build a web player: fetch the stream with the header Icy-MetaData: 1 and read icy-metaint. Rain has no titles yet."
  },
  {

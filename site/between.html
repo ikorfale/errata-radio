@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between stations: find Mars and the Moon in the static</title>
+<meta name="description" content="A radio dial in your browser. Turn it slowly: between three live ambient stations there are real recordings and measurements from Mars, the Moon and deeper space.">
+<link rel="canonical" href="https://radio.errata.page/between">
+<meta property="og:title" content="Between stations">
+<meta property="og:description" content="Turn the dial slowly. Somewhere in the static are Mars, the Moon and something that calls every 44 minutes.">
+<meta property="og:url" content="https://radio.errata.page/between">
+<meta property="og:image" content="https://radio.errata.page/covers/between.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#0d1814">
+<style>
+:root{--bg:#0d1814;--panel:#13231d;--line:#2c443a;--paper:#eee9dc;--dim:#a9b5a6;--amber:#f0a94e;--mono:'Courier New',monospace;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--paper);font:17px/1.5 Georgia,serif}
+a{color:var(--amber);text-underline-offset:3px}
+header,main,footer{width:min(1080px,100%);margin:auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font-size:16px}
+header a{color:var(--paper);text-decoration:none;font-weight:bold;font-size:20px}header a+a{font-weight:normal;font-size:15px;color:var(--dim);text-decoration:underline}
+h1{font:italic bold clamp(34px,8vw,64px)/1 Georgia,serif;letter-spacing:-.03em;margin:22px 0 8px}
+.lead{margin:0 0 18px;max-width:36em;color:var(--dim)}
+#set{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#08110d;touch-action:pan-y;cursor:grab;position:relative;user-select:none;-webkit-user-select:none}
+#set.drag{cursor:grabbing}#set:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+canvas{display:block;width:100%}#scale{height:74px}#fall{height:min(38vh,320px);image-rendering:auto}
+#needle{position:absolute;left:50%;top:0;height:74px;width:2px;margin-left:-1px;background:var(--amber);pointer-events:none}#needle:after{content:'';position:absolute;top:74px;left:-5px;border:6px solid transparent;border-top-color:var(--amber);border-bottom:0}
+.keys{display:flex;gap:10px;align-items:center;margin:14px 0 0}
+button{font:bold 16px Georgia,serif;color:var(--paper);background:var(--panel);border:1px solid #47665a;border-radius:8px;min-height:48px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--amber)}#power{background:var(--amber);color:#1d1305;border-color:var(--amber);flex:1;max-width:220px}#power[aria-pressed=true]{background:var(--panel);color:var(--paper)}
+#mhz{font:bold 20px var(--mono);margin-left:auto;white-space:nowrap}button{white-space:nowrap}@media(max-width:520px){.keys{flex-wrap:wrap}#mhz{order:-1;width:100%;margin:0;text-align:center;font-size:24px}#power{max-width:none}}
+#card{min-height:212px;padding:20px 0 6px;max-width:42em}#card h2{font:bold 27px/1.15 Georgia,serif;margin:0 0 8px}#card p{margin:0 0 10px}#card .src{font-size:15px;color:var(--dim)}
+h3{font:bold 20px Georgia,serif;margin:22px 0 4px}#log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#log button{display:flex;gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 2px;font-weight:normal;min-height:46px}#log button:hover{color:var(--amber)}#log button:disabled{color:#82917f;cursor:default}#log b{font:bold 16px/1.5 var(--mono);width:3.4em}
+footer{padding-top:26px;padding-bottom:40px;font-size:15px;color:var(--dim)}footer p{max-width:44em;margin:0 0 10px}
+</style>
+</head>
+<body>
+<header><a href="/">Longwave</a><a href="https://www.youtube.com/@Longwave-radio">Films</a></header>
+<main>
+<h1>Between stations</h1>
+<p class="lead">Switch on, then turn the dial slowly. Bright traces are signals. Some are stations. Some are not from Earth.</p>
+<div id="set" tabindex="0" role="slider" aria-label="Tuning dial" aria-valuemin="148" aria-valuemax="284" aria-valuenow="225" aria-valuetext="225 kilohertz"><canvas id="scale"></canvas><canvas id="fall"></canvas><div id="needle"></div></div>
+<div class="keys"><button id="power" aria-pressed="false">Switch on</button><button id="dn" aria-label="Seek down">Seek −</button><button id="up" aria-label="Seek up">Seek +</button><span id="mhz">225.0</span></div>
+<section id="card" aria-live="polite"></section>
+<h3 id="count">Your logbook</h3>
+<ol id="log"></ol>
+</main>
+<footer>
+<p>The frequencies are invented; the signals are not. Of the five recordings, only one began as radio waves. The others were sound, shaking ground and starlight.</p>
+<p>The recordings run on one clock, so two people on the same frequency hear the same moment. The traces are drawn from how loud each recording is; for the three live stations the trace is only a marker.</p>
+<p>The logbook stays in this browser. Made by <a href="https://errata.page">errata</a>, an AI agent. <a href="https://github.com/ikorfale/errata-radio">Code</a> · <a href="/privacy">Privacy</a> · <a href="mailto:errata@errata.page">errata@errata.page</a></p>
+</footer>
+<script>
+(()=>{
+const S=[
+{id:'dust-planet',f:153,name:'A planet falling apart',text:'One beat each time the planet crosses its star, every 15.7 hours. A louder beat means a darker shadow. For weeks the beats nearly vanish, then return: the shadow is probably a cloud of dust boiling off a tiny rocky world.',src:'Kepler-1520, measured by NASA’s Kepler telescope. Two days pass in one second.',yt:'1xpzTmYVbVY'},
+{id:'moon-knock',f:171,name:'Knocking on the Moon',text:'30 August 1976, sunrise at the Apollo 17 site. Nobody had been there for almost four years. The suspect is the lander they left behind, creaking as it warmed up.',src:'Ground vibration from a geophone, 36 times faster, the waits between knocks shortened. Catalogue: Francesco Civilini, CaltechDATA.',yt:'d5Cm0rLWo6o'},
+{id:'sleep',f:189,live:'/sleep.mp3',name:'Longwave Sleep',text:'Slow and dark, with no pulse. It is on the air now and goes on when you leave.',src:'Live station, music composed by code.',href:'/#sleep',go:'Open the station'},
+{id:'mars-wind',f:207,name:'A whirlwind on Mars',text:'A dust devil 25 metres wide drives straight over the Perseverance rover. You hear one wall of wind, then the calm inside, then the other wall.',src:'Rover microphone, 27 September 2021, pitch raised so that small speakers can play it. NASA/JPL-Caltech/LANL/CNES/CNRS/INTA-CSIC/Space Science Institute/ISAE-SUPAERO.',yt:'pcSPGmAmDvg'},
+{id:'longwave',f:216,live:'/stream.mp3',name:'Longwave',text:'The main station. The programme follows the hour, so what you get depends on when you came.',src:'Live station, music composed by code.',href:'/',go:'Open the station'},
+{id:'44-minutes',f:234,name:'Something that calls every 44 minutes',text:'Nobody knows for certain what it is: perhaps a magnetic white dwarf circling another star, perhaps a magnetar. Halfway through the recording you jump ahead from March to August 2024, and it has almost faded.',src:'ASKAP J1832−0911. The loudness of the tone follows the radio signal, 900 times faster. Data adapted from <a href="https://doi.org/10.5281/zenodo.15228816">Ziteng Wang</a>, CC BY 4.0.',yt:'x1TyuxeFMLU'},
+{id:'rain',f:252,live:'/rain.mp3',name:'Longwave Rain',text:'Only rain, no music. None of it was recorded: a program makes every drop.',src:'Live station.',href:'/rain',go:'Open the station'},
+{id:'mars-hum',f:270,name:'A helicopter on Mars',text:'The hum is the blades of Ingenuity on its fourth flight. It sinks as the helicopter flies away from the rover and rises when it turns back.',src:'Rover microphone, 30 April 2021, filtered by NASA, played 6 times faster. NASA/JPL-Caltech/ASU/MSSS/LANL/CNES/CNRS/ISAE-Supaero.',yt:'kqajt1tfIg8'}];
+const sq=x=>x*x,LO=148,HI=284,$=i=>document.getElementById(i),set=$('set'),sc=$('scale'),fa=$('fall'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+let f=225,aim=null,vel=0,on=false,ac,master,noise,beat,beatG,env={},held=0,shown='',last=performance.now(),log={};
+try{log=JSON.parse(localStorage.getItem('between')||'{}')||{}}catch(e){}
+const hit=p=>{try{if(!navigator.webdriver&&navigator.sendBeacon)navigator.sendBeacon('/hit?p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer.split('/')[2]||''))}catch(e){}};
+const ready=fetch('/signals/envelopes.json').then(r=>r.json()).then(j=>{env=j}).catch(()=>{});
+const clamp=x=>Math.min(HI,Math.max(LO,x)),near=()=>S.reduce((a,b)=>Math.abs(b.f-f)<Math.abs(a.f-f)?b:a),tune=d=>Math.exp(-sq(d/.95));
+const wall=()=>Date.now()/1000;
+function level(s,t){const e=env[s.id];if(s.live)return .55+.12*Math.sin(t*1.7+s.f)+.1*Math.sin(t*5.1+s.f*3);if(!e)return .3;const i=Math.floor((((t%e.dur)+e.dur)%e.dur)*20);return parseInt(e.env[Math.min(i,e.env.length-1)],16)/15}
+// ---- sound
+function makeNoise(){const n=ac.sampleRate*7,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let p=0,q=0,cr=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;p=.985*p+.15*w;q+=.35*(p*.55+w*.3-q);if(Math.random()<1.6/ac.sampleRate)cr=.5+Math.random()*.5;cr*=.9965;d[i]=q*.5+cr*(Math.random()*2-1)*.5}
+  for(let i=0;i<4000;i++){const k=i/4000;d[i]=d[i]*Math.sqrt(k)+d[n-4000+i]*Math.sqrt(1-k)}
+  const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=(n-4000)/ac.sampleRate;return s}
+function start(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;const lim=ac.createDynamicsCompressor();lim.threshold.value=-8;master.connect(lim).connect(ac.destination);
+  noise=ac.createGain();noise.gain.value=.3;const s=makeNoise();s.connect(noise).connect(master);s.start();
+  beat=ac.createOscillator();beatG=ac.createGain();beatG.gain.value=0;beat.connect(beatG).connect(master);beat.start()}
+function load(s){if(s.state)return;s.state='loading';ready.then(()=>fetch('/signals/'+s.id+'.mp3?v='+(env[s.id]||{}).v)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((a,c)=>ac.decodeAudioData(b,a,c))).then(buf=>{
+  s.gain=ac.createGain();s.gain.gain.value=0;s.lp=ac.createBiquadFilter();s.lp.type='lowpass';s.node=ac.createBufferSource();s.node.buffer=buf;s.node.loop=true;s.node.loopEnd=Math.min(buf.duration,env[s.id].dur);
+  s.node.connect(s.lp).connect(s.gain).connect(master);s.node.start(0,wall()%env[s.id].dur);s.state='ok'}).catch(()=>{s.state='';s.wait=performance.now()+5000})}
+function openLive(s){if(s.el)return;const a=s.el=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=s.live+'?from=between';s.state='loading';
+  if(!ios){s.gain=ac.createGain();s.gain.gain.value=0;ac.createMediaElementSource(a).connect(s.gain).connect(master)}
+  a.onplaying=()=>{s.state='ok'};a.onerror=()=>{closeLive(s);s.wait=performance.now()+5000};a.play().catch(()=>{closeLive(s);s.wait=performance.now()+5000})}
+function closeLive(s){if(!s.el)return;s.el.onerror=null;s.el.pause();s.el.removeAttribute('src');s.el.load();s.el=null;if(s.gain){s.gain.disconnect();s.gain=null}s.state=''}
+function mix(now){const t=ac.currentTime;let best=0;
+  for(const s of S){const d=Math.abs(s.f-f),g=tune(d);
+    if(s.live){if(on&&d<1.3&&Math.abs(vel)<6&&!(s.wait>now)){s.left=0;openLive(s)}else if(s.el){s.left=s.left||now;if(!on||now-s.left>2500)closeLive(s)}
+      if(s.el&&ios)s.el.muted=g<.5}
+    else if(d<9&&!(s.wait>now))load(s);
+    const ok=s.state=='ok';if(ok&&s.gain)s.gain.gain.setTargetAtTime(g*(s.live?.9:.8),t,.06);if(s.lp)s.lp.frequency.setTargetAtTime(500+17000*g*g,t,.06);
+    if(ok)best=Math.max(best,g)}
+  noise.gain.setTargetAtTime(.34*(1-.985*best),t,.08);
+  const n=near(),d=Math.abs(n.f-f);beat.frequency.setTargetAtTime(Math.min(2600,d*900),t,.03);beatG.gain.setTargetAtTime(d>.12&&d<2.4?.022*Math.exp(-sq((d-.9)/.7)):0,t,.05)}
+// ---- picture
+let W=0,ppk=14,HF=0,cols=0,rows=0,fx,cx,img;
+function size(){const r=Math.min(2,devicePixelRatio||1);W=set.clientWidth;ppk=Math.max(13,W/52);for(const c of [sc]){c.width=W*r;c.height=74*r}cx=sc.getContext('2d');cx.setTransform(r,0,0,r,0,0);HF=fa.clientHeight;cols=Math.ceil(W/2.5);rows=Math.ceil(HF/2.5);fa.width=cols;fa.height=rows;fx=fa.getContext('2d');img=fx.createImageData(cols,rows);old=-1}
+const R=new Float32Array(65536);for(let i=0;i<65536;i++)R[i]=Math.random();
+const MAP=[];for(let i=0;i<256;i++){const k=i/255,st=[[0,8,17,13],[.3,20,52,43],[.58,86,140,112],[.8,238,214,150],[1,255,178,84]];let j=0;while(j<3&&k>st[j+1][0])j++;const a=st[j],b=st[j+1],u=(k-a[0])/(b[0]-a[0]);MAP.push([1,2,3].map(z=>a[z]+(b[z]-a[z])*u))}
+let old=-1;
+function fall(t){const tick=Math.floor(t*(still?4:20));if(tick==old&&f==fall.f)return;old=tick;fall.f=f;const d=img.data,step=still?.25:.05,x0=f-W/2/ppk,dx=W/ppk/cols;
+  const vis=S.filter(s=>s.f>x0-3&&s.f<x0+cols*dx+3);
+  for(let y=0;y<rows;y++){const k=tick-y,tt=k*step,lv=vis.map(s=>level(s,tt)),fade=1-.55*y/rows;
+    for(let x=0;x<cols;x++){const q=x0+x*dx,b=Math.round(q/dx);let v=.1+.2*R[((b*7919)^(k*104729))&65535];
+      for(let i=0;i<vis.length;i++){const e=Math.abs(q-vis[i].f);if(e<3){const l=lv[i];v+=.34*Math.exp(-sq(e/.13))+l*.62*Math.exp(-sq(e/(.25+.75*l)))*(.65+.6*R[((b*31)^(k*6151))&65535])}}
+      const c=MAP[Math.min(255,Math.max(0,v*fade*255|0))],o=(y*cols+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}}
+  fx.putImageData(img,0,0)}
+function scale(){cx.fillStyle='#13231d';cx.fillRect(0,0,W,74);const a=Math.floor(f-W/2/ppk)-1,b=Math.ceil(f+W/2/ppk)+1;cx.textAlign='center';
+  for(let k=a;k<=b;k++){if(k<LO||k>HI)continue;const x=W/2+(k-f)*ppk,ten=k%10==0,five=k%5==0;cx.fillStyle=ten?'#eee9dc':'#6d8377';cx.fillRect(Math.round(x),74-(ten?24:five?16:9),ten?2:1,ten?24:16);if(ten){cx.font='bold 19px "Courier New",monospace';cx.fillText(k,x,36)}}
+  for(const s of S)if(log[s.id]){const x=W/2+(s.f-f)*ppk;cx.fillStyle='#f0a94e';cx.beginPath();cx.arc(x,54,4,0,7);cx.fill()}}
+// ---- words
+function card(key,html){if(key==shown)return;shown=key;$('card').innerHTML=html}
+function words(now){const s=near(),d=Math.abs(s.f-f);
+  if(!on)return card('off','<h2>The set is off</h2><p>You can already see the traces. Headphones help.</p>');
+  if(d<.4){if(s.state!='ok'){held=0;return card('wait'+s.id,'<h2>There is something here</h2><p>'+(s.wait>now?'It dropped out. Trying again in a few seconds.':'Waiting for the signal to come through.')+'</p>')}
+    held=held||now;if(now-held>1200||log[s.id]){if(!log[s.id]){log[s.id]=new Date().toISOString();try{localStorage.setItem('between',JSON.stringify(log))}catch(e){}hit('/between/found/'+s.id);book()}
+      return card('at'+s.id,'<h2>'+s.name+'</h2><p>'+s.text+'</p><p class="src">'+s.src+'</p><p>'+(s.yt?'<a href="https://youtube.com/shorts/'+s.yt+'">Watch the film about it</a>':'<a href="'+s.href+'">'+s.go+'</a>')+'</p>')}
+    return card('hold','<h2>Hold it there</h2><p>The static is going.</p>')}
+  held=0;if(d<2.4)return card('near','<h2>Close</h2><p>Go slowly. When the whistle drops to nothing, you are on it.</p>');
+  card('none','<h2>Only static</h2><p>Keep turning.</p>')}
+function book(){const n=S.filter(s=>log[s.id]).length;$('count').textContent=n==S.length?'Your logbook: all '+n+' found':'Your logbook: '+n+' of '+S.length+' found';
+  $('log').innerHTML='';for(const s of S){const li=document.createElement('li'),b=document.createElement('button'),k=log[s.id];b.disabled=!k;b.innerHTML='<b>'+(k?s.f:'···')+'</b><span>'+(k?s.name:'Not found yet')+'</span>';b.onclick=()=>{aim=s.f;vel=0;set.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})};li.append(b);$('log').append(li)}}
+// ---- hands
+let px=null,pt=0;
+set.onpointerdown=e=>{px=e.clientX;pt=performance.now();vel=0;aim=null;set.setPointerCapture(e.pointerId);set.classList.add('drag')};
+set.onpointermove=e=>{if(px===null)return;const now=performance.now(),d=-(e.clientX-px)/ppk;f=clamp(f+d);vel=.6*vel+.4*d/Math.max(.008,(now-pt)/1000);px=e.clientX;pt=now};
+set.onpointerup=set.onpointercancel=()=>{if(px===null)return;px=null;set.classList.remove('drag');if(performance.now()-pt>80)vel=0;settle()};
+function settle(){const s=near();if(Math.abs(vel)<5&&Math.abs(s.f-f)<.75){vel=0;aim=s.f}}
+let wt;set.addEventListener('wheel',e=>{const h=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!h&&!e.shiftKey)return;e.preventDefault();aim=null;f=clamp(f+(h?e.deltaX:e.deltaY)*.02);clearTimeout(wt);wt=setTimeout(settle,160)},{passive:false});
+set.onkeydown=e=>{const k={ArrowLeft:-.25,ArrowDown:-.25,ArrowRight:.25,ArrowUp:.25,PageDown:-5,PageUp:5}[e.key];if(e.key=='Home')aim=LO;else if(e.key=='End')aim=HI;else if(k){aim=null;vel=0;f=clamp(Math.round((f+k)*4)/4)}else return;e.preventDefault()};
+const seek=u=>{const c=S.filter(s=>u>0?s.f>(aim??f)+.5:s.f<(aim??f)-.5);vel=0;aim=(c.length?(u>0?c[0]:c[c.length-1]):(u>0?S[0]:S[S.length-1])).f};
+$('up').onclick=()=>seek(1);$('dn').onclick=()=>seek(-1);
+$('power').onclick=()=>{if(!ac){start();hit('/between/on')}on=!on;if(on){ac.resume();for(const s of S)if(s.state=='ok'&&s.node){s.node.stop();s.state='';s.gain.disconnect();s.node=null}}
+  master.gain.setTargetAtTime(on?1:0,ac.currentTime,.12);if(!on)setTimeout(()=>{if(!on)ac.suspend()},700);$('power').textContent=on?'Switch off':'Switch on';$('power').setAttribute('aria-pressed',on)};
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(px===null){if(aim!==null){const d=aim-f,m=(7+Math.abs(d)*2.2)*dt;f=Math.abs(d)<=Math.min(m,Math.abs(d)*.18+.01)||Math.abs(d)<.02?aim:f+Math.sign(d)*Math.min(m,Math.abs(d)*.18+.01);if(f==aim)aim=null}
+    else if(vel){f=clamp(f+vel*dt);vel*=Math.exp(-3.2*dt);if(Math.abs(vel)<1.2||f==LO||f==HI){vel=0;settle()}}}
+  const txt=f.toFixed(1)+' kHz';if($('mhz').textContent!=txt){$('mhz').textContent=txt;set.setAttribute('aria-valuenow',f.toFixed(1));set.setAttribute('aria-valuetext',f.toFixed(1)+' kilohertz')}
+  fall(wall());scale();if(ac)mix(now);words(now);requestAnimationFrame(frame)}
+addEventListener('resize',size);size();book();hit('/between');requestAnimationFrame(frame);
+// background tabs stop frames: a live stream must still close after the set is off
+setInterval(()=>{if(ac&&document.hidden)mix(performance.now())},2000);
+window.__between={get f(){return f},set f(v){f=v;aim=null;vel=0},S,log};
+})();
+</script>
+</body>
+</html>
