@@ -8,7 +8,7 @@ WorkingDirectory=%h/errata-radio
 ExecStopPost=%h/errata-radio/stop_post.sh
 Restart=always
 RestartSec=3
-MemoryMax=600M
+MemoryMax=1000M
 CPUQuota=150%
 Nice=5
 

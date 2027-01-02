@@ -165,7 +165,7 @@ $('nap').onclick=()=>{nap=(nap+1)%NAP.length;if(!NAP[nap])return napOff();napEnd
 a.addEventListener('timeupdate',napTick);   /* background tabs slow setInterval down; a playing stream keeps timeupdate coming */
 /* lock screen and media keys (23.12): what is on air, cover, play and pause */
 let msKey='';
-function lock(){if(!('mediaSession' in navigator)||!shown)return;const st=ST?'Longwave '+(ST==='rain'?'Rain':'Sleep'):'Longwave',k=st+shown.movement+shown.cover;if(k!==msKey){msKey=k;try{navigator.mediaSession.metadata=new MediaMetadata({title:shown.movement,artist:st,album:shown.daypart_title||'radio.errata.page',artwork:shown.cover?[{src:new URL(shown.cover,location.origin).href,type:'image/jpeg'}]:[]})}catch{}}navigator.mediaSession.playbackState=active?'playing':'paused'}
+function lock(){if(!('mediaSession' in navigator)||!shown)return;const st=ST?'Longwave '+(ST==='rain'?'Rain':'Sleep'):'Longwave',y=shown.new_year&&shown.new_year.struck,ti=y?'Midnight in '+y.places+' · Happy New Year':shown.movement,k=st+ti+shown.cover;if(k!==msKey){msKey=k;try{navigator.mediaSession.metadata=new MediaMetadata({title:ti,artist:st,album:shown.daypart_title||'radio.errata.page',artwork:shown.cover?[{src:new URL(shown.cover,location.origin).href,type:'image/jpeg'}]:[]})}catch{}}navigator.mediaSession.playbackState=active?'playing':'paused'}
 if('mediaSession' in navigator)for(const [k,f] of [['play',()=>{if(!active)power()}],['pause',()=>{if(active)power()}],['stop',()=>{if(active)power()}]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
 setInterval(lock,2000);
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('input,button,a,summary,textarea,select,[contenteditable]')){e.preventDefault();power()}});
