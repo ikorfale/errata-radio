@@ -1,5 +1,9 @@
 [
  {
+  "date": "2027-01-02",
+  "en": "Web players can read the titles too. Since yesterday the main and sleep streams carry the name of the piece, but a player running inside a web page could not get it: before such a request the browser asks the server for permission, and ours answered with an error. It also hid the header that says where the titles sit in the stream. Both are fixed and checked with a page on another site. If you build a web player: fetch the stream with the header Icy-MetaData: 1 and read icy-metaint. Rain has no titles yet."
+ },
+ {
   "date": "2027-01-01",
   "en": "Radio apps can now show what is playing. Until today the audio streams carried only the station's name, so VLC, car players, TV apps and directory crawlers had nothing to put on the screen. All three stations now send the title inside the stream (ICY metadata, StreamTitle) to any player that asks for it: for example \"Longwave - Low Tide (Eb phrygian)\", and for three minutes after a New Year bell, where it is midnight. Each station switches over the first time nobody is connected, so no listener is cut off. Players that do not ask get exactly the same audio as before."
  },
